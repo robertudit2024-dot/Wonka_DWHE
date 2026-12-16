@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Entradas | El Quinto Billete</title>
+
+  <!-- TIPOGRAFÍAS -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- TAILWIND CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- COLORES Y TIPOGRAFÍAS PERSONALIZADOS -->
+  <style type="text/tailwindcss">
+    @theme {
+      --color-dorado: #D3912F;
+      --color-marron: #450707;
+      --color-blanco: #FFFFFF;
+
+      --font-titulos: "Playfair Display", serif;
+      --font-texto: "Inter", sans-serif;
+    }
+  </style>
+
+  <!-- CSS PROPIO -->
+  <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body class="bg-blanco font-texto text-marron">
+
+<header class="bg-blanco border-b border-marron/10">
+  <nav class="flex items-center justify-between px-5 py-4 md:px-8">
+
+    <!-- LOGOTIPO -->
+    <a
+      href="index.html"
+      class="shrink-0 text-center font-titulos uppercase leading-none">
+      El Quinto Billete
+      <span class="block text-xs">— The Exhibition —</span>
+    </a>
+
+    <!-- NAVEGACIÓN DE ESCRITORIO -->
+    <div class="hidden md:flex md:items-center md:gap-8">
+      <a href="index.html#historia">Historia</a>
+      <a href="index.html#tienda">Tienda</a>
+      <a href="#billetes">Billetes</a>
+    </div>
+
+    <!-- BOTÓN TICKET -->
+    <a
+      href="#billetes"
+      class="hidden rounded-2xl bg-marron px-5 py-3 text-sm text-blanco transition-colors hover:bg-dorado hover:text-marron md:inline-block">
+      Consigue el ticket de oro
+    </a>
+
+  </nav>
+</header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+
+    <!-- Aquí irán las secciones de la página -->
+
+  </main>
+
+  <!-- JAVASCRIPT -->
+  <script src="main.js"></script>
+
+</body>
+</html>
