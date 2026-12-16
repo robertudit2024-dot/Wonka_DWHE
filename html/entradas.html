@@ -128,8 +128,100 @@
   <!-- CONTENIDO PRINCIPAL -->
   <main>
 
-    <!-- Aquí irán las secciones de la página -->
+      <!-- SECCIÓN ESTADÍSTICAS -->
+  <section id="estadisticas" class="bg-marron px-6 py-16 text-blanco md:px-10 md:py-20">
 
+    <div class="mx-auto max-w-6xl">
+
+      <!-- TÍTULO -->
+      <h2 class="mb-14 text-center font-titulos text-3xl leading-tight md:mb-20 md:text-4xl">
+        La magia no se mide...<br>
+        pero podemos intentarlo
+      </h2>
+
+      <!-- CIFRAS -->
+      <div class="grid grid-cols-1 gap-12 text-center md:grid-cols-3 md:gap-8">
+
+        <!-- ENTRADAS VENDIDAS -->
+        <div class="contador">
+          <p class="font-titulos text-5xl md:text-6xl">
+            +<span class="numero" data-valor="125000">0</span>
+          </p>
+          <p class="mt-2 text-sm text-blanco/90 md:text-base">
+            entradas vendidas
+          </p>
+        </div>
+
+        <!-- DÍAS DE EXPOSICIÓN -->
+        <div class="contador">
+          <p class="font-titulos text-5xl md:text-6xl">
+            +<span class="numero" data-valor="180">0</span>
+          </p>
+          <p class="mt-2 text-sm text-blanco/90 md:text-base">
+            días de exposición
+          </p>
+        </div>
+
+        <!-- SATISFACCIÓN -->
+        <div class="contador">
+          <p class="font-titulos text-5xl md:text-6xl">
+            <span class="numero" data-valor="98">0</span>%
+          </p>
+          <p class="mt-2 text-sm text-blanco/90 md:text-base">
+            de satisfacción
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- SECCIÓN INVITACIÓN -->
+  <section id="invitacion" class="relative min-h-[440px] overflow-hidden bg-blanco px-6 py-12 md:min-h-[600px] md:px-12 md:py-16">
+
+    <!-- IMAGEN CHOCOLATE -->
+    <img
+      src="../img/Fragmento de chocolate brillante con migas.png"
+      alt="Tableta de chocolate"
+      class="absolute right-0 top-[-50%] z-10 w-[75%] max-w-[750px] object-contain md:top-[-8%] md:w-[65%]"    >
+
+    <!-- CONTENIDO -->
+    <div class="relative z-20 ml-[7%] flex flex-col md:ml-[12%]">
+
+      <div class="w-fit">
+
+        <!-- TEXTO SUPERIOR Y LÍNEA -->
+        <div class="mb-0 flex items-center gap-3 md:gap-4">
+          <p class="shrink-0 font-titulos text-base uppercase tracking-wide md:text-2xl">
+            Compra ya tus entradas
+          </p>
+
+          <span class="h-px w-12 bg-marron md:w-20"></span>
+        </div>
+
+        <!-- TITULAR -->
+        <h2 class="w-fit font-titulos text-[25vw] uppercase leading-[0.72] tracking-[-0.075em] text-marron md:text-[15vw]">
+          ES<br>
+          HOY
+        </h2>
+
+        <!-- TEXTO INFERIOR -->
+        <p class="mt-4 max-w-xl font-titulos text-sm text-marron md:mt-2 md:text-xl">
+          No dejes pasar la oportunidad de formar parte de esta experiencia.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  
   </main>
 
 
@@ -152,11 +244,11 @@
     <div class="grid grid-cols-1 gap-9 md:grid-cols-[1.5fr_1fr_0.7fr_0.7fr] md:gap-10">
 
       <!-- DESCRIPCIÓN -->
-      <div class="max-w-xs">
-        <p class="text-sm leading-snug md:text-base">
-          Nuestra fábrica lleva abierta desde 1923, acercando nuestra esencia y entretenimiento a todos.
-        </p>
-      </div>
+    <div class="max-w-xs">
+      <p class="font-titulos text-base leading-snug md:text-lg">
+        Un recorrido por la magia, los personajes y las historias que han convertido el universo de Wonka en algo inolvidable.
+      </p>
+    </div>
 
       <!-- SOBRE NOSOTROS -->
       <div>
@@ -192,6 +284,7 @@
 
         <ul class="flex flex-col gap-2 text-xs text-blanco/80">
           <li><a href="index.html" class="transition-opacity hover:opacity-60">Inicio</a></li>
+          <li><a href="historia.html" class="transition-opacity hover:opacity-60">Historia</a></li>
           <li><a href="entradas.html" class="transition-opacity hover:opacity-60">Entradas</a></li>
           <li><a href="index.html#tienda" class="transition-opacity hover:opacity-60">Tienda</a></li>
         </ul>
@@ -222,8 +315,13 @@
 <!-- Enlaces -->
 <!-- Jquery -->
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<!-- GSAP -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+<!-- SCROLLTRIGGER -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
 <!-- Java -->
 <script src="../js/script.js"></script>
+<script src="../js/entradas.js"></script>
 
 </body>
 </html>
