@@ -29,14 +29,39 @@
       --font-titulos: "Playfair Display", serif;
       --font-texto: "Inter", sans-serif;
     }
+
+      .barra-progreso {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background-color: #D3912F;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: crecer linear both;
+    animation-timeline: scroll(root);
+    z-index: 9999;
+  }
+
+  @keyframes crecer {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
   </style>
 
   <!-- CSS PROPIO -->
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="../css/styles.css">
 
 </head>
 
 <body class="bg-blanco font-texto text-marron">
+
+<!-- BARRA DE PROGRESO -->
+<div class="barra-progreso"></div>
 
 <header class="bg-blanco border-b border-marron/10">
   <nav class="relative flex items-center justify-between px-5 py-4 md:px-8">
@@ -61,7 +86,7 @@
     <div class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 text-sm md:flex lg:gap-10">
       <a href="index.html#historia">Historia</a>
       <a href="index.html#tienda">Tienda</a>
-      <a href="index.html#entradas">Entradas</a>
+      <a href="entradas.html">Entradas</a>
     </div>
 
     <!-- BOTÓN BILLETE DE ORO -->
