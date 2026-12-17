@@ -16,22 +16,20 @@ $(function () {
 });
 
 //PAGINA DE INICIO
-
 let contador = 0;
 
 function carga() {
   const porcentajeEl = document.getElementById("porcentaje");
-  const cargaEl = document.getElementById("carga");
   const btnEntrar = document.getElementById("entrar-fabrica");
 
-  if (!porcentajeEl || !cargaEl || !btnEntrar) return;
+  if (!porcentajeEl || !btnEntrar) return;
 
   if (contador <= 100) {
     porcentajeEl.textContent = contador + "%";
 
     if (contador === 100) {
       btnEntrar.disabled = false;
-      return; // Detiene el contador en 100% y espera el clic del usuario
+      return;
     }
 
     contador++;
@@ -39,22 +37,36 @@ function carga() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const cargaEl = document.getElementById("carga");
-  const btnEntrar = document.getElementById("entrar-fabrica");
+function configurarMenuMovil() {
+  const botonMenu = document.getElementById("boton-menu");
+  const panelMenu = document.getElementById("panel-menu");
+  const iconoMenu = document.getElementById("icono-menu");
 
-  if (btnEntrar && cargaEl) {
-    btnEntrar.addEventListener("click", () => {
-      if (!btnEntrar.disabled) {
-        cargaEl.style.top = "-100%";
+  if (!botonMenu || !panelMenu) return;
+
+  let abierto = false;
+
+  botonMenu.addEventListener("click", () => {
+    abierto = !abierto;
+    botonMenu.setAttribute("aria-expanded", String(abierto));
+
+    if (abierto) {
+      panelMenu.classList.remove("invisible", "-translate-y-4", "opacity-0");
+      panelMenu.classList.add("visible", "translate-y-0", "opacity-100");
+      if (iconoMenu) {
+        iconoMenu.classList.remove("fi-ss-menu-burger");
+        iconoMenu.classList.add("fi-ss-cross-small");
       }
-    });
-  }
-
-  carga();
-});
-
-
+    } else {
+      panelMenu.classList.remove("visible", "translate-y-0", "opacity-100");
+      panelMenu.classList.add("invisible", "-translate-y-4", "opacity-0");
+      if (iconoMenu) {
+        iconoMenu.classList.remove("fi-ss-cross-small");
+        iconoMenu.classList.add("fi-ss-menu-burger");
+      }
+    }
+  });
+}
 
 function generarTraviesas() {
   const ruta = document.getElementById("ruta-via");
@@ -144,10 +156,129 @@ function generarRielesParalelos() {
   grupo.appendChild(crearPath(brilloDer, "#d0d6dc", 2.5, 0.85));
 }
 
+function moverVagonConScroll() {
+  const svgVia = document.getElementById("svg-via");
+  const ruta = document.getElementById("ruta-via");
+  const vagon = document.getElementById("vagon-fabrica");
+  if (!svgVia || !ruta || !vagon) return;
+
+  const longitudTotal = ruta.getTotalLength();
+  let progresoActual = 0;
+  let ticking = false;
+
+  function calcularProgresoObjetivo() {
+    const rectSvg = svgVia.getBoundingClientRect();
+    const altoVentana = window.innerHeight || document.documentElement.clientHeight;
+
+    const inicioGatillo = altoVentana * 0.35;
+    const scrollEnVia = Math.max(0, inicioGatillo - rectSvg.top);
+    const distanciaScrollTotal = Math.max(1, (rectSvg.height - altoVentana * 0.25) * 1.35);
+
+    return Math.min(1, Math.max(0, scrollEnVia / distanciaScrollTotal));
+  }
+
+  function aplicarEnRuta(progreso) {
+    const distanciaEnRuta = progreso * longitudTotal;
+    const p1 = ruta.getPointAtLength(Math.max(0, distanciaEnRuta - 1));
+    const p2 = ruta.getPointAtLength(Math.min(longitudTotal, distanciaEnRuta + 1));
+
+    const anguloRad = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+    const anguloDeg = (anguloRad * 180) / Math.PI;
+
+    vagon.setAttribute(
+      "transform",
+      `translate(${p1.x.toFixed(1)}, ${p1.y.toFixed(1)}) rotate(${anguloDeg.toFixed(2)})`
+    );
+  }
+
+  function pasoAnimacion() {
+    const objetivo = calcularProgresoObjetivo();
+    progresoActual += (objetivo - progresoActual) * 0.1;
+
+    if (Math.abs(objetivo - progresoActual) < 0.0005) {
+      progresoActual = objetivo;
+    }
+
+    aplicarEnRuta(progresoActual);
+
+    if (progresoActual !== objetivo) {
+      window.requestAnimationFrame(pasoAnimacion);
+    } else {
+      ticking = false;
+    }
+  }
+
+  function solicitarActualizacion() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(pasoAnimacion);
+    }
+  }
+
+  window.addEventListener("scroll", solicitarActualizacion, { passive: true });
+  window.addEventListener("resize", solicitarActualizacion, { passive: true });
+  progresoActual = calcularProgresoObjetivo();
+  aplicarEnRuta(progresoActual);
+}
+
+function animarSeccionesConScroll() {
+  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const secciones = [
+    { id: "#seccion-historia", inicio: "top 92%", fin: "top 35%", blurInicial: 12, xInicial: -18 },
+    { id: "#seccion-tienda", inicio: "top 92%", fin: "top 35%", blurInicial: 12, xInicial: 18 },
+    { id: "#seccion-entradas", inicio: "top 92%", fin: "top 35%", blurInicial: 12, xInicial: -18 }
+  ];
+
+  secciones.forEach(({ id, inicio, fin, blurInicial, xInicial }) => {
+    const elemento = document.querySelector(id);
+    if (!elemento) return;
+
+    gsap.fromTo(
+      elemento,
+      {
+        opacity: 0,
+        filter: `blur(${blurInicial}px)`,
+        x: xInicial,
+        y: 16
+      },
+      {
+        opacity: 1,
+        filter: "blur(0px)",
+        x: 0,
+        y: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: elemento,
+          start: inicio,
+          end: fin,
+          scrub: 1.5
+        }
+      }
+    );
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  const cargaEl = document.getElementById("carga");
+  const btnEntrar = document.getElementById("entrar-fabrica");
+
+  if (btnEntrar && cargaEl) {
+    btnEntrar.addEventListener("click", () => {
+      if (!btnEntrar.disabled) {
+        cargaEl.style.transform = "translateY(-100%)";
+      }
+    });
+  }
+
+  configurarMenuMovil();
+  carga();
   generarTraviesas();
   generarRielesParalelos();
+  moverVagonConScroll();
+  animarSeccionesConScroll();
 });
-
 
 //PAGINA DE INICIO
