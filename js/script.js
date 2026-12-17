@@ -17,6 +17,15 @@ $(function () {
 
 //PAGINA DE INICIO
 let contador = 0;
+const CLAVE_CARGA = "elQuintoBillete_cargaCompletada";
+
+function ocultarCargaInmediata(cargaEl) {
+  if (!cargaEl) return;
+  cargaEl.style.transition = "none";
+  cargaEl.style.transform = "translateY(-100%)";
+  cargaEl.style.display = "none";
+  cargaEl.setAttribute("aria-hidden", "true");
+}
 
 function carga() {
   const porcentajeEl = document.getElementById("porcentaje");
@@ -29,6 +38,10 @@ function carga() {
 
     if (contador === 100) {
       btnEntrar.disabled = false;
+      const cargaEl = document.getElementById("carga");
+      if (cargaEl) {
+        cargaEl.setAttribute("aria-busy", "false");
+      }
       return;
     }
 
@@ -157,24 +170,22 @@ function generarRielesParalelos() {
 }
 
 function moverVagonConScroll() {
-  const svgVia = document.getElementById("svg-via");
   const ruta = document.getElementById("ruta-via");
   const vagon = document.getElementById("vagon-fabrica");
-  if (!svgVia || !ruta || !vagon) return;
+  if (!ruta || !vagon) return;
 
   const longitudTotal = ruta.getTotalLength();
   let progresoActual = 0;
   let ticking = false;
 
   function calcularProgresoObjetivo() {
-    const rectSvg = svgVia.getBoundingClientRect();
-    const altoVentana = window.innerHeight || document.documentElement.clientHeight;
+    const scrollActual = window.scrollY || window.pageYOffset || 0;
+    const scrollMaximo = Math.max(
+      1,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
 
-    const inicioGatillo = altoVentana * 0.35;
-    const scrollEnVia = Math.max(0, inicioGatillo - rectSvg.top);
-    const distanciaScrollTotal = Math.max(1, (rectSvg.height - altoVentana * 0.25) * 1.35);
-
-    return Math.min(1, Math.max(0, scrollEnVia / distanciaScrollTotal));
+    return Math.min(1, Math.max(0, scrollActual / scrollMaximo));
   }
 
   function aplicarEnRuta(progreso) {
@@ -193,7 +204,7 @@ function moverVagonConScroll() {
 
   function pasoAnimacion() {
     const objetivo = calcularProgresoObjetivo();
-    progresoActual += (objetivo - progresoActual) * 0.1;
+    progresoActual += (objetivo - progresoActual) * 0.08;
 
     if (Math.abs(objetivo - progresoActual) < 0.0005) {
       progresoActual = objetivo;
@@ -264,21 +275,36 @@ function animarSeccionesConScroll() {
 document.addEventListener("DOMContentLoaded", () => {
   const cargaEl = document.getElementById("carga");
   const btnEntrar = document.getElementById("entrar-fabrica");
+  const yaCargado = sessionStorage.getItem(CLAVE_CARGA) === "1";
 
-  if (btnEntrar && cargaEl) {
-    btnEntrar.addEventListener("click", () => {
-      if (!btnEntrar.disabled) {
-        cargaEl.style.transform = "translateY(-100%)";
-      }
-    });
+  if (yaCargado) {
+    ocultarCargaInmediata(cargaEl);
+  } else {
+    if (btnEntrar && cargaEl) {
+      btnEntrar.addEventListener("click", () => {
+        if (!btnEntrar.disabled) {
+          sessionStorage.setItem(CLAVE_CARGA, "1");
+          cargaEl.style.transform = "translateY(-100%)";
+          setTimeout(() => {
+            cargaEl.style.display = "none";
+            if (typeof ScrollTrigger !== "undefined") {
+              ScrollTrigger.refresh();
+            }
+          }, 520);
+        }
+      });
+    }
+    carga();
   }
 
   configurarMenuMovil();
-  carga();
   generarTraviesas();
   generarRielesParalelos();
   moverVagonConScroll();
   animarSeccionesConScroll();
-});
 
+  if (yaCargado && typeof ScrollTrigger !== "undefined") {
+    ScrollTrigger.refresh();
+  }
+});
 //PAGINA DE INICIO
