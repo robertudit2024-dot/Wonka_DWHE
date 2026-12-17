@@ -25,7 +25,6 @@
       --color-dorado: #D3912F;
       --color-marron: #450707;
       --color-blanco: #FFFFFF;
-
       --font-titulos: "Playfair Display", serif;
       --font-texto: "Inter", sans-serif;
     }
@@ -54,11 +53,28 @@
   </style>
 
   <!-- CSS PROPIO -->
-  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/style.css">
 
 </head>
 
 <body class="bg-blanco font-texto text-marron">
+
+
+
+
+<div id="carga" class="flex flex-col items-center justify-center gap-6 bg-marron text-blanco">
+  <p id="porcentaje" class="text-9xl font-titulos pb-3">0%</p>
+  <button
+    id="entrar-fabrica"
+    type="button"
+    disabled
+    class="px-[1rem] py-[0.5rem] rounded-[4px] font-medium bg-dorado text-marron opacity-35 cursor-not-allowed transition-[opacity,transform,background-color] duration-300 ease-in-out enabled:opacity-100 enabled:cursor-pointer enabled:hover:scale-[1.03]">
+    Entrar en la fábrica
+  </button>
+</div>
+
+
+
 
 <!-- BARRA DE PROGRESO -->
 <div class="barra-progreso"></div>
@@ -125,12 +141,9 @@
   </nav>
 </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <main>
 
-    <!-- Aquí irán las secciones de la página -->
 
-  </main>
+
 
 
 <!-- FOOTER -->
