@@ -135,6 +135,46 @@
   <!-- CONTENIDO PRINCIPAL -->
   <main>
 
+    <section id="portada" class="bg-blanco px-6 py-10 md:px-10 md:py-16">
+  <div class="mx-auto grid max-w-6xl items-center gap-4 text-center md:grid-cols-2 md:gap-x-8 md:text-left">
+
+    <h1 class="font-titulos uppercase md:col-start-1 md:self-end">
+      <span class="flex items-center gap-3 text-xl md:text-2xl">
+        Encuentra el
+        <span class="h-px flex-1 bg-marron"></span>
+      </span>
+      <span class="mt-2 block text-[19vw] leading-[0.85] tracking-[-0.06em] md:text-[min(10vw,8rem)]">
+        Quinto<br>Billete
+      </span>
+    </h1>
+
+    <model-viewer
+      id="sombrero"
+      src="../3d/sombrero_realista.glb"
+      alt="Sombrero de copa en 3D con gafas de latón"
+      camera-orbit="30deg 72deg auto"
+      camera-controls
+      disable-zoom
+      touch-action="pan-y"
+      interaction-prompt="none"
+      environment-image="neutral"
+      shadow-intensity="1"
+      exposure="1.1"
+      class="h-[75vw] w-full md:col-start-2 md:row-start-1 md:row-span-2 md:h-[34rem]">
+    </model-viewer>
+
+    <div class="md:col-start-1 md:self-start">
+      <p class="font-titulos text-xl font-bold md:text-2xl">Descubre la exposición del universo Wonka</p>
+      <a href="#billetes"
+        class="mt-4 inline-block w-full max-w-xs rounded-xl bg-marron px-6 py-3 text-center text-sm font-medium text-blanco transition-colors duration-300 hover:bg-dorado hover:text-marron md:max-w-md">
+        Consigue tu billete
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
       <!-- SECCIÓN ESTADÍSTICAS -->
   <section id="estadisticas" class="bg-marron px-6 py-16 text-blanco md:px-10 md:py-20">
 

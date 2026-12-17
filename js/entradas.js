@@ -106,3 +106,26 @@ const lenis = new Lenis({ anchors: true });
 lenis.on('scroll', ScrollTrigger.update);
 gsap.ticker.add((tiempo) => lenis.raf(tiempo * 1000));
 gsap.ticker.lagSmoothing(0);
+
+// El sombrero gira al hacer scroll por la portada
+gsap.registerPlugin(ScrollTrigger);
+
+const sombrero = document.querySelector('#sombrero');
+
+gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+  const orbita = { angulo: 30 };
+
+  gsap.to(orbita, {
+    angulo: -60,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '#portada',
+      start: 'top top',
+      end: 'bottom top',
+      scrub: true
+    },
+    onUpdate: () => {
+      sombrero.cameraOrbit = `${orbita.angulo}deg 72deg auto`;
+    }
+  });
+});
