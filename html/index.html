@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Entradas | El Quinto Billete</title>
+
+  <!-- TIPOGRAFÍAS -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- ICONOS -->
+  
+  <link
+    rel="stylesheet"
+    href="https://cdn-uicons.flaticon.com/4.0.0/uicons-solid-straight/css/uicons-solid-straight.css">
+
+  <!-- TAILWIND CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- COLORES Y TIPOGRAFÍAS PERSONALIZADOS -->
+  <style type="text/tailwindcss">
+    @theme {
+      --color-dorado: #D3912F;
+      --color-marron: #450707;
+      --color-blanco: #FFFFFF;
+      --font-titulos: "Playfair Display", serif;
+      --font-texto: "Inter", sans-serif;
+    }
+
+      .barra-progreso {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background-color: #D3912F;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: crecer linear both;
+    animation-timeline: scroll(root);
+    z-index: 9999;
+  }
+
+  @keyframes crecer {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  </style>
+
+  <!-- CSS PROPIO -->
+  <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body class="bg-blanco font-texto text-marron">
+
+
+
+
+<div id="carga" class="flex flex-col items-center justify-center gap-6 bg-marron text-blanco">
+  <p id="porcentaje" class="text-9xl font-titulos pb-3">0%</p>
+  <button
+    id="entrar-fabrica"
+    type="button"
+    disabled
+    class="px-[1rem] py-[0.5rem] rounded-[4px] font-medium bg-dorado text-marron opacity-35 cursor-not-allowed transition-[opacity,transform,background-color] duration-300 ease-in-out enabled:opacity-100 enabled:cursor-pointer enabled:hover:scale-[1.03]">
+    Entrar en la fábrica
+  </button>
+</div>
+
+
+
+
+<!-- BARRA DE PROGRESO -->
+<div class="barra-progreso"></div>
+
+<header class="bg-blanco border-b border-marron/10">
+  <nav class="relative flex items-center justify-between px-5 py-4 md:px-8">
+
+    <!-- LOGO -->
+    <a href="index.html"
+      class="shrink-0 text-center font-titulos uppercase leading-[0.2]">
+
+      <span class="block text-lg md:text-xl">
+        El Quinto Billete
+      </span>
+
+      <span class="-mt-2 flex items-center justify-center gap-2 text-sm tracking-[0.16em] md:text-base">
+        <span class="h-px w-5 bg-marron md:w-2"></span>
+        The Exhibition
+        <span class="h-px w-5 bg-marron md:w-2"></span>
+      </span>
+
+    </a>
+
+    <!-- MENÚ ESCRITORIO -->
+    <div class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 text-sm md:flex lg:gap-10">
+      <a href="historia.html">Historia</a>
+      <a href="tienda.html">Tienda</a>
+      <a href="entradas.html">Entradas</a>
+    </div>
+
+    <!-- BOTÓN BILLETE DE ORO -->
+    <a href="entradas.html"
+      class="hidden rounded-sm bg-marron px-4 py-3 text-xs font-medium text-blanco transition-colors duration-300 hover:bg-dorado hover:text-marron md:inline-block lg:px-5 lg:text-sm">
+      Consigue tu billete de oro
+    </a>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <button
+      id="boton-menu"
+      type="button"
+      aria-expanded="false"
+      aria-controls="panel-menu"
+      aria-label="Abrir menú"
+      class="flex items-center justify-center text-marron md:hidden"
+    >
+      <i id="icono-menu" class="fi fi-ss-menu-burger text-2xl"></i>
+    </button>
+
+    <!-- PANEL MENÚ MÓVIL -->
+    <div id="panel-menu"class="invisible absolute left-0 top-full z-50 w-full -translate-y-4 opacity-0 transition-all duration-300 md:hidden"
+  >
+      <div class="flex flex-col gap-6 bg-blanco px-6 py-8">
+        <a href="historia.html">Historia</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="entradas.html">Entradas</a>
+
+        <a href="entradas.html"
+          class="bg-marron px-4 py-3 text-center text-blanco transition-colors duration-300 hover:bg-dorado hover:text-marron">
+          Consigue tu billete de oro
+        </a>
+      </div>
+    </div>
+
+  </nav>
+</header>
+
+
+
+
+
+
+
+
+
+<section id="recorrido-fabrica" class="relative w-full bg-blanco py-16 md:py-24 overflow-x-clip">
+  <!-- Cabecera del recorrido -->
+  <div class="mx-auto max-w-4xl px-6 text-center mb-12 md:mb-16">
+    <p class="text-xs uppercase tracking-[0.25em] text-dorado font-medium mb-2">
+      El Quinto Billete · Recorrido
+    </p>
+    <h2 class="font-titulos text-3xl md:text-5xl text-marron">
+      Museo de la Fábrica
+    </h2>
+  </div>
+
+  <!-- Contenedor principal: vía curva + secciones -->
+  <div class="relative mx-auto max-w-6xl px-4 md:px-8">
+
+    <!-- RAIL CURVO REALISTA (SVG) -->
+    <div class="relative mx-auto w-full max-w-[760px]">
+      <svg
+        id="svg-via"
+        viewBox="0 0 900 1800"
+        class="w-full h-auto overflow-visible select-none"
+        aria-hidden="true"
+      >
+        <defs>
+          <!-- Gradiente metálico para los rieles de acero -->
+          <linearGradient id="acero-riel" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3f464e" />
+            <stop offset="35%" stop-color="#9aa3ad" />
+            <stop offset="55%" stop-color="#d8dee4" />
+            <stop offset="80%" stop-color="#5a626a" />
+            <stop offset="100%" stop-color="#2c3136" />
+          </linearGradient>
+
+          <!-- Sombra para dar profundidad sobre el fondo -->
+          <filter id="sombra-via" x="-15%" y="-10%" width="130%" height="120%">
+            <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#450707" flood-opacity="0.16" />
+          </filter>
+        </defs>
+
+        <!-- Balasto / base sutil bajo la vía -->
+        <path
+          id="ruta-centro"
+          d="M 450 40
+             C 450 220, 720 260, 720 470
+             C 720 690, 180 710, 180 940
+             C 180 1180, 720 1200, 720 1440
+             C 720 1600, 450 1660, 450 1760"
+          fill="none"
+          stroke="#450707"
+          stroke-opacity="0.08"
+          stroke-width="76"
+          stroke-linecap="round"
+        />
+
+        <!-- Contenedor donde JS generará las traviesas de madera realistas -->
+        <g id="traviesas-grupo" filter="url(#sombra-via)"></g>
+
+        <!-- Riel izquierdo (acero) -->
+        <path
+          d="M 450 40
+             C 450 220, 720 260, 720 470
+             C 720 690, 180 710, 180 940
+             C 180 1180, 720 1200, 720 1440
+             C 720 1600, 450 1660, 450 1760"
+          fill="none"
+          stroke="url(#acero-riel)"
+          stroke-width="9"
+          stroke-linecap="round"
+          transform="translate(-26, 0)"
+        />
+
+        <!-- Riel derecho (acero) -->
+        <path
+          d="M 450 40
+             C 450 220, 720 260, 720 470
+             C 720 690, 180 710, 180 940
+             C 180 1180, 720 1200, 720 1440
+             C 720 1600, 450 1660, 450 1760"
+          fill="none"
+          stroke="url(#acero-riel)"
+          stroke-width="9"
+          stroke-linecap="round"
+          transform="translate(26, 0)"
+        />
+
+        <!-- Pequeño brillo superior en cada riel -->
+        <path
+          d="M 450 40
+             C 450 220, 720 260, 720 470
+             C 720 690, 180 710, 180 940
+             C 180 1180, 720 1200, 720 1440
+             C 720 1600, 450 1660, 450 1760"
+          fill="none"
+          stroke="#ffffff"
+          stroke-opacity="0.45"
+          stroke-width="2"
+          stroke-linecap="round"
+          transform="translate(-27, -1)"
+        />
+        <path
+          d="M 450 40
+             C 450 220, 720 260, 720 470
+             C 720 690, 180 710, 180 940
+             C 180 1180, 720 1200, 720 1440
+             C 720 1600, 450 1660, 450 1760"
+          fill="none"
+          stroke="#ffffff"
+          stroke-opacity="0.45"
+          stroke-width="2"
+          stroke-linecap="round"
+          transform="translate(25, -1)"
+        />
+      </svg>
+
+      <!-- SECCIÓN 1: HISTORIA (arriba a la izquierda en escritorio) -->
+      <article
+        id="seccion-historia"
+        class="mt-8 md:mt-0 md:w-72 lg:w-80 md:absolute md:top-[18%] md:-left-16 lg:-left-28 rounded-sm border border-marron/15 bg-blanco/95 p-6 shadow-md backdrop-blur-xs"
+      >
+        <span class="text-xs font-medium uppercase tracking-widest text-dorado">01 · Estación</span>
+        <h3 class="mt-1 font-titulos text-2xl text-marron">La Historia</h3>
+        <p class="mt-2 text-sm leading-relaxed text-marron/80">
+          Descubre los orígenes secretos de la fábrica, sus salones más célebres y las historias detrás de cada receta.
+        </p>
+        <a
+          href="index.html#historia"
+          class="mt-4 inline-block text-xs font-medium uppercase tracking-wider text-marron underline decoration-dorado underline-offset-4 hover:text-dorado transition-colors"
+        >
+          Explorar historia →
+        </a>
+      </article>
+
+      <!-- SECCIÓN 2: TIENDA (centro a la derecha en escritorio) -->
+      <article
+        id="seccion-tienda"
+        class="mt-6 md:mt-0 md:w-72 lg:w-80 md:absolute md:top-[48%] md:-right-16 lg:-right-28 rounded-sm border border-marron/15 bg-blanco/95 p-6 shadow-md backdrop-blur-xs"
+      >
+        <span class="text-xs font-medium uppercase tracking-widest text-dorado">02 · Estación</span>
+        <h3 class="mt-1 font-titulos text-2xl text-marron">Tienda</h3>
+        <p class="mt-2 text-sm leading-relaxed text-marron/80">
+          Llévate a casa dulces de edición especial, objetos de colección y recuerdos exclusivos de la exposición.
+        </p>
+        <a
+          href="index.html#tienda"
+          class="mt-4 inline-block text-xs font-medium uppercase tracking-wider text-marron underline decoration-dorado underline-offset-4 hover:text-dorado transition-colors"
+        >
+          Ir a la tienda →
+        </a>
+      </article>
+
+      <!-- SECCIÓN 3: ENTRADAS (abajo a la izquierda en escritorio) -->
+      <article
+        id="seccion-entradas"
+        class="mt-6 md:mt-0 md:w-72 lg:w-80 md:absolute md:top-[76%] md:-left-16 lg:-left-28 rounded-sm border border-marron/15 bg-blanco/95 p-6 shadow-md backdrop-blur-xs"
+      >
+        <span class="text-xs font-medium uppercase tracking-widest text-dorado">03 · Estación</span>
+        <h3 class="mt-1 font-titulos text-2xl text-marron">Entradas</h3>
+        <p class="mt-2 text-sm leading-relaxed text-marron/80">
+          Reserva tu pase y consigue tu billete de oro para vivir la experiencia completa dentro de la fábrica.
+        </p>
+        <a
+          href="entradas.html"
+          class="mt-4 inline-block rounded-sm bg-marron px-4 py-2.5 text-xs font-medium text-blanco transition-colors hover:bg-dorado hover:text-marron"
+        >
+          Conseguir entradas
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer class="w-full overflow-hidden">
+
+  <!-- LOGOTIPO GIGANTE -->
+  <div class="relative flex items-end overflow-hidden bg-blanco px-5 pt-10 md:px-10 md:pt-14">
+
+    <span class="block w-full text-center font-titulos text-[19vw] leading-[0.8] tracking-[-0.07em] md:text-[16vw] translate-y-1">
+      WONKA
+    </span>
+
+  </div>
+
+  <!-- BLOQUE GRANATE -->
+  <div class="bg-marron px-6 py-10 text-blanco md:px-10 md:py-14">
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="grid grid-cols-1 gap-9 md:grid-cols-[1.5fr_1fr_0.7fr_0.7fr] md:gap-10">
+
+      <!-- DESCRIPCIÓN -->
+    <div class="max-w-xs">
+      <p class="font-titulos text-base leading-snug md:text-lg">
+        Un recorrido por la magia, los personajes y las historias que han convertido el universo de Wonka en algo inolvidable.
+      </p>
+    </div>
+
+      <!-- SOBRE NOSOTROS -->
+      <div>
+        <h3 class="mb-5 text-sm font-medium">
+          Sobre Nosotros
+        </h3>
+
+        <ul class="flex flex-col gap-2 text-xs text-blanco/80">
+          <li><a href="index.html#historia" class="transition-opacity hover:opacity-60">¿Quiénes somos?</a></li>
+          <li><a href="#" class="transition-opacity hover:opacity-60">FAQ</a></li>
+          <li><a href="index.html#historia" class="transition-opacity hover:opacity-60">Nuestra Historia</a></li>
+        </ul>
+      </div>
+
+      <!-- REDES SOCIALES -->
+      <div>
+        <h3 class="mb-5 text-sm font-medium">
+          Social
+        </h3>
+
+        <ul class="flex flex-col gap-2 text-xs text-blanco/80">
+          <li><a href="#" class="transition-opacity hover:opacity-60">Instagram</a></li>
+          <li><a href="#" class="transition-opacity hover:opacity-60">Twitter</a></li>
+          <li><a href="#" class="transition-opacity hover:opacity-60">TikTok</a></li>
+        </ul>
+      </div>
+
+      <!-- EXPLORA -->
+      <div>
+        <h3 class="mb-5 text-sm font-medium">
+          Explora
+        </h3>
+
+        <ul class="flex flex-col gap-2 text-xs text-blanco/80">
+          <li><a href="index.html" class="transition-opacity hover:opacity-60">Inicio</a></li>
+          <li><a href="historia.html" class="transition-opacity hover:opacity-60">Historia</a></li>
+          <li><a href="entradas.html" class="transition-opacity hover:opacity-60">Entradas</a></li>
+          <li><a href="index.html#tienda" class="transition-opacity hover:opacity-60">Tienda</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- SEPARADOR Y LOGOTIPO INFERIOR -->
+    <div class="mt-10 border-t border-blanco/40 pt-5 md:mt-14">
+
+      <div class="mt-4 flex flex-col gap-2 text-[10px] text-blanco/70 md:flex-row md:items-center md:justify-between">
+
+        <p>© 2026 EL QUINTO BILLETE — THE EXHIBITION</p>
+
+        <div class="flex gap-4">
+          <a href="#" class="transition-opacity hover:opacity-60">Aviso legal</a>
+          <a href="#" class="transition-opacity hover:opacity-60">Privacidad</a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>
+
+<!-- Enlaces -->
+<!-- Jquery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<!-- GSAP -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+<!-- SCROLLTRIGGER -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+<!-- Java -->
+<script src="../js/script.js"></script>
+
+</body>
+</html>
