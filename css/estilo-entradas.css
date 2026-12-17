@@ -1,0 +1,14 @@
+@keyframes rebote {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+@layer components {
+  .flechas {
+    animation: rebote 1.6s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flechas { animation: none; }
+}
