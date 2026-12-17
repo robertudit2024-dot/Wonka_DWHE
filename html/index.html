@@ -143,188 +143,215 @@
 
 
 
-
-
-
-
-
-
-<section id="recorrido-fabrica" class="relative w-full bg-blanco py-16 md:py-24 overflow-x-clip">
-  <!-- Cabecera del recorrido -->
-  <div class="mx-auto max-w-4xl px-6 text-center mb-12 md:mb-16">
-    <p class="text-xs uppercase tracking-[0.25em] text-dorado font-medium mb-2">
-      El Quinto Billete · Recorrido
-    </p>
-    <h2 class="font-titulos text-3xl md:text-5xl text-marron">
-      Museo de la Fábrica
-    </h2>
-  </div>
-
-  <!-- Contenedor principal: vía curva + secciones -->
-  <div class="relative mx-auto max-w-6xl px-4 md:px-8">
-
-    <!-- RAIL CURVO REALISTA (SVG) -->
-    <div class="relative mx-auto w-full max-w-[760px]">
-      <svg
-        id="svg-via"
-        viewBox="0 0 900 1800"
-        class="w-full h-auto overflow-visible select-none"
-        aria-hidden="true"
-      >
-        <defs>
-          <!-- Gradiente metálico para los rieles de acero -->
-          <linearGradient id="acero-riel" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#3f464e" />
-            <stop offset="35%" stop-color="#9aa3ad" />
-            <stop offset="55%" stop-color="#d8dee4" />
-            <stop offset="80%" stop-color="#5a626a" />
-            <stop offset="100%" stop-color="#2c3136" />
-          </linearGradient>
-
-          <!-- Sombra para dar profundidad sobre el fondo -->
-          <filter id="sombra-via" x="-15%" y="-10%" width="130%" height="120%">
-            <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#450707" flood-opacity="0.16" />
-          </filter>
-        </defs>
-
-        <!-- Balasto / base sutil bajo la vía -->
-        <path
-          id="ruta-centro"
-          d="M 450 40
-             C 450 220, 720 260, 720 470
-             C 720 690, 180 710, 180 940
-             C 180 1180, 720 1200, 720 1440
-             C 720 1600, 450 1660, 450 1760"
-          fill="none"
-          stroke="#450707"
-          stroke-opacity="0.08"
-          stroke-width="76"
-          stroke-linecap="round"
-        />
-
-        <!-- Contenedor donde JS generará las traviesas de madera realistas -->
-        <g id="traviesas-grupo" filter="url(#sombra-via)"></g>
-
-        <!-- Riel izquierdo (acero) -->
-        <path
-          d="M 450 40
-             C 450 220, 720 260, 720 470
-             C 720 690, 180 710, 180 940
-             C 180 1180, 720 1200, 720 1440
-             C 720 1600, 450 1660, 450 1760"
-          fill="none"
-          stroke="url(#acero-riel)"
-          stroke-width="9"
-          stroke-linecap="round"
-          transform="translate(-26, 0)"
-        />
-
-        <!-- Riel derecho (acero) -->
-        <path
-          d="M 450 40
-             C 450 220, 720 260, 720 470
-             C 720 690, 180 710, 180 940
-             C 180 1180, 720 1200, 720 1440
-             C 720 1600, 450 1660, 450 1760"
-          fill="none"
-          stroke="url(#acero-riel)"
-          stroke-width="9"
-          stroke-linecap="round"
-          transform="translate(26, 0)"
-        />
-
-        <!-- Pequeño brillo superior en cada riel -->
-        <path
-          d="M 450 40
-             C 450 220, 720 260, 720 470
-             C 720 690, 180 710, 180 940
-             C 180 1180, 720 1200, 720 1440
-             C 720 1600, 450 1660, 450 1760"
-          fill="none"
-          stroke="#ffffff"
-          stroke-opacity="0.45"
-          stroke-width="2"
-          stroke-linecap="round"
-          transform="translate(-27, -1)"
-        />
-        <path
-          d="M 450 40
-             C 450 220, 720 260, 720 470
-             C 720 690, 180 710, 180 940
-             C 180 1180, 720 1200, 720 1440
-             C 720 1600, 450 1660, 450 1760"
-          fill="none"
-          stroke="#ffffff"
-          stroke-opacity="0.45"
-          stroke-width="2"
-          stroke-linecap="round"
-          transform="translate(25, -1)"
-        />
-      </svg>
-
-      <!-- SECCIÓN 1: HISTORIA (arriba a la izquierda en escritorio) -->
-      <article
-        id="seccion-historia"
-        class="mt-8 md:mt-0 md:w-72 lg:w-80 md:absolute md:top-[18%] md:-left-16 lg:-left-28 rounded-sm border border-marron/15 bg-blanco/95 p-6 shadow-md backdrop-blur-xs"
-      >
-        <span class="text-xs font-medium uppercase tracking-widest text-dorado">01 · Estación</span>
-        <h3 class="mt-1 font-titulos text-2xl text-marron">La Historia</h3>
-        <p class="mt-2 text-sm leading-relaxed text-marron/80">
-          Descubre los orígenes secretos de la fábrica, sus salones más célebres y las historias detrás de cada receta.
+<!-- CONTENIDO PRINCIPAL: RAIL CON CURVAS, SECCIONES Y VAGÓN -->
+  <main>
+    <section id="recorrido-fabrica" class="relative w-full bg-blanco py-16 md:py-28 lg:py-32 overflow-x-clip">
+      <!-- Cabecera del recorrido -->
+      <div class="mx-auto max-w-4xl px-6 text-center mb-12 md:mb-20 lg:mb-24">
+        <p class="text-xs uppercase tracking-[0.25em] text-dorado font-medium mb-2">
+          El Quinto Billete · Recorrido
         </p>
-        <a
-          href="index.html#historia"
-          class="mt-4 inline-block text-xs font-medium uppercase tracking-wider text-marron underline decoration-dorado underline-offset-4 hover:text-dorado transition-colors"
-        >
-          Explorar historia →
-        </a>
-      </article>
+        <h2 class="font-titulos text-4xl sm:text-5xl md:text-6xl text-marron">
+          Museo de la Fábrica
+        </h2>
+      </div>
 
-      <!-- SECCIÓN 2: TIENDA (centro a la derecha en escritorio) -->
-      <article
-        id="seccion-tienda"
-        class="mt-6 md:mt-0 md:w-72 lg:w-80 md:absolute md:top-[48%] md:-right-16 lg:-right-28 rounded-sm border border-marron/15 bg-blanco/95 p-6 shadow-md backdrop-blur-xs"
-      >
-        <span class="text-xs font-medium uppercase tracking-widest text-dorado">02 · Estación</span>
-        <h3 class="mt-1 font-titulos text-2xl text-marron">Tienda</h3>
-        <p class="mt-2 text-sm leading-relaxed text-marron/80">
-          Llévate a casa dulces de edición especial, objetos de colección y recuerdos exclusivos de la exposición.
-        </p>
-        <a
-          href="index.html#tienda"
-          class="mt-4 inline-block text-xs font-medium uppercase tracking-wider text-marron underline decoration-dorado underline-offset-4 hover:text-dorado transition-colors"
-        >
-          Ir a la tienda →
-        </a>
-      </article>
+      <!-- Contenedor principal -->
+      <div class="relative mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
 
-      <!-- SECCIÓN 3: ENTRADAS (abajo a la izquierda en escritorio) -->
-      <article
-        id="seccion-entradas"
-        class="mt-6 md:mt-0 md:w-72 lg:w-80 md:absolute md:top-[76%] md:-left-16 lg:-left-28 rounded-sm border border-marron/15 bg-blanco/95 p-6 shadow-md backdrop-blur-xs"
-      >
-        <span class="text-xs font-medium uppercase tracking-widest text-dorado">03 · Estación</span>
-        <h3 class="mt-1 font-titulos text-2xl text-marron">Entradas</h3>
-        <p class="mt-2 text-sm leading-relaxed text-marron/80">
-          Reserva tu pase y consigue tu billete de oro para vivir la experiencia completa dentro de la fábrica.
-        </p>
-        <a
-          href="entradas.html"
-          class="mt-4 inline-block rounded-sm bg-marron px-4 py-2.5 text-xs font-medium text-blanco transition-colors hover:bg-dorado hover:text-marron"
-        >
-          Conseguir entradas
-        </a>
-      </article>
-    </div>
-  </div>
-</section>
+        <!-- Contenedor de la vía -->
+        <div class="relative mx-auto w-full max-w-[360px] sm:max-w-[440px] md:max-w-[420px] lg:max-w-[600px] xl:max-w-[720px]">
 
+          <!-- RAIL CON CURVAS DE DISTINTOS TAMAÑOS, SALIDA LATERAL Y VAGÓN (SVG) -->
+          <svg
+            id="svg-via"
+            viewBox="0 0 900 3200"
+            class="w-full h-auto overflow-visible select-none"
+            aria-hidden="true"
+          >
+            <defs>
+              <!-- Trazado único de la vía con curvas variadas y salida lateral al final -->
+              <path
+                id="ruta-via"
+                d="M 450 50
+                   C 450 210, 780 230, 780 460
+                   C 780 650, 480 610, 480 770
+                   C 480 910, 810 920, 810 1120
+                   C 810 1420, 110 1360, 110 1720
+                   C 110 1940, 390 1910, 390 2070
+                   C 390 2240, 130 2230, 130 2450
+                   C 130 2780, 770 2740, 770 2980
+                   C 770 3070, 920 3090, 1120 3090
+                   L 2400 3090"
+              />
 
+              <!-- Sombra para dar profundidad sobre el fondo -->
+              <filter id="sombra-via" x="-15%" y="-10%" width="130%" height="120%">
+                <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#450707" flood-opacity="0.16" />
+              </filter>
 
+              <!-- Sombra proyectada bajo el vagón -->
+              <filter id="sombra-vagon" x="-25%" y="-25%" width="150%" height="150%">
+                <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.32" />
+              </filter>
 
+              <!-- Degradado de carrocería granate con volumen -->
+              <linearGradient id="carroceria-vagon" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#6b1111" />
+                <stop offset="45%" stop-color="#450707" />
+                <stop offset="100%" stop-color="#240303" />
+              </linearGradient>
 
+              <!-- Degradado metálico dorado para molduras y faros -->
+              <linearGradient id="oro-vagon" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f2c46d" />
+                <stop offset="50%" stop-color="#D3912F" />
+                <stop offset="100%" stop-color="#8c5b14" />
+              </linearGradient>
 
+              <!-- Degradado acero para topes -->
+              <linearGradient id="acero-vagon" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#d8dee4" />
+                <stop offset="50%" stop-color="#7d858e" />
+                <stop offset="100%" stop-color="#343a40" />
+              </linearGradient>
+            </defs>
 
+            <!-- Balasto / base sutil -->
+            <use
+              id="ruta-centro"
+              href="#ruta-via"
+              fill="none"
+              stroke="#450707"
+              stroke-opacity="0.08"
+              stroke-width="80"
+              stroke-linecap="round"
+            />
+
+            <!-- Traviesas generadas por JS -->
+            <g id="traviesas-grupo" filter="url(#sombra-via)"></g>
+
+            <!-- Rieles paralelos y brillos generados por JS -->
+            <g id="rieles-grupo"></g>
+
+<g id="vagon-fabrica" style="will-change: transform;">
+  <defs>
+    <filter id="sombra-vagon-wonka" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#1a0606" flood-opacity="0.38" />
+    </filter>
+
+    <linearGradient id="chapa-fabrica-v2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#611919" />
+      <stop offset="48%" stop-color="#3a0909" />
+      <stop offset="100%" stop-color="#1c0404" />
+    </linearGradient>
+
+    <linearGradient id="oro-vivo-v2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe096" />
+      <stop offset="45%" stop-color="#D3912F" />
+      <stop offset="100%" stop-color="#7a4909" />
+    </linearGradient>
+
+    <linearGradient id="acero-pulido-v2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e3e8ee" />
+      <stop offset="50%" stop-color="#87909a" />
+      <stop offset="100%" stop-color="#3b4148" />
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#sombra-vagon-wonka)">
+    <!-- Parachoques reforzados -->
+    <rect x="-56" y="-15" width="9" height="30" rx="2.5" fill="url(#acero-pulido-v2)" stroke="#1b1e22" stroke-width="1.5" />
+    <rect x="47" y="-15" width="9" height="30" rx="2.5" fill="url(#acero-pulido-v2)" stroke="#1b1e22" stroke-width="1.5" />
+
+    <!-- Chasis base con borde dorado sutil -->
+    <rect x="-47" y="-21.5" width="94" height="43" rx="4" fill="#1e1210" stroke="url(#oro-vivo-v2)" stroke-width="1.1" />
+
+    <!-- Cubierta principal granate -->
+    <rect x="-44" y="-18.5" width="88" height="37" rx="3" fill="url(#chapa-fabrica-v2)" stroke="#8c3b2b" stroke-width="1.2" />
+
+    <!-- Costuras de chapa -->
+    <line x1="-17" y1="-18.5" x2="-17" y2="18.5" stroke="#140303" stroke-width="1.8" />
+    <line x1="17" y1="-18.5" x2="17" y2="18.5" stroke="#140303" stroke-width="1.8" />
+
+    <!-- Tuberías doradas que conectan los extremos con el depósito central -->
+    <path d="M -38 -7 L -10 -7" fill="none" stroke="url(#oro-vivo-v2)" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M -38 7 L -10 7" fill="none" stroke="url(#oro-vivo-v2)" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M 12 -7 L 38 -7" fill="none" stroke="url(#oro-vivo-v2)" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M 12 7 L 38 7" fill="none" stroke="url(#oro-vivo-v2)" stroke-width="2.6" stroke-linecap="round" />
+
+    <!-- Válvulas / volantes pequeños en las tuberías -->
+    <circle cx="-26" cy="-7" r="2.8" fill="#D3912F" stroke="#3a2004" stroke-width="1" />
+    <circle cx="26" cy="7" r="2.8" fill="#D3912F" stroke="#3a2004" stroke-width="1" />
+
+    <!-- Depósito cilíndrico central dorado con bandas -->
+    <rect x="-12" y="-13" width="25" height="26" rx="7" fill="url(#oro-vivo-v2)" stroke="#3d2305" stroke-width="1.5" />
+    <line x1="-4" y1="-13" x2="-4" y2="13" stroke="#633a08" stroke-width="2.2" />
+    <line x1="6" y1="-13" x2="6" y2="13" stroke="#633a08" stroke-width="2.2" />
+    <line x1="-8" y1="-8" x2="10" y2="-8" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round" />
+
+    <!-- Pequeña cúpula/chimenea en el depósito -->
+    <circle cx="1" cy="0" r="4.5" fill="#450707" stroke="#ffe096" stroke-width="1.2" />
+    <circle cx="1" cy="0" r="1.8" fill="#ffe096" />
+
+    <!-- Remaches perimetrales -->
+    <g fill="#f2c46d">
+      <circle cx="-41" cy="-15.5" r="1.2" />
+      <circle cx="-27" cy="-15.5" r="1.2" />
+      <circle cx="-13" cy="-15.5" r="1.2" />
+      <circle cx="13" cy="-15.5" r="1.2" />
+      <circle cx="27" cy="-15.5" r="1.2" />
+      <circle cx="41" cy="-15.5" r="1.2" />
+      <circle cx="-41" cy="15.5" r="1.2" />
+      <circle cx="-27" cy="15.5" r="1.2" />
+      <circle cx="-13" cy="15.5" r="1.2" />
+      <circle cx="13" cy="15.5" r="1.2" />
+      <circle cx="27" cy="15.5" r="1.2" />
+      <circle cx="41" cy="15.5" r="1.2" />
+    </g>
+
+    <!-- Faro frontal cálido -->
+    <circle cx="44.5" cy="0" r="4.5" fill="#fff0b3" stroke="url(#oro-vivo-v2)" stroke-width="1.5" />
+    <circle cx="45.5" cy="0" r="1.8" fill="#ffffff" />
+  </g>
+</g>
+          </svg>
+
+          <!-- SECCIONES (títulos grandes de menú) -->
+          <div class="pointer-events-none absolute inset-0 flex flex-col justify-between py-[12%] md:block md:py-0">
+
+            <!-- SECCIÓN 1: HISTORIA -->
+            <a
+              id="seccion-historia"
+              href="index.html#historia"
+              class="pointer-events-auto self-center rounded-sm bg-blanco/85 px-4 py-2 backdrop-blur-xs md:bg-transparent md:p-0 md:backdrop-blur-none md:absolute md:top-[20%] md:right-full md:mr-6 lg:mr-12 xl:mr-16 block whitespace-nowrap font-titulos text-5xl sm:text-6xl md:text-5xl lg:text-7xl xl:text-8xl leading-none tracking-tight text-marron transition-colors duration-300 hover:text-dorado"
+            >
+              Historia
+            </a>
+
+            <!-- SECCIÓN 2: TIENDA -->
+            <a
+              id="seccion-tienda"
+              href="index.html#tienda"
+              class="pointer-events-auto self-center rounded-sm bg-blanco/85 px-4 py-2 backdrop-blur-xs md:bg-transparent md:p-0 md:backdrop-blur-none md:absolute md:top-[52%] md:left-full md:ml-6 lg:ml-12 xl:ml-16 block whitespace-nowrap font-titulos text-5xl sm:text-6xl md:text-5xl lg:text-7xl xl:text-8xl leading-none tracking-tight text-marron transition-colors duration-300 hover:text-dorado"
+            >
+              Tienda
+            </a>
+
+            <!-- SECCIÓN 3: ENTRADAS -->
+            <a
+              id="seccion-entradas"
+              href="entradas.html"
+              class="pointer-events-auto self-center rounded-sm bg-blanco/85 px-4 py-2 backdrop-blur-xs md:bg-transparent md:p-0 md:backdrop-blur-none md:absolute md:top-[82%] md:right-full md:mr-6 lg:mr-12 xl:mr-16 block whitespace-nowrap font-titulos text-5xl sm:text-6xl md:text-5xl lg:text-7xl xl:text-8xl leading-none tracking-tight text-marron transition-colors duration-300 hover:text-dorado"
+            >
+              Entradas
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
 
 
