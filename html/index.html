@@ -25,7 +25,6 @@
       --color-dorado: #D3912F;
       --color-marron: #450707;
       --color-blanco: #FFFFFF;
-
       --font-titulos: "Playfair Display", serif;
       --font-texto: "Inter", sans-serif;
     }
@@ -54,11 +53,28 @@
   </style>
 
   <!-- CSS PROPIO -->
-  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/style.css">
 
 </head>
 
 <body class="bg-blanco font-texto text-marron">
+
+
+
+
+<div id="carga" class="flex flex-col items-center justify-center gap-6 bg-marron text-blanco">
+  <p id="porcentaje" class="text-9xl font-titulos pb-3">0%</p>
+  <button
+    id="entrar-fabrica"
+    type="button"
+    disabled
+    class="px-[1rem] py-[0.5rem] rounded-[4px] font-medium bg-dorado text-marron opacity-35 cursor-not-allowed transition-[opacity,transform,background-color] duration-300 ease-in-out enabled:opacity-100 enabled:cursor-pointer enabled:hover:scale-[1.03]">
+    Entrar en la fábrica
+  </button>
+</div>
+
+
+
 
 <!-- BARRA DE PROGRESO -->
 <div class="barra-progreso"></div>
@@ -84,8 +100,8 @@
 
     <!-- MENÚ ESCRITORIO -->
     <div class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 text-sm md:flex lg:gap-10">
-      <a href="index.html#historia">Historia</a>
-      <a href="index.html#tienda">Tienda</a>
+      <a href="historia.html">Historia</a>
+      <a href="tienda.html">Tienda</a>
       <a href="entradas.html">Entradas</a>
     </div>
 
@@ -111,8 +127,8 @@
     <div id="panel-menu"class="invisible absolute left-0 top-full z-50 w-full -translate-y-4 opacity-0 transition-all duration-300 md:hidden"
   >
       <div class="flex flex-col gap-6 bg-blanco px-6 py-8">
-        <a href="index.html#historia">Historia</a>
-        <a href="index.html#tienda">Tienda</a>
+        <a href="historia.html">Historia</a>
+        <a href="tienda.html">Tienda</a>
         <a href="entradas.html">Entradas</a>
 
         <a href="entradas.html"
@@ -125,12 +141,193 @@
   </nav>
 </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <main>
 
-    <!-- Aquí irán las secciones de la página -->
 
-  </main>
+
+
+
+
+
+
+<section id="recorrido-fabrica" class="relative w-full bg-blanco py-16 md:py-24 overflow-x-clip">
+  <!-- Cabecera del recorrido -->
+  <div class="mx-auto max-w-4xl px-6 text-center mb-12 md:mb-16">
+    <p class="text-xs uppercase tracking-[0.25em] text-dorado font-medium mb-2">
+      El Quinto Billete · Recorrido
+    </p>
+    <h2 class="font-titulos text-3xl md:text-5xl text-marron">
+      Museo de la Fábrica
+    </h2>
+  </div>
+
+  <!-- Contenedor principal: vía curva + secciones -->
+  <div class="relative mx-auto max-w-6xl px-4 md:px-8">
+
+    <!-- RAIL CURVO REALISTA (SVG) -->
+    <div class="relative mx-auto w-full max-w-[760px]">
+      <svg
+        id="svg-via"
+        viewBox="0 0 900 1800"
+        class="w-full h-auto overflow-visible select-none"
+        aria-hidden="true"
+      >
+        <defs>
+          <!-- Gradiente metálico para los rieles de acero -->
+          <linearGradient id="acero-riel" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3f464e" />
+            <stop offset="35%" stop-color="#9aa3ad" />
+            <stop offset="55%" stop-color="#d8dee4" />
+            <stop offset="80%" stop-color="#5a626a" />
+            <stop offset="100%" stop-color="#2c3136" />
+          </linearGradient>
+
+          <!-- Sombra para dar profundidad sobre el fondo -->
+          <filter id="sombra-via" x="-15%" y="-10%" width="130%" height="120%">
+            <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#450707" flood-opacity="0.16" />
+          </filter>
+        </defs>
+
+        <!-- Balasto / base sutil bajo la vía -->
+        <path
+          id="ruta-centro"
+          d="M 450 40
+             C 450 220, 720 260, 720 470
+             C 720 690, 180 710, 180 940
+             C 180 1180, 720 1200, 720 1440
+             C 720 1600, 450 1660, 450 1760"
+          fill="none"
+          stroke="#450707"
+          stroke-opacity="0.08"
+          stroke-width="76"
+          stroke-linecap="round"
+        />
+
+        <!-- Contenedor donde JS generará las traviesas de madera realistas -->
+        <g id="traviesas-grupo" filter="url(#sombra-via)"></g>
+
+        <!-- Riel izquierdo (acero) -->
+        <path
+          d="M 450 40
+             C 450 220, 720 260, 720 470
+             C 720 690, 180 710, 180 940
+             C 180 1180, 720 1200, 720 1440
+             C 720 1600, 450 1660, 450 1760"
+          fill="none"
+          stroke="url(#acero-riel)"
+          stroke-width="9"
+          stroke-linecap="round"
+          transform="translate(-26, 0)"
+        />
+
+        <!-- Riel derecho (acero) -->
+        <path
+          d="M 450 40
+             C 450 220, 720 260, 720 470
+             C 720 690, 180 710, 180 940
+             C 180 1180, 720 1200, 720 1440
+             C 720 1600, 450 1660, 450 1760"
+          fill="none"
+          stroke="url(#acero-riel)"
+          stroke-width="9"
+          stroke-linecap="round"
+          transform="translate(26, 0)"
+        />
+
+        <!-- Pequeño brillo superior en cada riel -->
+        <path
+          d="M 450 40
+             C 450 220, 720 260, 720 470
+             C 720 690, 180 710, 180 940
+             C 180 1180, 720 1200, 720 1440
+             C 720 1600, 450 1660, 450 1760"
+          fill="none"
+          stroke="#ffffff"
+          stroke-opacity="0.45"
+          stroke-width="2"
+          stroke-linecap="round"
+          transform="translate(-27, -1)"
+        />
+        <path
+          d="M 450 40
+             C 450 220, 720 260, 720 470
+             C 720 690, 180 710, 180 940
+             C 180 1180, 720 1200, 720 1440
+             C 720 1600, 450 1660, 450 1760"
+          fill="none"
+          stroke="#ffffff"
+          stroke-opacity="0.45"
+          stroke-width="2"
+          stroke-linecap="round"
+          transform="translate(25, -1)"
+        />
+      </svg>
+
+      <!-- SECCIÓN 1: HISTORIA (arriba a la izquierda en escritorio) -->
+      <article
+        id="seccion-historia"
+        class="mt-8 md:mt-0 md:w-72 lg:w-80 md:absolute md:top-[18%] md:-left-16 lg:-left-28 rounded-sm border border-marron/15 bg-blanco/95 p-6 shadow-md backdrop-blur-xs"
+      >
+        <span class="text-xs font-medium uppercase tracking-widest text-dorado">01 · Estación</span>
+        <h3 class="mt-1 font-titulos text-2xl text-marron">La Historia</h3>
+        <p class="mt-2 text-sm leading-relaxed text-marron/80">
+          Descubre los orígenes secretos de la fábrica, sus salones más célebres y las historias detrás de cada receta.
+        </p>
+        <a
+          href="index.html#historia"
+          class="mt-4 inline-block text-xs font-medium uppercase tracking-wider text-marron underline decoration-dorado underline-offset-4 hover:text-dorado transition-colors"
+        >
+          Explorar historia →
+        </a>
+      </article>
+
+      <!-- SECCIÓN 2: TIENDA (centro a la derecha en escritorio) -->
+      <article
+        id="seccion-tienda"
+        class="mt-6 md:mt-0 md:w-72 lg:w-80 md:absolute md:top-[48%] md:-right-16 lg:-right-28 rounded-sm border border-marron/15 bg-blanco/95 p-6 shadow-md backdrop-blur-xs"
+      >
+        <span class="text-xs font-medium uppercase tracking-widest text-dorado">02 · Estación</span>
+        <h3 class="mt-1 font-titulos text-2xl text-marron">Tienda</h3>
+        <p class="mt-2 text-sm leading-relaxed text-marron/80">
+          Llévate a casa dulces de edición especial, objetos de colección y recuerdos exclusivos de la exposición.
+        </p>
+        <a
+          href="index.html#tienda"
+          class="mt-4 inline-block text-xs font-medium uppercase tracking-wider text-marron underline decoration-dorado underline-offset-4 hover:text-dorado transition-colors"
+        >
+          Ir a la tienda →
+        </a>
+      </article>
+
+      <!-- SECCIÓN 3: ENTRADAS (abajo a la izquierda en escritorio) -->
+      <article
+        id="seccion-entradas"
+        class="mt-6 md:mt-0 md:w-72 lg:w-80 md:absolute md:top-[76%] md:-left-16 lg:-left-28 rounded-sm border border-marron/15 bg-blanco/95 p-6 shadow-md backdrop-blur-xs"
+      >
+        <span class="text-xs font-medium uppercase tracking-widest text-dorado">03 · Estación</span>
+        <h3 class="mt-1 font-titulos text-2xl text-marron">Entradas</h3>
+        <p class="mt-2 text-sm leading-relaxed text-marron/80">
+          Reserva tu pase y consigue tu billete de oro para vivir la experiencia completa dentro de la fábrica.
+        </p>
+        <a
+          href="entradas.html"
+          class="mt-4 inline-block rounded-sm bg-marron px-4 py-2.5 text-xs font-medium text-blanco transition-colors hover:bg-dorado hover:text-marron"
+        >
+          Conseguir entradas
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
 
 
 <!-- FOOTER -->
