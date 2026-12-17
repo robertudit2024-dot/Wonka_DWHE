@@ -53,3 +53,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
   carga();
 });
+
+
+
+function generarTraviesas() {
+  const ruta = document.getElementById("ruta-centro");
+  const grupo = document.getElementById("traviesas-grupo");
+  if (!ruta || !grupo) return;
+
+  grupo.innerHTML = "";
+  const longitudTotal = ruta.getTotalLength();
+  const separacion = 26; // distancia entre traviesas
+
+  for (let d = 20; d <= longitudTotal - 20; d += separacion) {
+    const p1 = ruta.getPointAtLength(Math.max(0, d - 1));
+    const p2 = ruta.getPointAtLength(Math.min(longitudTotal, d + 1));
+
+    const anguloRad = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+    const anguloDeg = (anguloRad * 180) / Math.PI + 90;
+
+    const traviesa = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    traviesa.setAttribute("x", -38);
+    traviesa.setAttribute("y", -5);
+    traviesa.setAttribute("width", 76);
+    traviesa.setAttribute("height", 10);
+    traviesa.setAttribute("rx", 2);
+    traviesa.setAttribute("fill", "#2c160b");
+    traviesa.setAttribute("stroke", "#180b05");
+    traviesa.setAttribute("stroke-width", "1");
+    traviesa.setAttribute("transform", `translate(${p1.x}, ${p1.y}) rotate(${anguloDeg})`);
+
+    grupo.appendChild(traviesa);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  generarTraviesas();
+});
