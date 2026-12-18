@@ -63,7 +63,7 @@
 <!-- BARRA DE PROGRESO -->
 <div class="barra-progreso"></div>
 
-<header class="bg-blanco border-b border-marron/10">
+<header class="sticky top-0 z-50 bg-blanco border-b border-marron/10">
   <nav class="relative flex items-center justify-between px-5 py-4 md:px-8">
 
     <!-- LOGO -->
@@ -84,8 +84,8 @@
 
     <!-- MENÚ ESCRITORIO -->
     <div class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 text-sm md:flex lg:gap-10">
-      <a href="index.html#historia">Historia</a>
-      <a href="index.html#tienda">Tienda</a>
+      <a href="historia.html">Historia</a>
+      <a href="tienda.html">Tienda</a>
       <a href="entradas.html">Entradas</a>
     </div>
 
@@ -111,11 +111,11 @@
     <div id="panel-menu"class="invisible absolute left-0 top-full z-50 w-full -translate-y-4 opacity-0 transition-all duration-300 md:hidden"
   >
       <div class="flex flex-col gap-6 bg-blanco px-6 py-8">
-        <a href="index.html#historia">Historia</a>
-        <a href="index.html#tienda">Tienda</a>
-        <a href="index.html#entradas">Entradas</a>
+        <a href="historia.html">Historia</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="entradas.html">Entradas</a>
 
-        <a href="index.html#entradas"
+        <a href="entradas.html"
           class="bg-marron px-4 py-3 text-center text-blanco transition-colors duration-300 hover:bg-dorado hover:text-marron">
           Consigue tu billete de oro
         </a>
@@ -126,9 +126,53 @@
 </header>
 
   <!-- CONTENIDO PRINCIPAL -->
-  <main>
+ <main class="flex min-h-[calc(100svh-4.2rem)] flex-col">
+    <!-- INTRODUCCIÓN -->
+    <section id="tienda" class="flex flex-1 flex-col justify-center px-5 pb-12 pt-16 text-center md:pb-16 md:pt-24">
+      <h1 class="mx-auto max-w-5xl font-titulos leading-tight">
+        <span class="block text-3xl md:text-5xl">
+          Hay cosas de la fábrica
+        </span>
+        <span class="mt-2 block text-4xl md:text-7xl">
+          que sí te puedes llevar.
+        </span>
+      </h1>
+    </section>
 
-    <!-- Aquí irán las secciones de la página -->
+    <!-- GALERÍA HORIZONTAL DE LA TIENDA -->
+    <section id="productos-tienda" aria-label="Productos de la fábrica" class="pb-12 md:pb-16">
+      <ul tabindex="0" aria-label="Galería horizontal de productos"
+          class="tienda-pista flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-4
+              focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-marron
+              md:gap-5 md:scroll-px-8 md:px-8">
+
+        <li class="w-[72vw] shrink-0 snap-start sm:w-64 lg:w-80">
+          <img src="../img/chocolate.png"
+            alt="Tableta Río de Chocolate con envoltorio burdeos y dorado"
+            class="block aspect-[4/3] w-full object-contain mix-blend-multiply">
+        </li>
+        <li class="w-[72vw] shrink-0 snap-start sm:w-64 lg:w-80">
+          <img src="../img/chicles.png"
+            alt="Estuche en forma de nube con tres chicles de colores"
+            class="block aspect-[4/3] w-full object-contain mix-blend-multiply">
+        </li>
+        <li class="w-[72vw] shrink-0 snap-start sm:w-64 lg:w-80">
+          <img src="../img/caramelos.png"
+            alt="Frasco de Caramelos Infinitos con tapa dorada y simbolo de Wonka"
+            class="block aspect-[4/3] w-full object-contain mix-blend-multiply">
+        </li>
+        <li class="w-[72vw] shrink-0 snap-start sm:w-64 lg:w-80">
+          <img src="../img/vagón-mini.png"
+            alt="Miniatura del vagón de la fábrica sobre un tramo de vía"
+            class="block aspect-[4/3] w-full object-contain mix-blend-multiply">
+        </li>
+        <li class="w-[72vw] shrink-0 snap-start sm:w-64 lg:w-80">
+          <img src="../img/caja.png"
+            alt="Caja de bombones con un billete dorado apoyado al lado"
+            class="block aspect-[4/3] w-full object-contain mix-blend-multiply">
+        </li>
+      </ul>
+    </section>
 
   </main>
 
@@ -229,6 +273,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
 <!-- Java -->
 <script src="../js/script.js"></script>
+<script src="../js/main.js"></script>
 
 </body>
 </html>
