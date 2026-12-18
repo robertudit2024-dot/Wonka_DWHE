@@ -19,6 +19,9 @@
   <!-- TAILWIND CSS -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
+  <!-- MODEL-VIEWER (modelos 3D) -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+
   <!-- COLORES Y TIPOGRAFÍAS PERSONALIZADOS -->
   <style type="text/tailwindcss">
     @theme {
@@ -70,7 +73,7 @@
 <!-- BARRA DE PROGRESO -->
 <div class="barra-progreso"></div>
 
-<header class="bg-blanco border-b border-marron/10">
+<header class="relative z-50 bg-blanco border-b border-marron/10">
   <nav class="relative flex items-center justify-between px-5 py-4 md:px-8">
 
     <!-- LOGO -->
@@ -135,24 +138,26 @@
   <!-- CONTENIDO PRINCIPAL -->
   <main>
 
-    <section id="portada" class="bg-blanco px-6 py-10 md:px-10 md:py-16">
+<section id="portada" class="overflow-x-clip bg-blanco px-6 pt-3 pb-10 md:px-10 md:pt-4 md:pb-16">
   <div class="mx-auto grid max-w-6xl items-center gap-4 text-center md:grid-cols-2 md:gap-x-8 md:text-left">
 
     <h1 class="font-titulos uppercase md:col-start-1 md:self-end">
-      <span class="flex items-center gap-3 text-xl md:text-2xl">
-        Encuentra el
-        <span class="h-px flex-1 bg-marron"></span>
+      <span class="flex items-center justify-center gap-3 text-xl md:justify-start md:text-2xl">
+        La fábrica abre sus puertas con el
+       
       </span>
       <span class="mt-2 block text-[19vw] leading-[0.85] tracking-[-0.06em] md:text-[min(10vw,8rem)]">
-        Quinto<br>Billete
+       Quinto<br>Billete
       </span>
     </h1>
 
+  <!-- modelo 3d -->
     <model-viewer
       id="sombrero"
       src="../3d/sombrero_realista.glb"
       alt="Sombrero de copa en 3D con gafas de latón"
-      camera-orbit="30deg 72deg auto"
+      camera-orbit="30deg 72deg 140%"
+      field-of-view="30deg"
       camera-controls
       disable-zoom
       touch-action="pan-y"
@@ -160,13 +165,13 @@
       environment-image="neutral"
       shadow-intensity="1"
       exposure="1.1"
-      class="h-[75vw] w-full md:col-start-2 md:row-start-1 md:row-span-2 md:h-[34rem]">
+      class="relative z-0 -mt-[14vw] -ml-6 -mr-6 h-[120vw] w-[calc(100%+3rem)] md:col-start-2 md:row-start-1 md:row-span-2 md:ml-0 md:-mr-[8vw] md:-mt-[3vw] md:mb-0 md:h-[50vw] md:w-[calc(100%+8vw)] lg:-mt-12 lg:h-[44rem]">
     </model-viewer>
 
-    <div class="md:col-start-1 md:self-start">
-      <p class="font-titulos text-xl font-bold md:text-2xl">Descubre la exposición del universo Wonka</p>
+    <div class="relative z-10 md:col-start-1 md:self-start">
+      <p class="font-titulos text-xl  md:text-2xl">Descubre la exposición del universo Wonka</p>
       <a href="#billetes"
-        class="mt-4 inline-block w-full max-w-xs rounded-xl bg-marron px-6 py-3 text-center text-sm font-medium text-blanco transition-colors duration-300 hover:bg-dorado hover:text-marron md:max-w-md">
+        class="mt-4 inline-block w-full max-w-xs rounded-sm bg-marron px-6 py-3 text-center text-sm font-medium text-blanco transition-colors duration-300 hover:bg-dorado hover:text-marron md:max-w-md">
         Consigue tu billete
       </a>
     </div>

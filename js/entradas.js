@@ -21,7 +21,7 @@ gsap.utils.toArray(".numero").forEach((contador) => {
     scrollTrigger: {
       trigger: contador,
       start: "top 85%",
-      toggleActions: "play none none reverse"
+      once: true
     }
   });
 
