@@ -28,11 +28,11 @@ modelo.addEventListener("error", () => {
 });
 mostrarTableta();
 
-// Ir al inicio de la narración antes de revelar la primera palabra.
+// Avanzar un poco por la portada sin saltar a la siguiente sección.
 document.querySelector(".entrar-historia").addEventListener("click", () => {
     const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.querySelector("#narracion").scrollIntoView({
-        block: "start",
+    window.scrollBy({
+        top: Math.round(window.innerHeight * 0.2),
         behavior: reducir ? "instant" : "smooth"
     });
 });

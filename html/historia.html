@@ -163,25 +163,16 @@
               Un niño que no tenía nada, una fábrica en la
               <span class="sm:block">que no entraba nadie y cinco billetes de oro.</span>
             </p>
-            <button type="button" class="entrar-historia relative flex cursor-pointer items-center gap-1.5 font-texto text-xs font-medium sm:text-sm
-                           after:absolute after:-inset-3 hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
-              Desliza para entrar
-              <svg class="flecha-portada size-[1.25em]" viewBox="0 0 20 20" fill="none"
-                   stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                   stroke-linejoin="round" aria-hidden="true">
-                <path d="M10 2v15m-7-7 7 7 7-7"/>
-              </svg>
+            <button type="button" class="entrar-historia relative flex cursor-pointer items-center gap-1.5 font-texto text-xs font-medium sm:text-sm after:absolute after:-inset-3 hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">Desliza para entrar<svg class="flecha-portada size-[1.25em]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg>
             </button>
           </div>
         </section>
      </div>
 
     <!-- NARRACIÓN -->
-    <section id="narracion" aria-label="Charlie y la fábrica"
-             class="relative grid min-h-svh place-items-center bg-blanco px-5 text-marron sm:px-8 lg:px-14">
+    <section id="narracion" aria-label="Charlie y la fábrica" class="relative grid min-h-svh place-items-center bg-blanco px-5 text-marron sm:px-8 lg:px-14">
       <div class="absolute inset-x-0 top-0 flex items-center justify-end px-5 py-4 sm:px-8 lg:px-[4vw] lg:py-[2.8svh]">
-        <button type="button" class="saltar-narracion cursor-pointer border-b pb-1 text-sm font-medium hover:text-dorado focus-visible:outline-2 focus-visible:outline-offset-4"
-                aria-controls="texto-narracion" hidden>Leer todo</button>
+        <button type="button" class="saltar-narracion cursor-pointer border-b pb-1 text-sm font-medium hover:text-dorado focus-visible:outline-2 focus-visible:outline-offset-4" aria-controls="texto-narracion" hidden>Leer todo</button>
       </div>
 
       <p id="texto-narracion" class="w-full text-center font-titulos font-normal tracking-[-0.035em]">
@@ -194,6 +185,51 @@
         <span>Willy Wonka decidió abrir la</span>
         <span>puerta.</span>
       </p>
+    </section>
+
+    <!-- ÍNDICE DE CAPÍTULOS -->
+    <section id="capitulos" aria-labelledby="titulo-capitulos" class="bg-blanco px-[4vw] py-12 text-marron md:py-16">
+      <h2 id="titulo-capitulos" class="text-center font-titulos text-[11.5vw] leading-[0.88] font-normal tracking-[-0.055em] uppercase">
+        La fábrica<br>de chocolate
+      </h2>
+      <p class="mt-6 text-center text-sm font-medium md:mt-10">Una historia en seis capítulos</p>
+      <ol class="mt-9 grid grid-cols-2 gap-2.5 text-xs font-medium text-blanco sm:grid-cols-3 sm:text-sm lg:mt-14 lg:grid-cols-6">
+        <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#321630] p-3 lg:p-[1vw]">
+          <img src="../img/el-anuncio.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+          <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">01</span>
+          El anuncio
+        </li>
+
+        <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#98233B] p-3 lg:p-[1vw]">
+          <img src="../img/la-fiebre.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+          <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">02</span>
+          La fiebre
+        </li>
+
+        <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#AA493B] p-3 lg:p-[1vw]">
+          <img src="../img/la-tableta.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+          <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">03</span>
+          La tableta
+        </li>
+
+        <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#94691C] p-3 lg:p-[1vw]">
+          <img src="../img/los-invitados.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+          <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">04</span>
+          Los invitados
+        </li>
+
+        <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-marron p-3 lg:p-[1vw]">
+          <img src="../img/uno-a-uno.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+          <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">05</span>
+          Uno a uno
+        </li>
+
+        <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#6D3B2E] p-3 lg:p-[1vw]">
+          <img src="../img/el-caramelo.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+          <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">06</span>
+          El caramelo
+        </li>
+      </ol>
     </section>
   </main>
 
