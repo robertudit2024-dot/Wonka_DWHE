@@ -109,5 +109,12 @@ if (document.querySelector("#cesta")) {
     gsap.fromTo(contador, { scale: 1.8 }, { scale: 1, duration: 0.5, ease: "back.out(3)" });
   });
 
-  pintar();
-}
+  lista.addEventListener("click", (e) => {
+      const boton = e.target.closest("button");
+      if (!boton) return;
+      const producto = cesta.find((p) => p.nombre === boton.dataset.nombre);
+      producto.cantidad += boton.dataset.accion === "mas" ? 1 : -1;
+      if (producto.cantidad <= 0) cesta.splice(cesta.indexOf(producto), 1);
+      pintar();
+    });
+  }
