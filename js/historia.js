@@ -489,6 +489,46 @@ function iniciarCapitulos() {
     };
   });
 
+  // CAPÍTULO 05 · Cada tramo de scroll tacha un nombre y cambia el relato.
+  medios.add(movimiento + " and (min-height: 36rem)", () => {
+    const capitulo = document.querySelector("#capitulo-05");
+    const nombres = capitulo.querySelectorAll(".lista-salidas li");
+    const escenas = capitulo.querySelectorAll(".escenas-salidas article");
+    capitulo.classList.add("con-tachado");
+    gsap.set([...escenas].slice(1), { opacity: 0 });
+
+    const secuencia = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        // Medir después de los capítulos que se fijan al cambiar la altura de la ventana.
+        id: "uno-a-uno", refreshPriority: -1,
+        trigger: capitulo, start: "top top", end: "+=350%",
+        pin: true, scrub: .25, anticipatePin: 1
+      }
+    });
+
+    nombres.forEach((nombre, i) => {
+      const inicio = i + .3;
+      if (i === nombres.length - 1) {
+        // Charlie es el único que sigue en la visita.
+        secuencia.set(nombre, {
+          textTransform: "none", fontStyle: "italic", color: "var(--color-oro-oscuro)"
+        }, inicio + .2);
+      } else {
+        secuencia.to(nombre, { "--tachado": 1, duration: .4 }, inicio)
+          .to(nombre, { opacity: .2, duration: .3 }, inicio + .15);
+      }
+      secuencia.set(escenas[i], { opacity: 0 }, inicio + .2)
+        .set(escenas[i + 1], { opacity: 1 }, inicio + .2);
+    });
+    secuencia.to({}, { duration: .5 });
+
+    return () => {
+      capitulo.classList.remove("con-tachado");
+      gsap.set(nombres, { clearProps: "--tachado,opacity,color,fontStyle,textTransform" });
+    };
+  });
+
   // Recalcular los puntos de entrada después de cargar las fuentes.
   document.fonts.ready.then(() => {
     ScrollTrigger.sort();

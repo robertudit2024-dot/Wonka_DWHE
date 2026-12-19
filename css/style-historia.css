@@ -469,3 +469,46 @@
     .nombre-invitado h3 { color: CanvasText; background: Canvas }
   }
 }
+
+/* CAPÍTULO 05 · UNO A UNO */
+@layer components {
+  .lista-salidas { font-size: min(16vw, 11.8svh) }
+  .lista-salidas li { position: relative; width: fit-content }
+  .lista-salidas li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset: 54% 0 auto;
+    height: .065em;
+    background: var(--color-cereza);
+    transform-origin: left;
+    transform: scaleX(var(--tachado, 1));
+  }
+  .escenas-salidas h3 {
+    margin-bottom: .35em;
+    font-size: 1.65em;
+    font-style: italic;
+    letter-spacing: -.025em;
+  }
+
+  /* Sin animación se muestran el resultado y los seis textos seguidos. */
+  .capitulo:not(.con-tachado) .lista-salidas li:not(:last-child) { opacity: .55 }
+  .capitulo:not(.con-tachado) .lista-salidas li:last-child {
+    color: var(--color-oro-oscuro);
+    font-style: italic;
+    text-transform: none;
+  }
+
+  .con-tachado { height: 100svh }
+  /* Repartir entre los cinco nombres el espacio que dejan el título y el relato. */
+  .con-tachado .lista-salidas {
+    flex: 1;
+    max-height: 81vw;
+    container-type: size;
+  }
+  .con-tachado .lista-salidas li {
+    --tachado: 0;
+    font-size: 21cqh;
+    line-height: .95;
+  }
+  .con-tachado .escenas-salidas article { grid-area: 1 / 1 }
+}
