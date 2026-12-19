@@ -57,80 +57,69 @@
 
 <body class="bg-blanco font-texto text-marron">
 
-<div id="carga" class="z-[9998] flex flex-col items-center justify-center gap-6 bg-marron text-blanco">
-  <p id="porcentaje" class="text-9xl font-titulos pb-3">0%</p>
-  <button
-    id="entrar-fabrica"
-    type="button"
-    disabled
-    class="px-[1rem] py-[0.5rem] rounded-[4px] font-medium bg-dorado text-marron opacity-35 cursor-not-allowed transition-[opacity,transform,background-color] duration-300 ease-in-out enabled:opacity-100 enabled:cursor-pointer enabled:hover:scale-[1.03]">
-    Entrar en la fábrica
-  </button>
-</div>
+<div
+  id="carga"
+  aria-busy="true"
+  class="fixed inset-0 z-[9998] flex flex-col items-center justify-center gap-6 bg-marron px-6 text-blanco transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+>
+  <!-- Fase 1: Contador 0% -> 100% (sin botón al principio) -->
+  <p
+    id="porcentaje"
+    class="font-titulos text-7xl sm:text-8xl md:text-9xl pb-3 transition-all duration-700 ease-out"
+  >
+    0%
+  </p>
+<!-- Fase 2: Billete dorado 3D + texto de fantasía + botón telón -->
+  <div
+    id="escena-billete"
+    class="hidden opacity-0 blur-md scale-95 flex-col items-center justify-between gap-6 text-center w-full max-w-5xl min-h-[78dvh] py-4 transition-all duration-700 ease-out"
+  >
+    <!-- Encabezado con jerarquía tipográfica (encima del billete) -->
+    <div class="flex flex-col items-center gap-2 max-w-2xl">
+      <span class="font-texto text-xs sm:text-sm uppercase tracking-[0.28em] text-dorado">
+        El Quinto Billete · The Exhibition
+      </span>
+      <h2 class="font-titulos text-3xl sm:text-5xl md:text-6xl leading-[1.08] tracking-tight text-blanco drop-shadow-[0_2px_18px_rgba(211,145,47,0.28)]">
+        Bienvenido a la fábrica
+      </h2>
+      <p class="font-texto text-sm sm:text-base md:text-lg leading-relaxed text-blanco/80 max-w-xl">
+        Encuentra el quinto billete, el billete más preciado del mundo.
+      </p>
+    </div>
 
+    <!-- Contenedor para tu archivo 3D (en medio) -->
+    <div
+      id="contenedor-billete-3d"
+      class="relative flex w-[92vw] max-w-4xl h-[42vh] sm:h-[50vh] md:h-[54vh] items-center justify-center"
+    >
+      <model-viewer
+        src="../img/el-quinto-billete-3.glb"
+        auto-rotate
+        rotation-per-second="60deg"
+        disable-zoom
+        class="h-full w-full"
+        aria-label="Billete dorado en 3D">
+      </model-viewer>
+    </div>
+
+    <!-- Acción final (abajo) -->
+    <button
+      id="entrar-fabrica"
+      type="button"
+      disabled
+      class="hidden px-7 py-3.5 rounded-[4px] font-texto text-sm sm:text-base tracking-wide font-medium bg-dorado text-marron opacity-0 cursor-pointer transition-[opacity,transform,background-color] duration-500 ease-in-out hover:scale-[1.03] hover:bg-[#f2c46d]"
+    >
+      Levantar el telón
+    </button>
+  </div>
+
+  </div>
+</div>
+ 
 <!-- BARRA DE PROGRESO -->
 <div class="barra-progreso"></div>
 
-<header class="sticky top-0 z-30 bg-blanco border-b border-marron/10">
-  <nav class="relative flex items-center justify-between px-5 py-4 md:px-8">
 
-    <!-- LOGO -->
-    <a href="index.html"
-      class="shrink-0 text-center font-titulos uppercase leading-[0.2]">
-
-      <span class="block text-lg md:text-xl">
-        El Quinto Billete
-      </span>
-
-      <span class="-mt-2 flex items-center justify-center gap-2 text-sm tracking-[0.16em] md:text-base">
-        <span class="h-px w-5 bg-marron md:w-2"></span>
-        The Exhibition
-        <span class="h-px w-5 bg-marron md:w-2"></span>
-      </span>
-
-    </a>
-
-    <!-- MENÚ ESCRITORIO -->
-    <div class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 text-sm md:flex lg:gap-10">
-      <a href="historia.html">Historia</a>
-      <a href="tienda.html">Tienda</a>
-      <a href="entradas.html">Entradas</a>
-    </div>
-
-    <!-- BOTÓN BILLETE DE ORO -->
-    <a href="entradas.html"
-      class="hidden rounded-sm bg-marron px-4 py-3 text-xs font-medium text-blanco transition-colors duration-300 hover:bg-dorado hover:text-marron md:inline-block lg:px-5 lg:text-sm">
-      Consigue tu billete de oro
-    </a>
-
-    <!-- BOTÓN HAMBURGUESA -->
-    <button
-      id="boton-menu"
-      type="button"
-      aria-expanded="false"
-      aria-controls="panel-menu"
-      aria-label="Abrir menú"
-      class="flex items-center justify-center text-marron md:hidden"
-    >
-      <i id="icono-menu" class="fi fi-ss-menu-burger text-2xl"></i>
-    </button>
-
-    <!-- PANEL MENÚ MÓVIL -->
-    <div id="panel-menu" class="invisible absolute left-0 top-full z-50 w-full -translate-y-4 opacity-0 transition-all duration-300 md:hidden">
-      <div class="flex flex-col gap-6 bg-blanco px-6 py-8">
-        <a href="historia.html">Historia</a>
-        <a href="tienda.html">Tienda</a>
-        <a href="entradas.html">Entradas</a>
-
-        <a href="entradas.html"
-          class="bg-marron px-4 py-3 text-center text-blanco transition-colors duration-300 hover:bg-dorado hover:text-marron">
-          Consigue tu billete de oro
-        </a>
-      </div>
-    </div>
-
-  </nav>
-</header>
 
 <!-- CONTENIDO PRINCIPAL: RAIL CON CURVAS, SECCIONES Y VAGÓN -->
 <main>
@@ -413,6 +402,8 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
 <!-- SCROLLTRIGGER -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+<!-- MODEL-VIEWER -->
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
 <!-- Java -->
 <script src="../js/script.js"></script>
 
