@@ -1,15 +1,70 @@
-// =====================================================
-// PANTALLA DE CARGA (solo aparece al entrar en la web)
-// =====================================================
+// Abrir y cerrar el menú
+$(function () {
+    $('#boton-menu').on('click', function () {
+        const abierto = $(this).attr('aria-expanded') !== 'true';
+
+        $('#panel-menu').toggleClass('invisible opacity-0 -translate-y-4', !abierto);
+
+        $(this).attr('aria-expanded', abierto);
+        $(this).attr('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+
+        // cambiar la hamburguesa por una X
+        $('#icono-menu')
+            .toggleClass('fi-ss-menu-burger', !abierto)
+            .toggleClass('fi-ss-cross', abierto);
+    });
+});
+
+//PAGINA DE INICIO
 let contador = 0;
 const CLAVE_CARGA = "elQuintoBillete_cargaCompletada";
 
 function ocultarCargaInmediata(cargaEl) {
   if (!cargaEl) return;
+  if (typeof gsap !== "undefined") {
+    gsap.set(cargaEl, { yPercent: -100 });
+  }
   cargaEl.style.transition = "none";
-  cargaEl.style.transform = "translateY(-100%)";
+  cargaEl.style.transform = "translate3d(0, -100%, 0)";
   cargaEl.style.display = "none";
   cargaEl.setAttribute("aria-hidden", "true");
+}
+
+function revelarEscenaBillete() {
+  const cargaEl = document.getElementById("carga");
+  const porcentajeEl = document.getElementById("porcentaje");
+  const escenaEl = document.getElementById("escena-billete");
+  const btnEntrar = document.getElementById("entrar-fabrica");
+
+  if (!escenaEl || !btnEntrar) return;
+
+  if (porcentajeEl) {
+    porcentajeEl.classList.add("opacity-0", "blur-md", "scale-95");
+    setTimeout(() => {
+      porcentajeEl.classList.add("hidden");
+    }, 650);
+  }
+
+  setTimeout(() => {
+    escenaEl.classList.remove("hidden");
+    escenaEl.classList.add("flex");
+
+    requestAnimationFrame(() => {
+      escenaEl.classList.remove("opacity-0", "blur-md", "scale-95");
+      escenaEl.classList.add("opacity-100", "blur-none", "scale-100");
+    });
+
+    btnEntrar.disabled = false;
+    btnEntrar.classList.remove("hidden");
+    requestAnimationFrame(() => {
+      btnEntrar.classList.remove("opacity-0");
+      btnEntrar.classList.add("opacity-100");
+    });
+
+    if (cargaEl) {
+      cargaEl.setAttribute("aria-busy", "false");
+    }
+  }, 550);
 }
 
 function carga() {
@@ -22,22 +77,15 @@ function carga() {
     porcentajeEl.textContent = contador + "%";
 
     if (contador === 100) {
-      btnEntrar.disabled = false;
-      const cargaEl = document.getElementById("carga");
-      if (cargaEl) {
-        cargaEl.setAttribute("aria-busy", "false");
-      }
+      revelarEscenaBillete();
       return;
     }
 
     contador++;
-    setTimeout(carga, 40);
+    setTimeout(carga, 35);
   }
 }
 
-// =====================================================
-// MENÚ HAMBURGUESA (móvil)
-// =====================================================
 function configurarMenuMovil() {
   const botonMenu = document.getElementById("boton-menu");
   const panelMenu = document.getElementById("panel-menu");
@@ -50,20 +98,19 @@ function configurarMenuMovil() {
   botonMenu.addEventListener("click", () => {
     abierto = !abierto;
     botonMenu.setAttribute("aria-expanded", String(abierto));
-    botonMenu.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
 
     if (abierto) {
       panelMenu.classList.remove("invisible", "-translate-y-4", "opacity-0");
       panelMenu.classList.add("visible", "translate-y-0", "opacity-100");
       if (iconoMenu) {
         iconoMenu.classList.remove("fi-ss-menu-burger");
-        iconoMenu.classList.add("fi-ss-cross-small", "rotate-180");
+        iconoMenu.classList.add("fi-ss-cross-small");
       }
     } else {
       panelMenu.classList.remove("visible", "translate-y-0", "opacity-100");
       panelMenu.classList.add("invisible", "-translate-y-4", "opacity-0");
       if (iconoMenu) {
-        iconoMenu.classList.remove("fi-ss-cross-small", "rotate-180");
+        iconoMenu.classList.remove("fi-ss-cross-small");
         iconoMenu.classList.add("fi-ss-menu-burger");
       }
     }
@@ -282,22 +329,38 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     if (btnEntrar && cargaEl) {
       btnEntrar.addEventListener("click", () => {
-        if (!btnEntrar.disabled) {
-          sessionStorage.setItem(CLAVE_CARGA, "1");
-          cargaEl.style.transform = "translateY(-100%)";
+        if (btnEntrar.disabled) return;
+
+        sessionStorage.setItem(CLAVE_CARGA, "1");
+        btnEntrar.disabled = true;
+        cargaEl.style.pointerEvents = "none";
+
+        if (typeof gsap !== "undefined") {
+          gsap.to(cargaEl, {
+            yPercent: -100,
+            duration: 1.05,
+            ease: "power3.inOut",
+            onComplete: () => {
+              cargaEl.style.display = "none";
+              cargaEl.setAttribute("aria-hidden", "true");
+              if (typeof ScrollTrigger !== "undefined") {
+                ScrollTrigger.refresh();
+              }
+            }
+          });
+        } else {
+          cargaEl.style.transition = "transform 1.05s cubic-bezier(0.76, 0, 0.24, 1)";
+          cargaEl.style.transform = "translate3d(0, -100%, 0)";
           setTimeout(() => {
             cargaEl.style.display = "none";
-            if (typeof ScrollTrigger !== "undefined") {
-              ScrollTrigger.refresh();
-            }
-          }, 520);
+            cargaEl.setAttribute("aria-hidden", "true");
+          }, 1080);
         }
       });
     }
     carga();
   }
 
-  configurarMenuMovil();
   generarTraviesas();
   generarRielesParalelos();
   moverVagonConScroll();
@@ -307,3 +370,4 @@ document.addEventListener("DOMContentLoaded", () => {
     ScrollTrigger.refresh();
   }
 });
+//PAGINA DE INICIO
