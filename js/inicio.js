@@ -355,3 +355,118 @@ $(function () {
   moverVagonConScroll();
   animarSeccionesConScroll();
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function animarPiezasHaciaChocolate() {
+  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const grupo = document.querySelector("#grupo-choco-explosion");
+  if (!grupo) return;
+
+  document.querySelectorAll("[data-pieza-vuelo]").forEach((pieza) => {
+    const fromX = Number(pieza.dataset.fromX) || 200;
+    const fromY = Number(pieza.dataset.fromY) || -120;
+    const fromRot = Number(pieza.dataset.fromRot) || 60;
+    const toX = Number(pieza.dataset.toX) || 0;
+    const toY = Number(pieza.dataset.toY) || 0;
+    const toRot = Number(pieza.dataset.toRot) || 0;
+
+    gsap.fromTo(
+      pieza,
+      {
+        x: fromX,
+        y: fromY,
+        rotation: fromRot,
+        scale: 0.85,
+        opacity: 0.9
+      },
+      {
+        x: toX,
+        y: toY,
+        rotation: toRot,
+        scale: 1,
+        opacity: 1,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: grupo,
+          start: "top 95%",
+          end: "center 55%",
+          scrub: 1.5
+        }
+      }
+    );
+  });
+}
+
+// Llámala al arrancar junto a tus otras animaciones:
+$(function () {
+  animarPiezasHaciaChocolate();
+});
+
+
+
+
+
+
+
+
+function animarBarrasDeDerechaAIzquierda() {
+  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const seccion = document.querySelector("#recorrido-fabrica");
+  if (!seccion) return;
+
+  document.querySelectorAll("[data-barra-vuelo]").forEach((barra) => {
+    const rotInicio = Number(barra.dataset.startRot) || 0;
+    const rotFin = Number(barra.dataset.endRot) || 20;
+    const recorrido = barra.dataset.travel || "-130vw";
+
+    gsap.fromTo(
+      barra,
+      {
+        x: 0,
+        rotation: rotInicio
+      },
+      {
+        x: recorrido,
+        rotation: rotFin,
+        ease: "none",
+        scrollTrigger: {
+          trigger: barra,
+          start: "top 95%",
+          end: "bottom 5%",
+          scrub: 1.4
+        }
+      }
+    );
+  });
+}
+
+// Llámala junto a tus otras funciones al arrancar:
+$(function () {
+  animarBarrasDeDerechaAIzquierda();
+});
+
+
+
+
+
+
+
+
