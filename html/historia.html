@@ -131,7 +131,7 @@
 </header>
   <main>
     <!-- inicio historia -->
-     <div class="inicio relative [--ancho-tableta:min(104vw,72svh)] md:[--ancho-tableta:min(82vw,82svh)]
+     <div class="inicio relative [--ancho-tableta:min(86vw,72svh)] md:[--ancho-tableta:min(82vw,82svh)]
                  [--separacion:min(34vw,28svh)] md:[--separacion:min(27vw,31svh)]">
         <!-- TABLETA DE CHOCOLATE -->
         <div class="carril pointer-events-none absolute inset-0 z-10 overflow-x-clip" aria-hidden="true">
@@ -163,17 +163,38 @@
               Un niño que no tenía nada, una fábrica en la
               <span class="sm:block">que no entraba nadie y cinco billetes de oro.</span>
             </p>
-            <p class="flex items-center gap-1.5 font-texto text-xs font-medium sm:text-sm">
+            <button type="button" class="entrar-historia relative flex cursor-pointer items-center gap-1.5 font-texto text-xs font-medium sm:text-sm
+                           after:absolute after:-inset-3 hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
               Desliza para entrar
               <svg class="flecha-portada size-[1.25em]" viewBox="0 0 20 20" fill="none"
                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
                    stroke-linejoin="round" aria-hidden="true">
                 <path d="M10 2v15m-7-7 7 7 7-7"/>
               </svg>
-            </p>
+            </button>
           </div>
         </section>
      </div>
+
+    <!-- NARRACIÓN -->
+    <section id="narracion" aria-label="Charlie y la fábrica"
+             class="relative grid min-h-svh place-items-center bg-blanco px-5 text-marron sm:px-8 lg:px-14">
+      <div class="absolute inset-x-0 top-0 flex items-center justify-end px-5 py-4 sm:px-8 lg:px-[4vw] lg:py-[2.8svh]">
+        <button type="button" class="saltar-narracion cursor-pointer border-b pb-1 text-sm font-medium hover:text-dorado focus-visible:outline-2 focus-visible:outline-offset-4"
+                aria-controls="texto-narracion" hidden>Leer todo</button>
+      </div>
+
+      <p id="texto-narracion" class="w-full text-center font-titulos font-normal tracking-[-0.035em]">
+        <span>Todas las mañanas, Charlie</span>
+        <span>pasaba por delante de la fábrica.</span>
+        <span>Olía a chocolate. Echaba humo.</span>
+        <span>Hacía ruido. Pero hacía años que</span>
+        <span>nadie veía entrar ni salir a una</span>
+        <span>sola persona. Hasta que un día,</span>
+        <span>Willy Wonka decidió abrir la</span>
+        <span>puerta.</span>
+      </p>
+    </section>
   </main>
 
 

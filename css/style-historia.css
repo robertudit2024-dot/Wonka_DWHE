@@ -76,3 +76,29 @@
         accent-color: var(--color-dorado);
     }
 }
+
+/* ========================= NARRACIÓN ========================= */
+
+@layer components {
+    #narracion {
+        padding-block: max(4.5rem, 8svh) max(1.75rem, 4svh);
+    }
+
+    #texto-narracion {
+        font-size: clamp(1.25rem, min(9.6vw, 5.4svh), 4.5rem);
+        line-height: 1.12;
+        text-wrap: balance;
+    }
+
+    /* En horizontal conservamos los cortes de la narración. En móvil el texto fluye. */
+    @media (min-width: 40rem) and (min-aspect-ratio: 6/5) {
+        #texto-narracion {
+            font-size: min(5.2vw, 9.3svh);
+            line-height: 1.1;
+        }
+
+        #texto-narracion > span {
+            display: block;
+        }
+    }
+}

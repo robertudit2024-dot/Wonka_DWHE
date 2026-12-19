@@ -28,6 +28,15 @@ modelo.addEventListener("error", () => {
 });
 mostrarTableta();
 
+// Ir al inicio de la narración antes de revelar la primera palabra.
+document.querySelector(".entrar-historia").addEventListener("click", () => {
+    const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelector("#narracion").scrollIntoView({
+        block: "start",
+        behavior: reducir ? "instant" : "smooth"
+    });
+});
+
 // REGISTRAR SCROLLTRIGGER
 gsap.registerPlugin(ScrollTrigger);
 
@@ -86,7 +95,7 @@ medios.add("(prefers-reduced-motion: no-preference)", () => {
 
     // El subtítulo y la flecha se desvanecen al empezar a bajar.
     salida.to(".pie-portada", {
-        opacity: 0,
+        autoAlpha: 0,
         duration: 0.25
     }, 0);
 
@@ -120,4 +129,63 @@ medios.add("(min-width: 48rem) and (prefers-reduced-motion: no-preference)", () 
     movimientoTableta
         .to(".tableta", { left: "17%", top: "31%" }, 0)
         .to(".tableta .envoltorio", { rotation: 6, scale: 0.65 }, 0);
+});
+
+// NARRACIÓN: fijar la sección mientras se leen las palabras en orden.
+medios.add("(prefers-reduced-motion: no-preference) and (min-height: 30rem)", () => {
+    const seccion = document.querySelector("#narracion");
+    const texto = seccion.querySelector("#texto-narracion");
+    const boton = seccion.querySelector(".saltar-narracion");
+    const lineas = Array.from(texto.children);
+    const originales = lineas.map(linea => linea.textContent);
+    const palabras = [];
+
+    // Conservar los espacios y la puntuación del párrafo original.
+    lineas.forEach((linea, i) => {
+        linea.replaceChildren();
+        originales[i].split(/\s+/).forEach((palabra, posicion) => {
+            const span = document.createElement("span");
+            span.textContent = palabra;
+            if (posicion) linea.append(" ");
+            linea.append(span);
+            palabras.push(span);
+        });
+    });
+
+    const lectura = gsap.timeline({
+        scrollTrigger: {
+            trigger: seccion,
+            start: "top top",
+            end: () => "+=" + Math.round(palabras.length * Math.max(28, window.innerHeight * 0.05)),
+            pin: true,
+            scrub: true,
+            onUpdate: ({ progress }) => {
+                const nombre = progress >= 0.99 ? "Volver a leer" : "Leer todo";
+                if (boton.textContent !== nombre) boton.textContent = nombre;
+            }
+        }
+    });
+
+    // Todas las palabras empiezan con la misma opacidad.
+    lectura.fromTo(palabras, { opacity: 0.14 }, {
+        opacity: 1,
+        duration: 1.6,
+        stagger: 1,
+        ease: "none"
+    });
+    lectura.to({}, { duration: 3 }); // Dejar un margen para leer el final antes de soltar la sección.
+
+    function saltarLectura() {
+        const tramo = lectura.scrollTrigger;
+        tramo.scroll(tramo.progress >= 0.99 ? tramo.start : tramo.end);
+    }
+
+    boton.hidden = false;
+    boton.addEventListener("click", saltarLectura);
+
+    return () => {
+        boton.removeEventListener("click", saltarLectura);
+        boton.hidden = true;
+        lineas.forEach((linea, i) => { linea.textContent = originales[i]; });
+    };
 });
