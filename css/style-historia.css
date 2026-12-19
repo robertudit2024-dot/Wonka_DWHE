@@ -308,14 +308,14 @@
 
   .texto-billete em { color: var(--color-oro-oscuro) }
   .texto-billete p { max-width: 26em }
-  .visor-billete { height: min(58vw, 31svh) }
+  .visor-billete { height: min(70vw, 35svh) }
   .visor-billete .respaldo-billete { width: 90%; max-height: 85%; object-fit: contain; transform: rotate(-9deg) }
 
   .visor-billete model-viewer {
     position: absolute;
-    inset: 0;
+    inset: auto 0 0;
     width: 100%;
-    height: 100%;
+    height: calc(100% + min(5vw, 1.25rem));
     --poster-color: transparent;
   }
 
@@ -329,6 +329,7 @@
   @media (min-width: 48rem) {
     .texto-billete { max-width: 34vw }
     .texto-billete h3 { font-size: min(7vw, 12svh) }
-    .visor-billete { height: min(45vw, 57svh) }
+    .visor-billete { height: min(45vw, 57svh); margin-inline: -7vw }
+    .visor-billete model-viewer { height: 128% }
   }
 }
