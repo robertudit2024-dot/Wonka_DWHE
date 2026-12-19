@@ -5,6 +5,38 @@
     letter-spacing: -0.055em;
 }
 
+@layer components {
+    /* Mantener juntos el título y la tableta y reservar sitio para el subtítulo. */
+    .inicio {
+        --centro-titulo: clamp(25svh, calc(49svh - 23vw), 38svh);
+        --centro-tableta: calc(var(--centro-titulo) + var(--separacion) - min(1.6svh, 1.4vw));
+    }
+
+    .portada {
+        padding-top: calc(var(--centro-tableta) + var(--ancho-tableta) * 0.22 + 1.5rem);
+    }
+
+    .pie-portada {
+        gap: clamp(0.85rem, 2.4svh, 1.75rem);
+        padding-bottom: clamp(1.1rem, 2.7svh, 2rem);
+    }
+
+    .subtitulo-portada {
+        font-size: clamp(0.9375rem, min(1.28vw, 2.1svh), 1.35rem);
+    }
+
+    @keyframes bajar-flecha {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(4px); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .flecha-portada {
+            animation: bajar-flecha 1.65s ease-in-out infinite;
+        }
+    }
+}
+
 /* ========================= TABLETA ========================= */
 
 /* para que esté un poco inclinada y tenga una sombrita */
