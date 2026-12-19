@@ -1,55 +1,7 @@
-// Abrir y cerrar el menú
-$(function () {
-    $('#boton-menu').on('click', function () {
-        const abierto = $(this).attr('aria-expanded') !== 'true';
-
-        $('#panel-menu').toggleClass('invisible opacity-0 -translate-y-4', !abierto);
-
-        $(this).attr('aria-expanded', abierto);
-        $(this).attr('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
-
-        // cambiar la hamburguesa por una X
-        $('#icono-menu')
-            .toggleClass('fi-ss-menu-burger', !abierto)
-            .toggleClass('fi-ss-cross', abierto);
-    });
-});
-
-// Animación icono abrir y cerrar hamburguesa
-
-if (abierto) {
-  panelMenu.classList.remove("invisible", "-translate-y-4", "opacity-0");
-  panelMenu.classList.add("visible", "translate-y-0", "opacity-100");
-  if (iconoMenu) {
-    iconoMenu.classList.remove("fi-ss-menu-burger");
-    iconoMenu.classList.add("fi-ss-cross-small", "rotate-180");   // ← nuevo: rotate-180
-  }
-} else {
-  panelMenu.classList.remove("visible", "translate-y-0", "opacity-100");
-  panelMenu.classList.add("invisible", "-translate-y-4", "opacity-0");
-  if (iconoMenu) {
-    iconoMenu.classList.remove("fi-ss-cross-small", "rotate-180"); // ← nuevo: rotate-180
-    iconoMenu.classList.add("fi-ss-menu-burger");
-  }
-}
-
-//PAGINA DE INICIO
+// =====================================================
+// PANTALLA DE CARGA (solo aparece al entrar en la web)
+// =====================================================
 let contador = 0;
-$(function () {
-    $('#boton-menu').on('click', function () {
-        const abierto = $(this).attr('aria-expanded') !== 'true';
-
-        $('#panel-menu').toggleClass('invisible opacity-0 -translate-y-4', !abierto);
-
-        $(this).attr('aria-expanded', abierto);
-        $(this).attr('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
-
-        // cambiar la hamburguesa por una X
-        $('#icono-menu')
-            .toggleClass('fi-ss-menu-burger', !abierto)
-            .toggleClass('fi-ss-cross', abierto);
-    });
-});
 const CLAVE_CARGA = "elQuintoBillete_cargaCompletada";
 
 function ocultarCargaInmediata(cargaEl) {
@@ -83,6 +35,9 @@ function carga() {
   }
 }
 
+// =====================================================
+// MENÚ HAMBURGUESA (móvil)
+// =====================================================
 function configurarMenuMovil() {
   const botonMenu = document.getElementById("boton-menu");
   const panelMenu = document.getElementById("panel-menu");
@@ -95,25 +50,29 @@ function configurarMenuMovil() {
   botonMenu.addEventListener("click", () => {
     abierto = !abierto;
     botonMenu.setAttribute("aria-expanded", String(abierto));
+    botonMenu.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
 
     if (abierto) {
       panelMenu.classList.remove("invisible", "-translate-y-4", "opacity-0");
       panelMenu.classList.add("visible", "translate-y-0", "opacity-100");
       if (iconoMenu) {
         iconoMenu.classList.remove("fi-ss-menu-burger");
-        iconoMenu.classList.add("fi-ss-cross-small");
+        iconoMenu.classList.add("fi-ss-cross-small", "rotate-180");
       }
     } else {
       panelMenu.classList.remove("visible", "translate-y-0", "opacity-100");
       panelMenu.classList.add("invisible", "-translate-y-4", "opacity-0");
       if (iconoMenu) {
-        iconoMenu.classList.remove("fi-ss-cross-small");
+        iconoMenu.classList.remove("fi-ss-cross-small", "rotate-180");
         iconoMenu.classList.add("fi-ss-menu-burger");
       }
     }
   });
 }
 
+// =====================================================
+// RECORRIDO DE LA FÁBRICA (vía, rieles y vagón)
+// =====================================================
 function generarTraviesas() {
   const ruta = document.getElementById("ruta-via");
   const grupo = document.getElementById("traviesas-grupo");
@@ -305,9 +264,17 @@ function animarSeccionesConScroll() {
   });
 }
 
+// =====================================================
+// ARRANQUE
+// =====================================================
 document.addEventListener("DOMContentLoaded", () => {
   const cargaEl = document.getElementById("carga");
   const btnEntrar = document.getElementById("entrar-fabrica");
+
+  // Las páginas sin pantalla de carga (Entradas, Historia, Tienda...)
+  // cuentan como "ya has entrado": así la carga no vuelve a salir.
+  if (!cargaEl) sessionStorage.setItem(CLAVE_CARGA, "1");
+
   const yaCargado = sessionStorage.getItem(CLAVE_CARGA) === "1";
 
   if (yaCargado) {
@@ -340,4 +307,3 @@ document.addEventListener("DOMContentLoaded", () => {
     ScrollTrigger.refresh();
   }
 });
-//PAGINA DE INICIO
