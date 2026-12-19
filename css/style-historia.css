@@ -102,3 +102,104 @@
         }
     }
 }
+
+/* ========================= PUERTAS DE LA FÁBRICA ========================= */
+
+@layer components {
+    .puertas {
+        display: none;
+    }
+
+    /* El pin empieza cuando queda visible la última pantalla de la narración. */
+    .con-puertas {
+        margin-top: -100svh;
+        pointer-events: none;
+    }
+
+    .con-puertas #capitulos {
+        min-height: 100svh;
+        pointer-events: auto;
+    }
+
+    .con-puertas .puertas {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        inset: 0 0 auto;
+        height: 100dvh;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .puerta-doble {
+        /* Cubrir tanto pantallas apaisadas como móviles en vertical. */
+        width: 102vmax;
+        aspect-ratio: 1;
+        perspective: 160vmax;
+        display: flex;
+        flex-shrink: 0;
+    }
+
+    .hoja {
+        width: calc(50% + 0.5px);
+        flex-shrink: 0;
+        background: var(--color-marron) url("../img/Puertas.webp") no-repeat;
+        /* Imagen cuadrada. Cada hoja muestra una mitad sin el borde transparente. */
+        background-size: 204% 102%;
+        backface-visibility: hidden;
+    }
+
+    .hoja-izquierda {
+        background-position: 1.92% center;
+        transform-origin: left center;
+    }
+
+    .hoja-derecha {
+        margin-left: -1px;
+        background-position: 98.08% center;
+        transform-origin: right center;
+    }
+
+    #capitulos li a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    #capitulos li:is(:hover, :focus-within) a {
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+    }
+
+    #capitulos li:focus-within {
+        outline: 3px solid var(--color-dorado);
+        outline-offset: 3px;
+    }
+}
+
+/* ========================= ÍNDICE DE CAPÍTULOS ========================= */
+
+@layer utilities {
+    @media (min-width: 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        #capitulos ol {
+            display: flex;
+            container-type: inline-size;
+        }
+
+        #capitulos li {
+            flex: 1 1 0;
+            min-width: 0;
+            aspect-ratio: auto;
+            /* Altura original 16:15, descontando los cinco huecos de gap-2.5. */
+            height: calc((100cqw - 5 * 0.625rem) / 6 * 15 / 16);
+            transition: flex-grow 350ms ease;
+        }
+
+        #capitulos li:has(a:focus-visible),
+        #capitulos ol:not(:has(a:focus-visible)) li:hover {
+            flex-grow: 1.65;
+        }
+    }
+}
