@@ -262,3 +262,36 @@
     .fijo { position: relative }
   }
 }
+
+/* ========================= CAPÍTULO 02 · LA FIEBRE ========================= */
+
+@layer components {
+  @keyframes desplazar-fiebre {
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cinta-fiebre {
+      animation: desplazar-fiebre 32s linear infinite;
+    }
+
+    .cinta-fiebre img {
+      flex: none;
+      width: calc(100vw / var(--visibles));
+    }
+  }
+
+  /* Sin movimiento, mostrar una sola serie de fotos. */
+  @media (prefers-reduced-motion: reduce) {
+    .cinta-fiebre {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 40rem) {
+      .cinta-fiebre { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .cinta-fiebre img:nth-child(n + 9) { display: none; }
+  }
+}
