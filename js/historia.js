@@ -189,3 +189,36 @@ medios.add("(prefers-reduced-motion: no-preference) and (min-height: 30rem)", ()
         lineas.forEach((linea, i) => { linea.textContent = originales[i]; });
     };
 });
+
+// PUERTAS: una sola timeline para acercarse y abrir las dos hojas.
+medios.add("(prefers-reduced-motion: no-preference)", () => {
+    const paso = document.querySelector(".paso-fabrica");
+    const indice = paso.querySelector("#capitulos");
+    const puerta = paso.querySelector(".puerta-doble");
+    const pantalla = paso.querySelector(".puertas");
+
+    paso.classList.add("con-puertas");
+    const escalaInicial = () => Math.min(innerWidth * 0.72, innerHeight * 0.55) / puerta.offsetWidth;
+    const inicioY = () => pantalla.clientHeight * 0.47 + puerta.offsetHeight * escalaInicial() / 2;
+
+    gsap.set(indice, { autoAlpha: 0 });
+    const abrir = gsap.timeline({
+        scrollTrigger: {
+            trigger: paso.querySelector(".escena-fabrica"),
+            start: "top top",
+            end: () => "+=" + Math.round(innerHeight * 2.4),
+            pin: true,
+            scrub: true,
+            invalidateOnRefresh: true
+        }
+    });
+
+    abrir.fromTo(puerta, { y: inicioY, scale: escalaInicial }, {
+        y: 0, scale: 1, duration: 1.4, ease: "power1.in"
+    })
+    .to(indice, { autoAlpha: 1, duration: 0.02 })
+    .to(".hoja-izquierda", { rotationY: -95, duration: 1, ease: "power1.inOut" })
+    .to(".hoja-derecha", { rotationY: 95, duration: 1, ease: "power1.inOut" }, "<");
+
+    return () => paso.classList.remove("con-puertas");
+});

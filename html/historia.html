@@ -187,50 +187,88 @@
       </p>
     </section>
 
-    <!-- ÍNDICE DE CAPÍTULOS -->
-    <section id="capitulos" aria-labelledby="titulo-capitulos" class="bg-blanco px-[4vw] py-12 text-marron md:py-16">
-      <h2 id="titulo-capitulos" class="text-center font-titulos text-[11.5vw] leading-[0.88] font-normal tracking-[-0.055em] uppercase">
-        La fábrica<br>de chocolate
-      </h2>
-      <p class="mt-6 text-center text-sm font-medium md:mt-10">Una historia en seis capítulos</p>
-      <ol class="mt-9 grid grid-cols-2 gap-2.5 text-xs font-medium text-blanco sm:grid-cols-3 sm:text-sm lg:mt-14 lg:grid-cols-6">
-        <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#321630] p-3 lg:p-[1vw]">
-          <img src="../img/el-anuncio.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
-          <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">01</span>
-          El anuncio
-        </li>
+    <!-- TRANSICIÓN AL ÍNDICE -->
+    <div class="paso-fabrica">
+      <div class="escena-fabrica relative">
+        <div class="puertas" aria-hidden="true">
+          <div class="puerta-doble">
+            <div class="hoja hoja-izquierda"></div>
+            <div class="hoja hoja-derecha"></div>
+          </div>
+        </div>
 
-        <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#98233B] p-3 lg:p-[1vw]">
-          <img src="../img/la-fiebre.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
-          <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">02</span>
-          La fiebre
-        </li>
+        <!-- ÍNDICE DE CAPÍTULOS -->
+        <section id="capitulos" aria-labelledby="titulo-capitulos" class="bg-blanco px-[4vw] py-12 text-marron md:py-16">
+          <h2 id="titulo-capitulos" class="text-center font-titulos text-[11.5vw] leading-[0.88] font-normal tracking-[-0.055em] uppercase">
+            La fábrica<br>de chocolate
+          </h2>
+          <p class="mt-6 text-center text-sm font-medium md:mt-10">Una historia en seis capítulos</p>
+          <ol class="mt-9 grid grid-cols-2 gap-2.5 text-xs font-medium text-blanco sm:grid-cols-3 sm:text-sm lg:mt-14 lg:grid-cols-6">
+            <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#321630] p-3 lg:p-[1vw]">
+              <img src="../img/el-anuncio.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+              <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">01</span>
+              <a href="#capitulo-01">El anuncio</a>
+            </li>
 
-        <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#AA493B] p-3 lg:p-[1vw]">
-          <img src="../img/la-tableta.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
-          <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">03</span>
-          La tableta
-        </li>
+            <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#98233B] p-3 lg:p-[1vw]">
+              <img src="../img/la-fiebre.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+              <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">02</span>
+              <a href="#capitulo-02">La fiebre</a>
+            </li>
 
-        <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#94691C] p-3 lg:p-[1vw]">
-          <img src="../img/los-invitados.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
-          <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">04</span>
-          Los invitados
-        </li>
+            <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#AA493B] p-3 lg:p-[1vw]">
+              <img src="../img/la-tableta.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+              <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">03</span>
+              <a href="#capitulo-03">La tableta</a>
+            </li>
 
-        <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-marron p-3 lg:p-[1vw]">
-          <img src="../img/uno-a-uno.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
-          <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">05</span>
-          Uno a uno
-        </li>
+            <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#94691C] p-3 lg:p-[1vw]">
+              <img src="../img/los-invitados.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+              <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">04</span>
+              <a href="#capitulo-04">Los invitados</a>
+            </li>
 
-        <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#6D3B2E] p-3 lg:p-[1vw]">
-          <img src="../img/el-caramelo.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
-          <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">06</span>
-          El caramelo
-        </li>
-      </ol>
-    </section>
+            <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-marron p-3 lg:p-[1vw]">
+              <img src="../img/uno-a-uno.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+              <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">05</span>
+              <a href="#capitulo-05">Uno a uno</a>
+            </li>
+
+            <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#6D3B2E] p-3 lg:p-[1vw]">
+              <img src="../img/el-caramelo.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+              <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">06</span>
+              <a href="#capitulo-06">El caramelo</a>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <!-- Solo se muestra el capítulo seleccionado en el índice. -->
+    <article id="capitulo-01" tabindex="-1" class="mx-auto hidden max-w-2xl scroll-mt-24 px-5 py-12 text-center text-marron target:block">
+      <h3 class="mb-4 font-titulos text-4xl">01 · El anuncio</h3>
+      <p>Tras años con las puertas cerradas, Willy Wonka anuncia que cinco billetes de oro se esconden en sus tabletas. Quien encuentre uno podrá visitar la fábrica.</p>
+    </article>
+    <article id="capitulo-02" tabindex="-1" class="mx-auto hidden max-w-2xl scroll-mt-24 px-5 py-12 text-center text-marron target:block">
+      <h3 class="mb-4 font-titulos text-4xl">02 · La fiebre</h3>
+      <p>En todo el mundo, las tiendas se quedan sin chocolate. Aparecen cuatro billetes y Charlie empieza a perder la esperanza.</p>
+    </article>
+    <article id="capitulo-03" tabindex="-1" class="mx-auto hidden max-w-2xl scroll-mt-24 px-5 py-12 text-center text-marron target:block">
+      <h3 class="mb-4 font-titulos text-4xl">03 · La tableta</h3>
+      <p>De camino a casa, Charlie encuentra una moneda en la nieve. Compra chocolate y, al abrir el envoltorio, descubre el último billete de oro.</p>
+    </article>
+    <article id="capitulo-04" tabindex="-1" class="mx-auto hidden max-w-2xl scroll-mt-24 px-5 py-12 text-center text-marron target:block">
+      <h3 class="mb-4 font-titulos text-4xl">04 · Los invitados</h3>
+      <p>Charlie y el abuelo Joe se reúnen con los demás ganadores frente a la fábrica. Al otro lado de la verja los espera el mismísimo Willy Wonka.</p>
+    </article>
+    <article id="capitulo-05" tabindex="-1" class="mx-auto hidden max-w-2xl scroll-mt-24 px-5 py-12 text-center text-marron target:block">
+      <h3 class="mb-4 font-titulos text-4xl">05 · Uno a uno</h3>
+      <p>Un río de chocolate, un chicle experimental y otras tentaciones van dejando atrás a los invitados. Al final del recorrido solo quedan Charlie y su abuelo.</p>
+    </article>
+    <article id="capitulo-06" tabindex="-1" class="mx-auto hidden max-w-2xl scroll-mt-24 px-5 py-12 text-center text-marron target:block">
+      <h3 class="mb-4 font-titulos text-4xl">06 · El caramelo</h3>
+      <p>Charlie deja el caramelo eterno sobre la mesa de Wonka. Con ese gesto se gana su confianza y descubre que el verdadero premio es la fábrica.</p>
+    </article>
   </main>
 
 
