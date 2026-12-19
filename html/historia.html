@@ -359,7 +359,23 @@
               <h3>Un<br><em>billete.</em></h3>
               <p>De camino a casa, Charlie vio un billete enterrado en la nieve. Entró en la tienda, compró una chocolatina y, con el cambio, otra tableta para el abuelo Joe.</p>
             </div>
-            <img class="trozos mx-auto" src="../img/historia/trozos.webp" width="900" height="640" loading="lazy" alt="">
+            <figure class="pieza-billete min-w-0">
+              <div class="visor-billete relative grid place-items-center">
+                <img class="respaldo-billete" src="../img/historia/billete-diez-1995.jpg" width="1831" height="771"
+                  loading="lazy" alt="Anverso del billete de diez dólares.">
+                <model-viewer id="modelo-billete-diez" src="../modelos/billete-diez-1995.glb" loading="lazy"
+                  alt="Billete de diez dólares de 1995 que Charlie encuentra en la nieve."
+                  camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none"
+                  camera-orbit="-14deg 78deg 95%" exposure="1.22">
+                  <div slot="progress-bar"></div>
+                </model-viewer>
+                <progress class="absolute bottom-1 h-1 w-2/5 accent-marron" max="1" value="0" aria-label="Cargando el billete 3D" hidden></progress>
+              </div>
+              <figcaption class="flex min-h-14 flex-wrap items-center justify-center gap-x-5 gap-y-1 text-center text-sm">
+                <span>Billete de diez dólares · 1995</span>
+                <button type="button" class="cursor-pointer border-b py-2 hover:text-cereza focus-visible:outline-2 focus-visible:outline-offset-4" hidden>Ver reverso</button>
+              </figcaption>
+            </figure>
           </div>
 
           <div class="paso-billete grid items-center gap-y-5 md:grid-cols-2">

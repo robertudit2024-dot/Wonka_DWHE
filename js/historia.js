@@ -289,84 +289,87 @@ function iniciarCapitulos() {
     }
   });
 
-  // CAPÍTULO 03 · El billete de oro conserva una vista estática si falla el visor.
+  // CAPÍTULO 03 · Cada billete tiene su propio giro, controles y vista de respaldo.
   const capitulo = document.querySelector("#capitulo-03");
-  const pieza = capitulo.querySelector(".pieza-billete");
-  const billete = pieza.querySelector("model-viewer");
-  const progreso = pieza.querySelector("progress");
-  const girar = pieza.querySelector("button");
-  const indicacion = pieza.querySelector("figcaption span");
+  capitulo.querySelectorAll(".pieza-billete").forEach(pieza => {
+    const billete = pieza.querySelector("model-viewer");
+    const progreso = pieza.querySelector("progress");
+    const girar = pieza.querySelector("button");
+    const indicacion = pieza.querySelector("figcaption span");
+    const descripcion = indicacion.textContent;
 
-  function mostrarBillete() {
-    progreso.hidden = true;
-    billete.parentElement.classList.add("lista");
-    indicacion.textContent = "Arrastra para girar el billete";
-    girar.hidden = false;
-  }
-
-  billete.addEventListener("progress", evento => {
-    progreso.value = evento.detail.totalProgress;
-    progreso.hidden = billete.loaded || progreso.value >= 1;
-  });
-  billete.addEventListener("load", mostrarBillete);
-  billete.addEventListener("error", () => {
-    progreso.hidden = true;
-    girar.hidden = true;
-    billete.parentElement.classList.remove("lista");
-    indicacion.textContent = "Billete n.º 00005 · 1 de octubre a las diez";
-  });
-  if (billete.loaded) mostrarBillete();
-
-  // Para saber qué cara se ve hay que contar también el giro del propio billete.
-  const deFrente = () => Math.cos(billete.getCameraOrbit().theta - billete.turntableRotation) > 0;
-  function actualizarCara() {
-    const texto = deFrente() ? "Ver reverso" : "Ver anverso";
-    if (girar.textContent !== texto) girar.textContent = texto;
-  }
-
-  let reanudarGiro = 0;
-  function pausarGiro() {
-    reanudarGiro = performance.now() + 2500;
-  }
-
-  billete.addEventListener("camera-change", evento => {
-    if (evento.detail.source === "user-interaction") pausarGiro();
-    actualizarCara();
-  });
-
-  girar.addEventListener("click", () => {
-    pausarGiro();
-    const destino = billete.turntableRotation + (deFrente() ? Math.PI : 0);
-    billete.cameraOrbit = `${destino}rad 90deg 95%`;
-    if (!window.matchMedia(movimiento).matches) billete.jumpCameraToGoal();
-  });
-
-  // Una vuelta cada 36 segundos, solo mientras el billete está visible y en reposo.
-  medios.add(movimiento, () => {
-    function girarEnReposo(tiempo, delta) {
-      if (!billete.loaded || !billete.modelIsVisible || pieza.inert || document.hidden) return;
-      if (pieza.matches(":active")) {
-        pausarGiro();
-        return;
-      }
-      const transcurrido = performance.now() - reanudarGiro;
-      if (transcurrido <= 0) return;
-
-      const velocidad = Math.min(1, transcurrido / 600) * 2 * Math.PI / 36000;
-      const angulo = billete.turntableRotation + Math.min(delta, 50) * velocidad;
-      billete.resetTurntableRotation(angulo % (2 * Math.PI));
-      actualizarCara();
+    function mostrarBillete() {
+      progreso.hidden = true;
+      billete.parentElement.classList.add("lista");
+      indicacion.textContent = "Arrastra para girar el billete";
+      girar.hidden = false;
     }
 
-    gsap.ticker.add(girarEnReposo);
-    return () => gsap.ticker.remove(girarEnReposo);
+    billete.addEventListener("progress", evento => {
+      progreso.value = evento.detail.totalProgress;
+      progreso.hidden = billete.loaded || progreso.value >= 1;
+    });
+    billete.addEventListener("load", mostrarBillete);
+    billete.addEventListener("error", () => {
+      progreso.hidden = true;
+      girar.hidden = true;
+      billete.parentElement.classList.remove("lista");
+      indicacion.textContent = descripcion;
+    });
+    if (billete.loaded) mostrarBillete();
+
+    // Para saber qué cara se ve hay que contar también el giro del propio billete.
+    const deFrente = () => Math.cos(billete.getCameraOrbit().theta - billete.turntableRotation) > 0;
+    function actualizarCara() {
+      const texto = deFrente() ? "Ver reverso" : "Ver anverso";
+      if (girar.textContent !== texto) girar.textContent = texto;
+    }
+
+    let reanudarGiro = 0;
+    function pausarGiro() {
+      reanudarGiro = performance.now() + 2500;
+    }
+
+    billete.addEventListener("camera-change", evento => {
+      if (evento.detail.source === "user-interaction") pausarGiro();
+      actualizarCara();
+    });
+
+    girar.addEventListener("click", () => {
+      pausarGiro();
+      const destino = billete.turntableRotation + (deFrente() ? Math.PI : 0);
+      billete.cameraOrbit = `${destino}rad 90deg 95%`;
+      if (!window.matchMedia(movimiento).matches) billete.jumpCameraToGoal();
+    });
+
+    // Una vuelta cada 36 segundos, solo mientras el billete está visible y en reposo.
+    medios.add(movimiento, () => {
+      function girarEnReposo(tiempo, delta) {
+        if (!billete.loaded || !billete.modelIsVisible || pieza.parentElement.inert || document.hidden) return;
+        if (pieza.matches(":active")) {
+          pausarGiro();
+          return;
+        }
+        const transcurrido = performance.now() - reanudarGiro;
+        if (transcurrido <= 0) return;
+
+        const velocidad = Math.min(1, transcurrido / 600) * 2 * Math.PI / 36000;
+        const angulo = billete.turntableRotation + Math.min(delta, 50) * velocidad;
+        billete.resetTurntableRotation(angulo % (2 * Math.PI));
+        actualizarCara();
+      }
+
+      gsap.ticker.add(girarEnReposo);
+      return () => gsap.ticker.remove(girarEnReposo);
+    });
   });
 
   // En pantallas bajas o con movimiento reducido se leen ambos pasos seguidos.
   medios.add(movimiento + " and (min-height: 680px)", () => {
     const [primero, segundo] = capitulo.querySelectorAll(".texto-billete");
+    const [dinero, oro] = capitulo.querySelectorAll(".paso-billete");
     capitulo.classList.add("con-billete");
-    pieza.inert = true;
+    oro.inert = true;
 
     const secuencia = gsap.timeline({
       defaults: { ease: "power2.inOut" },
@@ -374,19 +377,27 @@ function iniciarCapitulos() {
         trigger: capitulo, start: "top top", end: "+=130%",
         pin: true, scrub: .4, anticipatePin: 1, invalidateOnRefresh: true
       },
-      onUpdate() { pieza.inert = this.progress() < .5; }
+      // El paso que queda detrás no debe interceptar el ratón ni el teclado.
+      onUpdate() {
+        const mostrarOro = this.progress() >= .5;
+        dinero.inert = mostrarOro;
+        oro.inert = !mostrarOro;
+      }
     });
 
     secuencia
-      .to(capitulo.querySelector(".trozos"), { y: () => capitulo.offsetHeight, rotation: 24, scale: 1.3, duration: 1.5 }, .25)
+      .to(dinero.querySelector(".pieza-billete"), {
+        y: () => capitulo.offsetHeight, rotation: 24, opacity: 0, duration: 1.15
+      }, .25)
       .to(primero, { autoAlpha: 0, y: -70, duration: .65 }, .25)
       .from(segundo, { autoAlpha: 0, y: 70, duration: .7 }, .86)
-      .from(pieza, { opacity: 0, scale: .58, rotation: -22, duration: 1.15 }, .65)
+      .from(oro.querySelector(".pieza-billete"), { opacity: 0, scale: .58, rotation: -22, duration: 1.15 }, .65)
       .to({}, { duration: .55 });
 
     return () => {
       capitulo.classList.remove("con-billete");
-      pieza.inert = false;
+      dinero.inert = false;
+      oro.inert = false;
     };
   });
 
