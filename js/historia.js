@@ -407,6 +407,7 @@ function iniciarCapitulos() {
     const pista = invitados.querySelector(".pista-invitados");
     const [anterior, siguiente] = invitados.querySelectorAll("button");
     const cuenta = invitados.querySelector(".controles-invitados span");
+    const invitacion = pista.querySelector(".invitacion");
     const ultimo = pista.children.length - 1;
     const numero = n => String(n).padStart(2, "0");
     let actual = -1;
@@ -415,6 +416,8 @@ function iniciarCapitulos() {
     function indicar(i) {
       if (i === actual) return;
       actual = i;
+      // Evitar que el teclado llegue al enlace mientras la invitación está fuera de pantalla.
+      invitacion.inert = i !== ultimo;
       cuenta.textContent = numero(i + 1) + " / " + numero(ultimo + 1);
       anterior.setAttribute("aria-disabled", i === 0);
       siguiente.setAttribute("aria-disabled", i === ultimo);
@@ -481,6 +484,7 @@ function iniciarCapitulos() {
 
     return () => {
       eventos.abort();
+      invitacion.inert = false;
       invitados.classList.remove("horizontal");
     };
   });
