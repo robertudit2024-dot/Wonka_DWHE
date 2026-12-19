@@ -1,68 +1,70 @@
 // Abrir y cerrar el menú
 $(function () {
-    $('#boton-menu').on('click', function () {
-        const abierto = $(this).attr('aria-expanded') !== 'true';
+  $("#boton-menu").on("click", function () {
+    const abierto = $(this).attr("aria-expanded") !== "true";
 
-        $('#panel-menu').toggleClass('invisible opacity-0 -translate-y-4', !abierto);
+    $("#panel-menu").toggleClass("invisible opacity-0 -translate-y-4", !abierto);
 
-        $(this).attr('aria-expanded', abierto);
-        $(this).attr('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+    $(this).attr("aria-expanded", abierto);
+    $(this).attr("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
 
-        // cambiar la hamburguesa por una X
-        $('#icono-menu')
-            .toggleClass('fi-ss-menu-burger', !abierto)
-            .toggleClass('fi-ss-cross', abierto);
-    });
+    // cambiar la hamburguesa por una X
+    $("#icono-menu")
+      .toggleClass("fi-ss-menu-burger", !abierto)
+      .toggleClass("fi-ss-cross", abierto);
+  });
 });
 
-//PAGINA DE INICIO
+// PAGINA DE INICIO
 let contador = 0;
 
 function revelarEscenaBillete() {
-  const cargaEl = document.getElementById("carga");
-  const porcentajeEl = document.getElementById("porcentaje");
-  const escenaEl = document.getElementById("escena-billete");
-  const btnEntrar = document.getElementById("entrar-fabrica");
+  const $carga = $("#carga");
+  const $porcentaje = $("#porcentaje");
+  const $escena = $("#escena-billete");
+  const $btnEntrar = $("#entrar-fabrica");
 
-  if (!escenaEl || !btnEntrar) return;
+  if (!$escena.length || !$btnEntrar.length) return;
 
-  if (porcentajeEl) {
-    porcentajeEl.classList.add("opacity-0", "blur-md", "scale-95");
+  if ($porcentaje.length) {
+    $porcentaje.addClass("opacity-0 blur-md scale-95");
     setTimeout(() => {
-      porcentajeEl.classList.add("hidden");
+      $porcentaje.addClass("hidden");
     }, 650);
   }
 
   setTimeout(() => {
-    escenaEl.classList.remove("hidden");
-    escenaEl.classList.add("flex");
+    $escena.removeClass("hidden").addClass("flex");
 
-    requestAnimationFrame(() => {
-      escenaEl.classList.remove("opacity-0", "blur-md", "scale-95");
-      escenaEl.classList.add("opacity-100", "blur-none", "scale-100");
+    window.requestAnimationFrame(() => {
+      $escena
+        .removeClass("opacity-0 blur-md scale-95")
+        .addClass("opacity-100 blur-none scale-100");
     });
 
-    btnEntrar.disabled = false;
-    btnEntrar.classList.remove("hidden");
-    requestAnimationFrame(() => {
-      btnEntrar.classList.remove("opacity-0");
-      btnEntrar.classList.add("opacity-100");
+    $btnEntrar
+      .prop("disabled", false)
+      .removeClass("hidden")
+      .addClass("inline-flex");
+
+    window.requestAnimationFrame(() => {
+      $btnEntrar.removeClass("opacity-0").addClass("opacity-100");
     });
 
-    if (cargaEl) {
-      cargaEl.setAttribute("aria-busy", "false");
+    if ($carga.length) {
+      $carga.attr("aria-busy", "false");
     }
   }, 550);
 }
 
 function carga() {
-  const porcentajeEl = document.getElementById("porcentaje");
-  const btnEntrar = document.getElementById("entrar-fabrica");
+  const $porcentaje = $("#porcentaje");
+  const $btnEntrar = $("#entrar-fabrica");
 
-  if (!porcentajeEl || !btnEntrar) return;
+  if (!$porcentaje.length || !$btnEntrar.length) return;
 
   if (contador <= 100) {
-    porcentajeEl.textContent = contador + "%";
+    $porcentaje.text(contador + "%");
 
     if (contador === 100) {
       revelarEscenaBillete();
@@ -72,37 +74,6 @@ function carga() {
     contador++;
     setTimeout(carga, 35);
   }
-}
-
-function configurarMenuMovil() {
-  const botonMenu = document.getElementById("boton-menu");
-  const panelMenu = document.getElementById("panel-menu");
-  const iconoMenu = document.getElementById("icono-menu");
-
-  if (!botonMenu || !panelMenu) return;
-
-  let abierto = false;
-
-  botonMenu.addEventListener("click", () => {
-    abierto = !abierto;
-    botonMenu.setAttribute("aria-expanded", String(abierto));
-
-    if (abierto) {
-      panelMenu.classList.remove("invisible", "-translate-y-4", "opacity-0");
-      panelMenu.classList.add("visible", "translate-y-0", "opacity-100");
-      if (iconoMenu) {
-        iconoMenu.classList.remove("fi-ss-menu-burger");
-        iconoMenu.classList.add("fi-ss-cross-small");
-      }
-    } else {
-      panelMenu.classList.remove("visible", "translate-y-0", "opacity-100");
-      panelMenu.classList.add("invisible", "-translate-y-4", "opacity-0");
-      if (iconoMenu) {
-        iconoMenu.classList.remove("fi-ss-cross-small");
-        iconoMenu.classList.add("fi-ss-menu-burger");
-      }
-    }
-  });
 }
 
 // =====================================================
@@ -300,72 +271,40 @@ function animarSeccionesConScroll() {
 }
 
 // =====================================================
-// ARRANQUE
+// ARRANQUE (jQuery)
 // =====================================================
-document.addEventListener("DOMContentLoaded", () => {
-  const cargaEl = document.getElementById("carga");
-  const btnEntrar = document.getElementById("entrar-fabrica");
+$(function () {
+  const $carga = $("#carga");
+  const $btnEntrar = $("#entrar-fabrica");
 
-  // Las páginas sin pantalla de carga (Entradas, Historia, Tienda...)
-  // cuentan como "ya has entrado": así la carga no vuelve a salir.
-  if (!cargaEl) sessionStorage.setItem(CLAVE_CARGA, "1");
+  if ($btnEntrar.length && $carga.length) {
+    const cargaEl = $carga.get(0);
 
-  const yaCargado = sessionStorage.getItem(CLAVE_CARGA) === "1";
+    $btnEntrar.on("click", function () {
+      if ($btnEntrar.prop("disabled")) return;
 
-  if (yaCargado) {
-    ocultarCargaInmediata(cargaEl);
-  } else {
-    if (btnEntrar && cargaEl) {
-      btnEntrar.addEventListener("click", () => {
-        if (btnEntrar.disabled) return;
-
-        sessionStorage.setItem(CLAVE_CARGA, "1");
-        btnEntrar.disabled = true;
-        cargaEl.style.pointerEvents = "none";
-
-        if (typeof gsap !== "undefined") {
-          gsap.to(cargaEl, {
-            yPercent: -100,
-            duration: 1.05,
-            ease: "power3.inOut",
-            onComplete: () => {
-              cargaEl.style.display = "none";
-              cargaEl.setAttribute("aria-hidden", "true");
-              if (typeof ScrollTrigger !== "undefined") {
-                ScrollTrigger.refresh();
-              }
-            }
-          });
-        } else {
-          cargaEl.style.transition = "transform 1.05s cubic-bezier(0.76, 0, 0.24, 1)";
-          cargaEl.style.transform = "translate3d(0, -100%, 0)";
-          setTimeout(() => {
-  if (btnEntrar && cargaEl) {
-    btnEntrar.addEventListener("click", () => {
-      if (btnEntrar.disabled) return;
-
-      btnEntrar.disabled = true;
-      cargaEl.style.pointerEvents = "none";
+      $btnEntrar.prop("disabled", true);
+      $carga.css("pointer-events", "none");
 
       if (typeof gsap !== "undefined") {
         gsap.to(cargaEl, {
           yPercent: -100,
           duration: 1.05,
           ease: "power3.inOut",
-          onComplete: () => {
-            cargaEl.style.display = "none";
-            cargaEl.setAttribute("aria-hidden", "true");
+          onComplete: function () {
+            $carga.hide().attr("aria-hidden", "true");
             if (typeof ScrollTrigger !== "undefined") {
               ScrollTrigger.refresh();
             }
           }
         });
       } else {
-        cargaEl.style.transition = "transform 1.05s cubic-bezier(0.76, 0, 0.24, 1)";
-        cargaEl.style.transform = "translate3d(0, -100%, 0)";
-        setTimeout(() => {
-          cargaEl.style.display = "none";
-          cargaEl.setAttribute("aria-hidden", "true");
+        $carga.css({
+          transition: "transform 1.05s cubic-bezier(0.76, 0, 0.24, 1)",
+          transform: "translate3d(0, -100%, 0)"
+        });
+        setTimeout(function () {
+          $carga.hide().attr("aria-hidden", "true");
         }, 1080);
       }
     });
@@ -378,4 +317,3 @@ document.addEventListener("DOMContentLoaded", () => {
   moverVagonConScroll();
   animarSeccionesConScroll();
 });
-//PAGINA DE INICIO
