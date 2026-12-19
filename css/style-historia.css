@@ -398,6 +398,20 @@
   }
   .detalle-invitado p + p { margin-top: .65em; font-size: 1.4em; line-height: 1.14; letter-spacing: -.045em }
 
+  /* Última ficha · La invitación al visitante */
+  .invitacion { grid-template-columns: 61% 39%; padding-inline: var(--margen) }
+  .horizontal .invitacion { align-content: center; padding-block: 0 }
+  .invitacion h3 { padding-right: 4vw; font-size: min(6.1vw, 3.75svh); line-height: 1.08 }
+  .invitacion .retrato { height: auto; aspect-ratio: 2 / 3; max-height: 35svh }
+  .texto-invitacion {
+    grid-column: 1 / -1;
+    font-size: clamp(.9rem, 1.95svh, 1.25rem);
+    line-height: 1.45;
+    letter-spacing: -.025em;
+    text-wrap: pretty;
+  }
+  .texto-invitacion a { letter-spacing: normal }
+
   /* Las fichas se leen en vertical hasta que se activa el recorrido con scroll. */
   .controles-invitados { display: none }
   .invitados.horizontal { display: flex; flex-direction: column; height: 100svh }
@@ -426,7 +440,7 @@
     .invitado:nth-child(3) h3 { font-size: min(5.8vw, 10.3svh) }
     .nombre-invitado p { font-size: min(3.6vw, 6.5svh) }
     .invitado .retrato { height: min(81svh, 55vw) }
-    .invitado:last-child .retrato { object-position: 70% center }
+    .invitado .retrato-charlie { object-position: 70% center }
     .detalle-invitado {
       grid-area: 2 / 3;
       align-self: start;
@@ -435,6 +449,22 @@
     }
     .horizontal .invitado { min-height: 0; padding-block: 0 }
     .horizontal .controles-invitados { position: absolute; bottom: 5svh; padding: 0 }
+
+    .invitado.invitacion {
+      grid-template-columns: 1fr min(34.1vw, 54svh);
+      grid-template-rows: auto auto;
+      align-content: center;
+      column-gap: 5vw;
+      row-gap: 4svh;
+    }
+    .invitacion h3 {
+      align-self: end;
+      padding: 0;
+      font-size: min(3.65vw, 6.1svh);
+      text-wrap: pretty;
+    }
+    .invitacion .retrato { max-height: 81svh; height: auto }
+    .texto-invitacion { grid-column: 1; align-self: start }
   }
 
   @media (forced-colors: active) {
