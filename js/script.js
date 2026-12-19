@@ -17,18 +17,6 @@ $(function () {
 
 // PAGINA DE INICIO
 let contador = 0;
-const CLAVE_CARGA = "elQuintoBillete_cargaCompletada";
-
-function ocultarCargaInmediata(cargaEl) {
-  if (!cargaEl) return;
-  if (typeof gsap !== "undefined") {
-    gsap.set(cargaEl, { yPercent: -100 });
-  }
-  cargaEl.style.transition = "none";
-  cargaEl.style.transform = "translate3d(0, -100%, 0)";
-  cargaEl.style.display = "none";
-  cargaEl.setAttribute("aria-hidden", "true");
-}
 
 function revelarEscenaBillete() {
   const cargaEl = document.getElementById("carga");
@@ -280,53 +268,44 @@ function animarSeccionesConScroll() {
 document.addEventListener("DOMContentLoaded", () => {
   const cargaEl = document.getElementById("carga");
   const btnEntrar = document.getElementById("entrar-fabrica");
-  const yaCargado = sessionStorage.getItem(CLAVE_CARGA) === "1";
 
-  if (yaCargado) {
-    ocultarCargaInmediata(cargaEl);
-  } else {
-    if (btnEntrar && cargaEl) {
-      btnEntrar.addEventListener("click", () => {
-        if (btnEntrar.disabled) return;
+  if (btnEntrar && cargaEl) {
+    btnEntrar.addEventListener("click", () => {
+      if (btnEntrar.disabled) return;
 
-        sessionStorage.setItem(CLAVE_CARGA, "1");
-        btnEntrar.disabled = true;
-        cargaEl.style.pointerEvents = "none";
+      btnEntrar.disabled = true;
+      cargaEl.style.pointerEvents = "none";
 
-        if (typeof gsap !== "undefined") {
-          gsap.to(cargaEl, {
-            yPercent: -100,
-            duration: 1.05,
-            ease: "power3.inOut",
-            onComplete: () => {
-              cargaEl.style.display = "none";
-              cargaEl.setAttribute("aria-hidden", "true");
-              if (typeof ScrollTrigger !== "undefined") {
-                ScrollTrigger.refresh();
-              }
-            }
-          });
-        } else {
-          cargaEl.style.transition = "transform 1.05s cubic-bezier(0.76, 0, 0.24, 1)";
-          cargaEl.style.transform = "translate3d(0, -100%, 0)";
-          setTimeout(() => {
+      if (typeof gsap !== "undefined") {
+        gsap.to(cargaEl, {
+          yPercent: -100,
+          duration: 1.05,
+          ease: "power3.inOut",
+          onComplete: () => {
             cargaEl.style.display = "none";
             cargaEl.setAttribute("aria-hidden", "true");
-          }, 1080);
-        }
-      });
-    }
-    carga();
+            if (typeof ScrollTrigger !== "undefined") {
+              ScrollTrigger.refresh();
+            }
+          }
+        });
+      } else {
+        cargaEl.style.transition = "transform 1.05s cubic-bezier(0.76, 0, 0.24, 1)";
+        cargaEl.style.transform = "translate3d(0, -100%, 0)";
+        setTimeout(() => {
+          cargaEl.style.display = "none";
+          cargaEl.setAttribute("aria-hidden", "true");
+        }, 1080);
+      }
+    });
   }
+
+  carga();
 
   generarTraviesas();
   generarRielesParalelos();
   moverVagonConScroll();
   animarSeccionesConScroll();
-
-  if (yaCargado && typeof ScrollTrigger !== "undefined") {
-    ScrollTrigger.refresh();
-  }
 });
 
 // PAGINA DE INICIO
