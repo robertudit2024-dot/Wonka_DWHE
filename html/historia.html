@@ -39,6 +39,7 @@
       --font-relato: "Bodoni Moda", Georgia, serif;
       --color-tinta: #361435;
       --color-cereza: #973046;
+      --color-oro-oscuro: #94691C;
     }
 
       .barra-progreso {
@@ -226,7 +227,7 @@
             <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#AA493B] p-3 lg:p-[1vw]">
               <img src="../img/la-tableta.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
               <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">03</span>
-              <span>La tableta</span>
+              <a href="#capitulo-03">La tableta</a>
             </li>
 
             <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#94691C] p-3 lg:p-[1vw]">
@@ -318,6 +319,71 @@
               <p>Por fin llegó el cumpleaños de Charlie. Sus cuatro abuelos se inclinaron hacia él mientras levantaba una esquina del envoltorio. Solo había chocolate.</p>
               <p>El abuelo Joe sacó sus ahorros para comprar otra tableta. Tampoco hubo suerte. <strong>Ya solo quedaba un billete de oro.</strong></p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Separador entre La fiebre y La tableta -->
+      <div class="overflow-clip" aria-hidden="true">
+        <div class="cinta-fiebre motion-safe:flex motion-safe:w-max [--visibles:2] sm:[--visibles:3] md:[--visibles:4] lg:[--visibles:6] motion-safe:[animation-direction:reverse]">
+          <img src="../img/fiebre-tokio.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-tabletas-ny.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-veluca-2.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-marrakech.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-tabletas.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-ny.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-veluca.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-tabletas-marrakech.webp" width="1920" height="1080" alt="">
+
+          <img src="../img/fiebre-tokio.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-tabletas-ny.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-veluca-2.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-marrakech.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-tabletas.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-ny.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-veluca.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-tabletas-marrakech.webp" width="1920" height="1080" alt="">
+        </div>
+      </div>
+
+      <!-- CAPÍTULO 03 · LA TABLETA -->
+      <section id="capitulo-03" tabindex="-1" aria-labelledby="titulo-tableta"
+        class="capitulo lectura flex flex-col overflow-clip bg-blanco px-6 py-6 text-marron sm:px-[8vw] md:py-[6svh]">
+        <h2 id="titulo-tableta" class="epigrafe text-tinta">
+          <span class="numero">Capítulo 03</span>La tableta
+        </h2>
+
+        <div class="escenas-billete grid flex-1 items-center gap-y-14 pt-5 md:pt-8">
+          <div class="paso-billete grid items-center gap-y-5 md:grid-cols-2">
+            <div class="texto-billete">
+              <h3>Un<br><em>billete.</em></h3>
+              <p>De camino a casa, Charlie vio un billete enterrado en la nieve. Entró en la tienda, compró una chocolatina y, con el cambio, otra tableta para el abuelo Joe.</p>
+            </div>
+            <img class="trozos mx-auto" src="../img/historia/trozos.webp" width="900" height="640" loading="lazy" alt="">
+          </div>
+
+          <div class="paso-billete grid items-center gap-y-5 md:grid-cols-2">
+            <div class="texto-billete">
+              <h3>El quinto<br><em>billete.</em></h3>
+              <p>Al abrir la segunda tableta, Charlie se detuvo. Entre el papel y el chocolate asomaba una esquina dorada. ¡Tenía en las manos el último billete de Wonka!</p>
+            </div>
+            <figure class="pieza-billete min-w-0">
+              <div class="visor-billete relative grid place-items-center">
+                <img class="respaldo-billete" src="../img/historia/billete.webp" width="1500" height="700"
+                  loading="lazy" alt="Quinto billete de oro de Willy Wonka.">
+                <model-viewer id="modelo-billete" src="../modelos/quinto-billete.glb" loading="lazy"
+                  alt="El quinto billete de oro. La visita es el 1 de octubre a las diez."
+                  camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none"
+                  camera-orbit="-14deg 78deg 95%" exposure="1.22">
+                  <div slot="progress-bar"></div>
+                </model-viewer>
+                <progress class="absolute bottom-1 h-1 w-2/5 accent-marron" max="1" value="0" aria-label="Cargando el billete 3D" hidden></progress>
+              </div>
+              <figcaption class="flex min-h-14 flex-wrap items-center justify-center gap-x-5 gap-y-1 text-center text-sm">
+                <span>Billete n.º 00005 · 1 de octubre a las diez</span>
+                <button type="button" class="cursor-pointer border-b py-2 hover:text-cereza focus-visible:outline-2 focus-visible:outline-offset-4" hidden>Ver reverso</button>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>

@@ -295,3 +295,41 @@
     .cinta-fiebre img:nth-child(n + 9) { display: none; }
   }
 }
+
+/* ========================= CAPÍTULO 03 · LA TABLETA ========================= */
+
+@layer components {
+  .texto-billete h3 {
+    margin-bottom: .4em;
+    font-size: min(14vw, 8svh);
+    line-height: .96;
+    letter-spacing: -.075em;
+  }
+
+  .texto-billete em { color: var(--color-oro-oscuro) }
+  .texto-billete p { max-width: 26em }
+  .paso-billete .trozos { width: min(90%, 43svh) }
+  .visor-billete { height: min(58vw, 31svh) }
+  .visor-billete .respaldo-billete { width: 90%; max-height: 85%; object-fit: contain; transform: rotate(-9deg) }
+
+  #modelo-billete {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    --poster-color: transparent;
+  }
+
+  .visor-billete.lista .respaldo-billete { visibility: hidden }
+
+  /* Las dos escenas solo se superponen cuando ScrollTrigger controla el cambio. */
+  .con-billete { min-height: 100svh }
+  .con-billete .paso-billete { grid-area: 1 / 1 }
+
+  @media (min-width: 48rem) {
+    .texto-billete { max-width: 34vw }
+    .texto-billete h3 { font-size: min(7vw, 12svh) }
+    .paso-billete .trozos { width: min(100%, 83svh) }
+    .visor-billete { height: min(45vw, 57svh) }
+  }
+}
