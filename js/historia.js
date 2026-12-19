@@ -204,6 +204,7 @@ medios.add("(prefers-reduced-motion: no-preference)", () => {
     gsap.set(indice, { autoAlpha: 0 });
     const abrir = gsap.timeline({
         scrollTrigger: {
+            id: "puertas",
             trigger: paso.querySelector(".escena-fabrica"),
             start: "top top",
             end: () => "+=" + Math.round(innerHeight * 2.4),
@@ -222,3 +223,80 @@ medios.add("(prefers-reduced-motion: no-preference)", () => {
 
     return () => paso.classList.remove("con-puertas");
 });
+
+// ========================= CAPÍTULOS =========================
+function iniciarCapitulos() {
+  let lenis;
+
+  // Los anclajes de las secciones fijadas se miden desde el inicio de su espacio.
+  // El índice queda visible al final de la apertura de las puertas.
+  function irAlCapitulo(destino, inmediato = false) {
+    const puertas = ScrollTrigger.getById("puertas");
+    const inicio = destino.closest(".pin-spacer") || destino;
+    const y = destino.id === "capitulos" && puertas
+      ? puertas.end
+      : inicio.getBoundingClientRect().top + window.scrollY;
+    const enfocar = () => destino.focus({ preventScroll: true });
+    if (lenis) {
+      lenis.scrollTo(y, { immediate: inmediato, duration: .85, onComplete: enfocar });
+    } else {
+      window.scrollTo(0, y);
+      enfocar();
+    }
+  }
+
+  document.querySelectorAll("#capitulos a").forEach(enlace => {
+    enlace.addEventListener("click", evento => {
+      if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+      const destino = document.getElementById(enlace.hash.slice(1));
+      if (!destino) return;
+      evento.preventDefault();
+      if (location.hash !== enlace.hash) history.pushState(null, "", enlace.hash);
+      irAlCapitulo(destino);
+    });
+  });
+
+  const movimiento = "(prefers-reduced-motion: no-preference)";
+
+  medios.add(movimiento, () => {
+    const avanzar = segundos => lenis.raf(segundos * 1000);
+    if (window.Lenis) {
+      lenis = new Lenis({ duration: 1.05 });
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(avanzar);
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    return () => {
+      gsap.ticker.remove(avanzar);
+      lenis?.destroy();
+      lenis = undefined;
+    };
+  });
+
+  medios.add(movimiento, () => {
+    for (const foto of document.querySelectorAll(".foto")) {
+      gsap.fromTo(foto, { clipPath: "inset(0 0 100%)" }, {
+        clipPath: "inset(0 0 0%)", duration: 1, ease: "power3.inOut",
+        scrollTrigger: { trigger: foto, start: "top 94%", toggleActions: "play none none reverse" }
+      });
+    }
+    for (const texto of document.querySelectorAll(".destacado, .pausa")) {
+      gsap.from(texto, {
+        opacity: 0, y: 38, duration: .85, ease: "power2.out",
+        scrollTrigger: { trigger: texto, start: "top 96%", toggleActions: "play none none reverse" }
+      });
+    }
+  });
+
+  // Recalcular los puntos de entrada después de cargar las fuentes.
+  document.fonts.ready.then(() => {
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
+    lenis?.resize();
+    const destino = document.getElementById(location.hash.slice(1));
+    if (destino?.matches(".relato section, #capitulos")) irAlCapitulo(destino, true);
+  });
+}
+
+iniciarCapitulos();
