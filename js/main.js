@@ -70,4 +70,44 @@ if (document.querySelector("#cesta")) {
   document.querySelector("#cerrar-cesta").addEventListener("click", () => {
     panel.classList.add("translate-x-full");
   });
+
+
+  const cesta = [];
+  const lista = document.querySelector("#cesta-lista");
+  const vacia = document.querySelector("#cesta-vacia");
+  const contador = document.querySelector("#cesta-contador");
+
+  function pintar() {
+    lista.innerHTML = cesta.map((p) => `
+      <li class="flex items-center gap-4">
+        <img src="${p.img}" alt="" class="h-24 w-24 bg-blanco object-contain">
+        <div>
+          <p class="font-titulos text-xl leading-tight">${p.nombre}</p>
+          <div class="mt-3 flex w-fit items-center bg-blanco text-marron">
+            <button type="button" data-accion="menos" data-nombre="${p.nombre}" class="h-8 w-8">-</button>
+            <span class="w-12 text-center">${p.cantidad}</span>
+            <button type="button" data-accion="mas" data-nombre="${p.nombre}" class="h-8 w-8">+</button>
+          </div>
+        </div>
+      </li>`).join("");
+
+    const total = cesta.reduce((suma, p) => suma + p.cantidad, 0);
+    contador.textContent = total;
+    contador.hidden = total === 0;
+    vacia.hidden = cesta.length > 0;
+  }
+
+  document.querySelector("#boton-anadir").addEventListener("click", () => {
+    const nombre = document.querySelector("#ficha-nombre").textContent;
+    const img = document.querySelector("#ficha-imagen").src;
+    const existente = cesta.find((p) => p.nombre === nombre);
+
+    if (existente) existente.cantidad++;
+    else cesta.push({ nombre, img, cantidad: 1 });
+
+    pintar();
+    gsap.fromTo(contador, { scale: 1.8 }, { scale: 1, duration: 0.5, ease: "back.out(3)" });
+  });
+
+  pintar();
 }
