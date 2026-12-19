@@ -333,3 +333,95 @@
     .visor-billete model-viewer { height: 128% }
   }
 }
+
+/* ========================= CAPÍTULO 04 · LOS INVITADOS ========================= */
+
+@layer components {
+  .separador-billete::before,
+  .separador-billete::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    margin-inline: 1vw;
+    background: repeating-linear-gradient(to right, currentColor 0 7px, transparent 7px 14px);
+  }
+
+  .invitados .epigrafe { padding-block: 1.5rem }
+  .invitado {
+    grid-template-columns: 60% 40%;
+    align-items: center;
+    row-gap: 3svh;
+    padding-bottom: 2rem;
+  }
+  .invitado h3 {
+    padding-inline: 5vw 3vw;
+    font-size: min(6.3vw, 3.8svh);
+    line-height: 1.1;
+    text-indent: 12%;
+  }
+  .invitado img {
+    grid-area: 1 / 2;
+    height: min(70vw, 36svh);
+    object-position: 50% 30%;
+  }
+  .detalle-invitado {
+    grid-column: 1 / -1;
+    font-size: clamp(.9rem, 1.95svh, 1.1rem);
+    line-height: 1.5;
+    letter-spacing: -.025em;
+    text-wrap: pretty;
+  }
+  .detalle-invitado strong { font-style: italic }
+
+  /* Las fichas se leen en vertical hasta que se activa el recorrido con scroll. */
+  .controles-invitados { display: none }
+  .invitados.horizontal { display: flex; flex-direction: column; height: 100svh }
+  .horizontal .pista-invitados { display: flex; flex: 1; min-height: 0; touch-action: pan-y pinch-zoom }
+  .horizontal .invitado { flex: 0 0 100%; min-width: 0; align-content: center; padding-bottom: 0 }
+  .horizontal .controles-invitados { display: flex }
+  .controles-invitados button { width: 44px; height: 44px; font-size: 1.6rem; cursor: pointer }
+  .controles-invitados button:is(:hover, :focus-visible) { color: var(--color-oro-oscuro) }
+  .controles-invitados button:focus-visible { outline: 2px solid currentColor }
+  .controles-invitados button[aria-disabled="true"] { opacity: .35; cursor: default }
+
+  @media (min-width: 48rem) {
+    .invitados .epigrafe {
+      position: absolute;
+      top: 7svh;
+      width: 100%;
+      padding: 0;
+      z-index: 1;
+    }
+    .invitado, .horizontal .invitado {
+      grid-template-columns: 65% 35%;
+      grid-template-rows: 1fr auto;
+      min-height: 100svh;
+      padding: 0;
+      row-gap: 0;
+    }
+    .invitado h3 {
+      padding: max(17svh, 6rem) 9vw 4svh 3vw;
+      font-size: min(4.1vw, 7svh);
+      text-indent: 20%;
+    }
+    .detalle-invitado {
+      grid-column: 1;
+      padding: 0 8vw 13svh;
+      font-size: clamp(.9rem, min(1.12vw, 2svh), 1.35rem);
+      line-height: 1.55;
+    }
+    .invitado img {
+      grid-area: 1 / 2 / 3;
+      height: 100%;
+      contain: size;
+    }
+    .horizontal .controles-invitados { position: absolute; bottom: 0; width: 65% }
+  }
+
+  @media (min-width: 48rem) and (orientation: portrait) {
+    .invitados .epigrafe, .horizontal .controles-invitados { width: 57% }
+    .invitado, .horizontal .invitado { grid-template-columns: 57% 43% }
+    .invitado h3 { font-size: 4.8vw; padding-inline: 4vw }
+    .detalle-invitado { padding-inline: 4vw }
+  }
+}

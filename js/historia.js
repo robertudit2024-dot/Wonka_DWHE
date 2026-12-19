@@ -401,6 +401,90 @@ function iniciarCapitulos() {
     };
   });
 
+  // CAPÍTULO 04 · El scroll vertical desplaza las fichas de los invitados.
+  medios.add(movimiento + " and (min-height: 680px)", () => {
+    const invitados = document.querySelector("#capitulo-04");
+    const pista = invitados.querySelector(".pista-invitados");
+    const [anterior, siguiente] = invitados.querySelectorAll("button");
+    const cuenta = invitados.querySelector(".controles-invitados span");
+    const ultimo = pista.children.length - 1;
+    const numero = n => String(n).padStart(2, "0");
+    let actual = -1;
+    invitados.classList.add("horizontal");
+
+    function indicar(i) {
+      if (i === actual) return;
+      actual = i;
+      cuenta.textContent = numero(i + 1) + " / " + numero(ultimo + 1);
+      anterior.setAttribute("aria-disabled", i === 0);
+      siguiente.setAttribute("aria-disabled", i === ultimo);
+    }
+    indicar(0);
+
+    const recorrido = gsap.timeline({
+      scrollTrigger: {
+        trigger: invitados, start: "top top", end: () => "+=" + ultimo * innerHeight,
+        pin: true, scrub: .25, anticipatePin: 1,
+        snap: { snapTo: 1 / ultimo, inertia: false, delay: .2, duration: .3 }
+      },
+      onUpdate() { indicar(Math.round(this.progress() * ultimo)); }
+    });
+    for (let i = 1; i <= ultimo; i++) {
+      recorrido.to(pista, { xPercent: -100 * i, ease: "power1.inOut", duration: 1 });
+    }
+
+    // Los botones y los gestos cambian la posición del mismo scroll.
+    function avanzar(paso) {
+      const destino = actual + paso;
+      if (destino < 0 || destino > ultimo) return;
+      const { start, end } = recorrido.scrollTrigger;
+      const y = start + (end - start) * destino / ultimo;
+      if (lenis) lenis.scrollTo(y, { duration: .6 });
+      else window.scrollTo(0, y);
+    }
+
+    const eventos = new AbortController();
+    const opciones = { signal: eventos.signal };
+    anterior.addEventListener("click", () => avanzar(-1), opciones);
+    siguiente.addEventListener("click", () => avanzar(1), opciones);
+    window.addEventListener("keydown", evento => {
+      if (evento.altKey || evento.ctrlKey || evento.metaKey || Math.abs(invitados.getBoundingClientRect().top) > 2) return;
+      if (evento.key === "ArrowRight" || evento.key === "ArrowLeft") {
+        evento.preventDefault();
+        avanzar(evento.key === "ArrowRight" ? 1 : -1);
+      }
+    }, opciones);
+
+    // En un trackpad también se puede deslizar en horizontal.
+    invitados.addEventListener("wheel", evento => {
+      if (evento.ctrlKey || Math.abs(evento.deltaX) <= Math.abs(evento.deltaY)) return;
+      if (Math.abs(invitados.getBoundingClientRect().top) > 2) return;
+      evento.preventDefault();
+      evento.stopPropagation();
+      const { start, end } = recorrido.scrollTrigger;
+      const y = Math.max(start, Math.min(end, scrollY + evento.deltaX));
+      if (lenis) lenis.scrollTo(y, { immediate: true });
+      else window.scrollTo(0, y);
+    }, { ...opciones, passive: false });
+
+    let inicio;
+    pista.addEventListener("touchstart", evento => {
+      inicio = evento.touches.length === 1 ? evento.touches[0] : null;
+    }, opciones);
+    pista.addEventListener("touchend", evento => {
+      if (!inicio) return;
+      const dx = evento.changedTouches[0].clientX - inicio.clientX;
+      const dy = evento.changedTouches[0].clientY - inicio.clientY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 2) avanzar(dx < 0 ? 1 : -1);
+      inicio = null;
+    }, opciones);
+
+    return () => {
+      eventos.abort();
+      invitados.classList.remove("horizontal");
+    };
+  });
+
   // Recalcular los puntos de entrada después de cargar las fuentes.
   document.fonts.ready.then(() => {
     ScrollTrigger.sort();
