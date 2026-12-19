@@ -6,7 +6,7 @@ if (document.querySelector("#productos-tienda")) {
   const pista = document.querySelector("#productos-tienda ul");
   const recorrido = () => pista.scrollWidth - pista.clientWidth;
 
-  gsap.timeline({
+  gsap.matchMedia().add("(min-width: 768px)", () => {  gsap.timeline({
     scrollTrigger: {
       trigger: "main",
       start: () => "top " + cabecera.offsetHeight,
@@ -26,7 +26,34 @@ if (document.querySelector("#productos-tienda")) {
     duration: 9,
     ease: "none"
     });
-    }
+    });
+    gsap.matchMedia().add("(max-width: 767px)", () => {
+    gsap.to("#productos-tienda li", {
+      x: () => -recorrido(),
+      ease: "none",
+      scrollTrigger: {
+        trigger: "#productos-tienda",
+        start: "center center",
+        end: () => "+=" + recorrido(),
+        pin: true,
+        pinSpacing: true,
+        scrub: 1,
+        invalidateOnRefresh: true
+      }
+    });
+        gsap.from("#productos-tienda li", {
+      opacity: 0,
+      y: 60,
+      stagger: 0.15,
+      ease: "power2.out",
+      scrollTrigger: {
+        start: 0,
+        end: 250,
+        scrub: 1
+      }
+    });
+  });
+}
 
 
 // FICHA DE PRODUCTO
@@ -48,6 +75,7 @@ document.querySelectorAll("#productos-tienda li").forEach((li) => {
     titulo.hidden = true;
     ficha.hidden = false;
     ScrollTrigger.refresh();
+    if (window.matchMedia("(max-width: 767px)").matches) window.scrollTo({ top: 0, behavior: "smooth" });
 
     gsap.from("#ficha-producto .grid > *", {
       opacity: 0,
