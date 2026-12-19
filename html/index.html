@@ -120,6 +120,63 @@
 <div class="barra-progreso"></div>
 
 
+    <!-- LOGO -->
+    <a href="index.html"
+      class="shrink-0 text-center font-titulos uppercase leading-[0.2]">
+
+      <span class="block text-lg md:text-xl">
+        El Quinto Billete
+      </span>
+
+      <span class="-mt-2 flex items-center justify-center gap-2 text-sm tracking-[0.16em] md:text-base">
+        <span class="h-px w-5 bg-marron md:w-2"></span>
+        The Exhibition
+        <span class="h-px w-5 bg-marron md:w-2"></span>
+      </span>
+
+    </a>
+
+    <!-- MENÚ ESCRITORIO -->
+    <div class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 text-sm md:flex lg:gap-10">
+      <a href="historia.html">Historia</a>
+      <a href="tienda.html">Tienda</a>
+      <a href="entradas.html">Entradas</a>
+    </div>
+
+    <!-- BOTÓN BILLETE DE ORO -->
+    <a href="entradas.html"
+      class="hidden rounded-sm bg-marron px-4 py-3 text-xs font-medium text-blanco transition-colors duration-300 hover:bg-dorado hover:text-marron md:inline-block lg:px-5 lg:text-sm">
+      Consigue tu billete de oro
+    </a>
+
+    <!-- BOTÓN HAMBURGUESA -->
+    <button
+      id="boton-menu"
+      type="button"
+      aria-expanded="false"
+      aria-controls="panel-menu"
+      aria-label="Abrir menú"
+      class="flex items-center justify-center text-marron md:hidden"
+    >
+      <i id="icono-menu" class="fi fi-ss-menu-burger text-2xl transition-transform duration-300 motion-reduce:transition-none"></i>
+    </button>
+
+    <!-- PANEL MENÚ MÓVIL -->
+    <div id="panel-menu" class="invisible absolute left-0 top-full z-50 w-full -translate-y-4 opacity-0 transition-all duration-300 md:hidden">
+      <div class="flex flex-col gap-6 bg-blanco px-6 py-8">
+        <a href="historia.html">Historia</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="entradas.html">Entradas</a>
+
+        <a href="entradas.html"
+          class="bg-marron px-4 py-3 text-center text-blanco transition-colors duration-300 hover:bg-dorado hover:text-marron">
+          Consigue tu billete de oro
+        </a>
+      </div>
+    </div>
+
+  </nav>
+</header>
 
 <!-- CONTENIDO PRINCIPAL: RAIL CON CURVAS, SECCIONES Y VAGÓN -->
 <main>
