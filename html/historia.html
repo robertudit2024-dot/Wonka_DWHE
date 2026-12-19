@@ -39,6 +39,7 @@
       --font-relato: "Bodoni Moda", Georgia, serif;
       --color-tinta: #361435;
       --color-cereza: #973046;
+      --color-oro-oscuro: #94691C;
     }
 
       .barra-progreso {
@@ -226,13 +227,13 @@
             <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#AA493B] p-3 lg:p-[1vw]">
               <img src="../img/la-tableta.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
               <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">03</span>
-              <span>La tableta</span>
+              <a href="#capitulo-03">La tableta</a>
             </li>
 
             <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#94691C] p-3 lg:p-[1vw]">
               <img src="../img/los-invitados.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
               <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">04</span>
-              <span>Los invitados</span>
+              <a href="#capitulo-04">Los invitados</a>
             </li>
 
             <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-marron p-3 lg:p-[1vw]">
@@ -319,6 +320,175 @@
               <p>El abuelo Joe sacó sus ahorros para comprar otra tableta. Tampoco hubo suerte. <strong>Ya solo quedaba un billete de oro.</strong></p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- Separador entre La fiebre y La tableta -->
+      <div class="overflow-clip" aria-hidden="true">
+        <div class="cinta-fiebre motion-safe:flex motion-safe:w-max [--visibles:2] sm:[--visibles:3] md:[--visibles:4] lg:[--visibles:6] motion-safe:[animation-direction:reverse]">
+          <img src="../img/fiebre-tokio.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-tabletas-ny.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-veluca-2.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-marrakech.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-tabletas.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-ny.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-veluca.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-tabletas-marrakech.webp" width="1920" height="1080" alt="">
+
+          <img src="../img/fiebre-tokio.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-tabletas-ny.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-veluca-2.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-marrakech.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-tabletas.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-ny.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-veluca.webp" width="1920" height="1080" alt="">
+          <img src="../img/fiebre-tabletas-marrakech.webp" width="1920" height="1080" alt="">
+        </div>
+      </div>
+
+      <!-- CAPÍTULO 03 · LA TABLETA -->
+      <section id="capitulo-03" tabindex="-1" aria-labelledby="titulo-tableta"
+        class="capitulo lectura flex flex-col overflow-clip bg-blanco px-6 py-6 text-marron sm:px-[8vw] md:py-[6svh]">
+        <h2 id="titulo-tableta" class="epigrafe text-tinta">
+          <span class="numero">Capítulo 03</span>La tableta
+        </h2>
+
+        <div class="escenas-billete grid flex-1 items-center gap-y-14 pt-5 md:pt-8">
+          <div class="paso-billete grid items-center gap-y-5 md:grid-cols-2">
+            <div class="texto-billete">
+              <h3>Un<br><em>billete.</em></h3>
+              <p>De camino a casa, Charlie vio un billete enterrado en la nieve. Entró en la tienda, compró una chocolatina y, con el cambio, otra tableta para el abuelo Joe.</p>
+            </div>
+            <figure class="pieza-billete min-w-0">
+              <div class="visor-billete relative grid place-items-center">
+                <img class="respaldo-billete" src="../img/historia/billete-diez-1995.jpg" width="1831" height="771"
+                  loading="lazy" alt="Anverso del billete de diez dólares.">
+                <model-viewer id="modelo-billete-diez" src="../modelos/billete-diez-1995.glb" loading="lazy"
+                  alt="Billete de diez dólares de 1995 que Charlie encuentra en la nieve."
+                  camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none"
+                  camera-orbit="-14deg 78deg 95%" exposure="1.22">
+                  <div slot="progress-bar"></div>
+                </model-viewer>
+                <progress class="absolute bottom-1 h-1 w-2/5 accent-marron" max="1" value="0" aria-label="Cargando el billete 3D" hidden></progress>
+              </div>
+              <figcaption class="flex min-h-14 flex-wrap items-center justify-center gap-x-5 gap-y-1 text-center text-sm">
+                <span>Billete de diez dólares · 1995</span>
+                <button type="button" class="cursor-pointer border-b py-2 hover:text-cereza focus-visible:outline-2 focus-visible:outline-offset-4" hidden>Ver reverso</button>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="paso-billete grid items-center gap-y-5 md:grid-cols-2">
+            <div class="texto-billete">
+              <h3>El quinto<br><em>billete.</em></h3>
+              <p>Al abrir la segunda tableta, Charlie se detuvo. Entre el papel y el chocolate asomaba una esquina dorada. ¡Tenía en las manos el último billete de Wonka!</p>
+            </div>
+            <figure class="pieza-billete min-w-0">
+              <div class="visor-billete relative grid place-items-center">
+                <img class="respaldo-billete" src="../img/historia/billete.webp" width="1500" height="700"
+                  loading="lazy" alt="Quinto billete de oro de Willy Wonka.">
+                <model-viewer id="modelo-billete" src="../modelos/quinto-billete.glb" loading="lazy"
+                  alt="El quinto billete de oro. La visita es el 1 de octubre a las diez."
+                  camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none"
+                  camera-orbit="-14deg 78deg 95%" exposure="1.22">
+                  <div slot="progress-bar"></div>
+                </model-viewer>
+                <progress class="absolute bottom-1 h-1 w-2/5 accent-marron" max="1" value="0" aria-label="Cargando el billete 3D" hidden></progress>
+              </div>
+              <figcaption class="flex min-h-14 flex-wrap items-center justify-center gap-x-5 gap-y-1 text-center text-sm">
+                <span>Billete n.º 00005 · 1 de octubre a las diez</span>
+                <button type="button" class="cursor-pointer border-b py-2 hover:text-cereza focus-visible:outline-2 focus-visible:outline-offset-4" hidden>Ver reverso</button>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPÍTULO 04 · LOS INVITADOS -->
+      <section id="capitulo-04" tabindex="-1" aria-labelledby="titulo-invitados"
+        class="capitulo invitados overflow-clip bg-blanco text-marron">
+        <h2 id="titulo-invitados" class="epigrafe text-tinta"><span class="numero">Capítulo 04</span>Los invitados</h2>
+
+        <div class="pista-invitados">
+          <article class="invitado grid items-center">
+            <div class="nombre-invitado">
+              <h3>Augustus<br>Gloop</h3>
+              <p>Primer billete</p>
+            </div>
+            <img class="retrato object-cover" src="../img/agustus-gloop.webp" width="1920" height="1080" loading="lazy" alt="">
+            <div class="detalle-invitado">
+              <p>Su madre daba por hecho que encontraría un billete. Con todas las tabletas que comía, lo raro habría sido que se le escapara.</p>
+              <p class="font-relato italic">¿Habría degustación?</p>
+            </div>
+          </article>
+
+          <article class="invitado grid items-center">
+            <div class="nombre-invitado">
+              <h3>Veruca<br>Salt</h3>
+              <p>Segundo billete</p>
+            </div>
+            <img class="retrato object-cover" src="../img/veruca-salt.webp" width="1920" height="1080" loading="lazy" alt="">
+            <div class="detalle-invitado">
+              <p>Su padre puso a toda una fábrica a buscar el billete. Ahora que lo tenía, Veruca ya estaba pensando en su próximo regalo.</p>
+              <p class="font-relato italic">«Papá, quiero ser la primera en entrar».</p>
+            </div>
+          </article>
+
+          <article class="invitado grid items-center">
+            <div class="nombre-invitado">
+              <h3>Violet<br>Beauregarde</h3>
+              <p>Tercer billete</p>
+            </div>
+            <img class="retrato object-cover" src="../img/violet-Beauregarde.webp" width="1920" height="1080" loading="lazy" alt="">
+            <div class="detalle-invitado">
+              <p>Solo dejó de mascar chicle el tiempo justo para encontrar el billete. Mientras buscaba, se lo guardó detrás de la oreja.</p>
+              <p class="font-relato italic">Estaba a punto de batir su propio récord.</p>
+            </div>
+          </article>
+
+          <article class="invitado grid items-center">
+            <div class="nombre-invitado">
+              <h3>Mike<br>Tevé</h3>
+              <p>Cuarto billete</p>
+            </div>
+            <img class="retrato object-cover" src="../img/mike-Teavee.webp" width="1920" height="1080" loading="lazy" alt="">
+            <div class="detalle-invitado">
+              <p>El día que encontró el billete, Mike se enfadó con los periodistas. Se habían plantado delante del televisor en pleno tiroteo.</p>
+              <p class="font-relato italic">Habría dado cualquier cosa por meterse en la pantalla.</p>
+            </div>
+          </article>
+
+          <article class="invitado grid items-center">
+            <div class="nombre-invitado">
+              <h3>Charlie<br>Bucket</h3>
+              <p>Quinto billete</p>
+            </div>
+            <img class="retrato retrato-charlie object-cover" src="../img/charlie-Bucket.webp" width="2048" height="1539" loading="lazy" alt="">
+            <div class="detalle-invitado">
+              <p>Charlie llevaba el billete en el bolsillo. A su lado, el abuelo Joe se ponía de puntillas para ver por encima de la multitud.</p>
+              <p class="font-relato italic">Entonces las puertas de la fábrica se abrieron.</p>
+            </div>
+          </article>
+
+          <article class="invitado invitacion grid items-center">
+            <h3>Charlie fue el último en encontrar un billete. Pero la próxima vez que se abran las puertas de la fábrica, quien esté al otro lado <em class="text-oro-oscuro">podrías ser tú.</em></h3>
+            <img class="retrato object-cover" src="../img/persona-interrogante.webp" width="1024" height="1536"
+              loading="lazy" alt="Silueta con un signo de interrogación dorado.">
+            <div class="texto-invitacion grid gap-3 sm:grid-cols-2 sm:gap-x-[3vw]">
+              <p>Ya conoces a los cinco invitados y sabes cómo consiguieron entrar. Ahora queda un sitio para ti.</p>
+              <p>Tu billete te espera en la taquilla. Y sí, puedes preguntar si habrá degustación.</p>
+              <a href="entradas.html#billetes"
+                class="mt-2 w-fit rounded-sm bg-marron px-3 py-3 text-center text-sm md:max-lg:text-xs lg:px-5 font-medium text-blanco hover:bg-cereza focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oro-oscuro sm:col-start-2">
+                Conseguir mi billete dorado
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="controles-invitados items-center gap-5">
+          <button type="button" aria-label="Invitado anterior">←</button>
+          <span class="text-sm font-medium tabular-nums" aria-live="polite" aria-atomic="true"></span>
+          <button type="button" aria-label="Invitado siguiente">→</button>
         </div>
       </section>
     </div>

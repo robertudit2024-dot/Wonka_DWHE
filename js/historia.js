@@ -289,6 +289,206 @@ function iniciarCapitulos() {
     }
   });
 
+  // CAPÍTULO 03 · Cada billete tiene su propio giro, controles y vista de respaldo.
+  const capitulo = document.querySelector("#capitulo-03");
+  capitulo.querySelectorAll(".pieza-billete").forEach(pieza => {
+    const billete = pieza.querySelector("model-viewer");
+    const progreso = pieza.querySelector("progress");
+    const girar = pieza.querySelector("button");
+    const indicacion = pieza.querySelector("figcaption span");
+    const descripcion = indicacion.textContent;
+
+    function mostrarBillete() {
+      progreso.hidden = true;
+      billete.parentElement.classList.add("lista");
+      indicacion.textContent = "Arrastra para girar el billete";
+      girar.hidden = false;
+    }
+
+    billete.addEventListener("progress", evento => {
+      progreso.value = evento.detail.totalProgress;
+      progreso.hidden = billete.loaded || progreso.value >= 1;
+    });
+    billete.addEventListener("load", mostrarBillete);
+    billete.addEventListener("error", () => {
+      progreso.hidden = true;
+      girar.hidden = true;
+      billete.parentElement.classList.remove("lista");
+      indicacion.textContent = descripcion;
+    });
+    if (billete.loaded) mostrarBillete();
+
+    // Para saber qué cara se ve hay que contar también el giro del propio billete.
+    const deFrente = () => Math.cos(billete.getCameraOrbit().theta - billete.turntableRotation) > 0;
+    function actualizarCara() {
+      const texto = deFrente() ? "Ver reverso" : "Ver anverso";
+      if (girar.textContent !== texto) girar.textContent = texto;
+    }
+
+    let reanudarGiro = 0;
+    function pausarGiro() {
+      reanudarGiro = performance.now() + 2500;
+    }
+
+    billete.addEventListener("camera-change", evento => {
+      if (evento.detail.source === "user-interaction") pausarGiro();
+      actualizarCara();
+    });
+
+    girar.addEventListener("click", () => {
+      pausarGiro();
+      const destino = billete.turntableRotation + (deFrente() ? Math.PI : 0);
+      billete.cameraOrbit = `${destino}rad 90deg 95%`;
+      if (!window.matchMedia(movimiento).matches) billete.jumpCameraToGoal();
+    });
+
+    // Una vuelta cada 36 segundos, solo mientras el billete está visible y en reposo.
+    medios.add(movimiento, () => {
+      function girarEnReposo(tiempo, delta) {
+        if (!billete.loaded || !billete.modelIsVisible || pieza.parentElement.inert || document.hidden) return;
+        if (pieza.matches(":active")) {
+          pausarGiro();
+          return;
+        }
+        const transcurrido = performance.now() - reanudarGiro;
+        if (transcurrido <= 0) return;
+
+        const velocidad = Math.min(1, transcurrido / 600) * 2 * Math.PI / 36000;
+        const angulo = billete.turntableRotation + Math.min(delta, 50) * velocidad;
+        billete.resetTurntableRotation(angulo % (2 * Math.PI));
+        actualizarCara();
+      }
+
+      gsap.ticker.add(girarEnReposo);
+      return () => gsap.ticker.remove(girarEnReposo);
+    });
+  });
+
+  // En pantallas bajas o con movimiento reducido se leen ambos pasos seguidos.
+  medios.add(movimiento + " and (min-height: 680px)", () => {
+    const [primero, segundo] = capitulo.querySelectorAll(".texto-billete");
+    const [dinero, oro] = capitulo.querySelectorAll(".paso-billete");
+    capitulo.classList.add("con-billete");
+    oro.inert = true;
+
+    const secuencia = gsap.timeline({
+      defaults: { ease: "power2.inOut" },
+      scrollTrigger: {
+        trigger: capitulo, start: "top top", end: "+=130%",
+        pin: true, scrub: .4, anticipatePin: 1, invalidateOnRefresh: true
+      },
+      // El paso que queda detrás no debe interceptar el ratón ni el teclado.
+      onUpdate() {
+        const mostrarOro = this.progress() >= .5;
+        dinero.inert = mostrarOro;
+        oro.inert = !mostrarOro;
+      }
+    });
+
+    secuencia
+      .to(dinero.querySelector(".pieza-billete"), {
+        y: () => capitulo.offsetHeight, rotation: 24, opacity: 0, duration: 1.15
+      }, .25)
+      .to(primero, { autoAlpha: 0, y: -70, duration: .65 }, .25)
+      .from(segundo, { autoAlpha: 0, y: 70, duration: .7 }, .86)
+      .from(oro.querySelector(".pieza-billete"), { opacity: 0, scale: .58, rotation: -22, duration: 1.15 }, .65)
+      .to({}, { duration: .55 });
+
+    return () => {
+      capitulo.classList.remove("con-billete");
+      dinero.inert = false;
+      oro.inert = false;
+    };
+  });
+
+  // CAPÍTULO 04 · El scroll vertical desplaza las fichas de los invitados.
+  medios.add(movimiento + " and (min-height: 680px)", () => {
+    const invitados = document.querySelector("#capitulo-04");
+    const pista = invitados.querySelector(".pista-invitados");
+    const [anterior, siguiente] = invitados.querySelectorAll("button");
+    const cuenta = invitados.querySelector(".controles-invitados span");
+    const invitacion = pista.querySelector(".invitacion");
+    const ultimo = pista.children.length - 1;
+    const numero = n => String(n).padStart(2, "0");
+    let actual = -1;
+    invitados.classList.add("horizontal");
+
+    function indicar(i) {
+      if (i === actual) return;
+      actual = i;
+      // Evitar que el teclado llegue al enlace mientras la invitación está fuera de pantalla.
+      invitacion.inert = i !== ultimo;
+      cuenta.textContent = numero(i + 1) + " / " + numero(ultimo + 1);
+      anterior.setAttribute("aria-disabled", i === 0);
+      siguiente.setAttribute("aria-disabled", i === ultimo);
+    }
+    indicar(0);
+
+    const recorrido = gsap.timeline({
+      scrollTrigger: {
+        trigger: invitados, start: "top top", end: () => "+=" + ultimo * innerHeight,
+        pin: true, scrub: .25, anticipatePin: 1,
+        snap: { snapTo: 1 / ultimo, inertia: false, delay: .2, duration: .3 }
+      },
+      onUpdate() { indicar(Math.round(this.progress() * ultimo)); }
+    });
+    for (let i = 1; i <= ultimo; i++) {
+      recorrido.to(pista, { xPercent: -100 * i, ease: "power1.inOut", duration: 1 });
+    }
+
+    // Los botones y los gestos cambian la posición del mismo scroll.
+    function avanzar(paso) {
+      const destino = actual + paso;
+      if (destino < 0 || destino > ultimo) return;
+      const { start, end } = recorrido.scrollTrigger;
+      const y = start + (end - start) * destino / ultimo;
+      if (lenis) lenis.scrollTo(y, { duration: .6 });
+      else window.scrollTo(0, y);
+    }
+
+    const eventos = new AbortController();
+    const opciones = { signal: eventos.signal };
+    anterior.addEventListener("click", () => avanzar(-1), opciones);
+    siguiente.addEventListener("click", () => avanzar(1), opciones);
+    window.addEventListener("keydown", evento => {
+      if (evento.altKey || evento.ctrlKey || evento.metaKey || Math.abs(invitados.getBoundingClientRect().top) > 2) return;
+      if (evento.key === "ArrowRight" || evento.key === "ArrowLeft") {
+        evento.preventDefault();
+        avanzar(evento.key === "ArrowRight" ? 1 : -1);
+      }
+    }, opciones);
+
+    // En un trackpad también se puede deslizar en horizontal.
+    invitados.addEventListener("wheel", evento => {
+      if (evento.ctrlKey || Math.abs(evento.deltaX) <= Math.abs(evento.deltaY)) return;
+      if (Math.abs(invitados.getBoundingClientRect().top) > 2) return;
+      evento.preventDefault();
+      evento.stopPropagation();
+      const { start, end } = recorrido.scrollTrigger;
+      const y = Math.max(start, Math.min(end, scrollY + evento.deltaX));
+      if (lenis) lenis.scrollTo(y, { immediate: true });
+      else window.scrollTo(0, y);
+    }, { ...opciones, passive: false });
+
+    let inicio;
+    pista.addEventListener("touchstart", evento => {
+      inicio = evento.touches.length === 1 ? evento.touches[0] : null;
+    }, opciones);
+    pista.addEventListener("touchend", evento => {
+      if (!inicio) return;
+      const dx = evento.changedTouches[0].clientX - inicio.clientX;
+      const dy = evento.changedTouches[0].clientY - inicio.clientY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 2) avanzar(dx < 0 ? 1 : -1);
+      inicio = null;
+    }, opciones);
+
+    return () => {
+      eventos.abort();
+      invitacion.inert = false;
+      invitados.classList.remove("horizontal");
+    };
+  });
+
   // Recalcular los puntos de entrada después de cargar las fuentes.
   document.fonts.ready.then(() => {
     ScrollTrigger.sort();
