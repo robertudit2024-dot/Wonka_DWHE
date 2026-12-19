@@ -84,6 +84,12 @@ medios.add("(prefers-reduced-motion: no-preference)", () => {
         xPercent: 80
     }, 0);
 
+    // El subtítulo y la flecha se desvanecen al empezar a bajar.
+    salida.to(".pie-portada", {
+        opacity: 0,
+        duration: 0.25
+    }, 0);
+
     // Una vuelta completa en radianes mientras se separan las dos líneas.
     salida.to(giro, {
         angulo: 2 * Math.PI,
