@@ -62,7 +62,7 @@
   aria-busy="true"
   class="fixed inset-0 z-[9998] flex flex-col items-center justify-center overflow-y-auto overflow-x-hidden bg-marron text-blanco shadow-[0_24px_60px_rgba(0,0,0,0.45)] will-change-transform"
 >
-  <!-- Fase 1: Contador 0% -> 100% (sin botón al principio) -->
+  <!-- Fase 1: Contador 0% -> 100% -->
   <p
     id="porcentaje"
     class="font-titulos text-7xl sm:text-8xl md:text-9xl pb-3 transition-all duration-700 ease-out"
@@ -70,21 +70,24 @@
     0%
   </p>
 
-  <!-- Fase 2: Columna (billete arriba, texto abajo, botón al final) -->
+<!-- Fase 2: Columna (billete arriba, texto abajo) -->
   <div
     id="escena-billete"
-    class="hidden opacity-0 blur-md scale-95 w-full min-h-dvh flex-col items-center justify-between gap-6 px-5 py-8 sm:px-8 overflow-visible transition-all duration-700 ease-out"
+    class="hidden opacity-0 blur-md scale-95 w-full max-w-full min-h-dvh flex-col items-center justify-center gap-10 sm:gap-12 px-4 py-8 sm:px-8 overflow-x-clip overflow-y-visible transition-all duration-700 ease-out"
   >
-<!-- 1. Billete 3D arriba (más grande) -->
-    <div class="relative flex w-[calc(100%+2.5rem)] -mx-5 sm:w-full sm:mx-0 items-center justify-center overflow-visible">
+    <!-- 1. Billete 3D arriba -->
+    <div class="relative flex w-full max-w-full items-center justify-center overflow-visible mb-2 sm:mb-4">
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute h-[100%] w-full max-w-5xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(211,145,47,0.22)_0%,rgba(211,145,47,0.05)_52%,transparent_75%)] blur-3xl"
+        class="pointer-events-none absolute h-[92%] w-full max-w-5xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(211,145,47,0.22)_0%,rgba(211,145,47,0.05)_52%,transparent_75%)] blur-3xl"
       ></div>
 
       <div
         id="contenedor-billete-3d"
-        class="relative flex h-[44vh] w-full max-w-full items-center justify-center overflow-visible sm:h-[58vh] lg:h-[65vh]"
+        role="button"
+        tabindex="0"
+        aria-label="Haz clic en el billete dorado para entrar a la fábrica"
+        class="relative flex h-[36vh] w-full max-w-full cursor-pointer items-center justify-center overflow-visible sm:h-[58vh] lg:h-[65vh] transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
       >
         <model-viewer
           src="../modelos/quinto-billete.glb"
@@ -95,53 +98,26 @@
           max-camera-orbit="auto auto 130%"
           field-of-view="26deg"
           disable-zoom
-          class="h-full w-full sm:scale-[1.06] overflow-visible"
+          interaction-prompt="none"
+          class="pointer-events-none h-full w-full sm:scale-[1.06] overflow-visible"
           aria-label="Billete dorado en 3D">
         </model-viewer>
       </div>
     </div>
 
     <!-- 2. Texto abajo -->
-    <div class="relative z-10 flex w-full max-w-3xl flex-col items-center text-center">
-
+    <div class="relative z-10 flex w-full max-w-3xl flex-col items-center text-center pt-2">
       <h2 class="font-titulos text-4xl sm:text-6xl lg:text-7xl leading-[0.94] tracking-[-0.035em] text-blanco">
-        La fábrica <span class="italic font-normal text-dorado">ya te eligió</span>
+        Tu <span class="italic font-normal text-dorado">billete </span> ya está listo
       </h2>
 
-      <p class="mt-3 max-w-xl font-texto text-xs sm:text-sm md:text-base leading-relaxed text-blanco">
-      Si tienes el quinto billete, no preguntes cómo llegaste aquí. Nos vemos dentro de la fábrica.
+      <p class="mt-3 max-w-xl font-texto text-md sm:text-sm md:text-base leading-relaxed text-blanco">
+        Haz click para entrar.
       </p>
-    </div>
-
-    <!-- 3. Botón-sello al final -->
-    <div class="group relative inline-flex items-center justify-center pb-2">
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute -inset-2 rounded-sm bg-dorado/30 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100"
-      ></div>
-
-      <button
-        id="entrar-fabrica"
-        type="button"
-        disabled
-        class="relative hidden items-center gap-4 bg-gradient-to-br from-[#ffe39f] via-dorado to-[#9a6316] px-8 py-4 font-texto text-xs sm:text-sm uppercase tracking-[0.28em] text-marron opacity-0 shadow-[0_14px_36px_rgba(0,0,0,0.45)] ring-1 ring-inset ring-marron/30 [clip-path:polygon(14px_0%,calc(100%-14px)_0%,100%_14px,100%_calc(100%-14px),calc(100%-14px)_100%,14px_100%,0%_calc(100%-14px),0%_14px)] transition-[transform,filter,opacity] duration-300 ease-out hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 active:scale-[0.99] cursor-pointer"
-      >
-        <span
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-1 border border-dashed border-marron/45 [clip-path:polygon(11px_0%,calc(100%-11px)_0%,100%_11px,100%_calc(100%-11px),calc(100%-11px)_100%,11px_100%,0%_calc(100%-11px),0%_11px)]"
-        ></span>
-        <span class="relative z-10">Alzar el telón</span>
-        <span
-          aria-hidden="true"
-          class="relative z-10 flex h-6 w-6 items-center justify-center rounded-full border border-marron/40 text-[11px] transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-45"
-        >
-          ↑
-        </span>
-      </button>
     </div>
   </div>
 </div>
- 
+
 <!-- BARRA DE PROGRESO -->
 <div class="barra-progreso"></div>
 
@@ -430,6 +406,6 @@
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
 <!-- Java -->
 <script src="../js/script.js"></script>
-
+<script src="../js/inicio.js"></script>
 </body>
 </html>
