@@ -1,0 +1,205 @@
+/* ========================= PORTADA ========================= */
+
+.titulo-portada {
+    line-height: 0.87;
+    letter-spacing: -0.055em;
+}
+
+@layer components {
+    /* Mantener juntos el título y la tableta y reservar sitio para el subtítulo. */
+    .inicio {
+        --centro-titulo: clamp(25svh, calc(49svh - 23vw), 38svh);
+        --centro-tableta: calc(var(--centro-titulo) + var(--separacion) - min(1.6svh, 1.4vw));
+    }
+
+    .portada {
+        padding-top: calc(var(--centro-tableta) + var(--ancho-tableta) * 0.22 + 1.5rem);
+    }
+
+    .pie-portada {
+        gap: clamp(0.85rem, 2.4svh, 1.75rem);
+        padding-bottom: clamp(1.1rem, 2.7svh, 2rem);
+    }
+
+    .subtitulo-portada {
+        font-size: clamp(0.9375rem, min(1.28vw, 2.1svh), 1.35rem);
+    }
+
+    @keyframes bajar-flecha {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(4px); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .flecha-portada {
+            animation: bajar-flecha 1.65s ease-in-out infinite;
+        }
+    }
+}
+
+/* ========================= TABLETA ========================= */
+
+/* para que esté un poco inclinada y tenga una sombrita */
+@layer components {
+    .tableta .envoltorio {
+        position: relative;
+        aspect-ratio: 1.8;
+        transform: rotate(-10deg);
+        filter: drop-shadow(0 1.1rem 0.75rem #47160f23);
+    }
+
+    /* La vista frontal reserva el espacio aunque WebGL no esté disponible. */
+    .vista-tableta {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    #modelo-tableta {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        --poster-color: transparent;
+        --progress-bar-color: transparent;
+    }
+
+    .tableta.lista .vista-tableta { visibility: hidden; }
+
+    .carga-tableta {
+        position: absolute;
+        bottom: 1%;
+        left: 30%;
+        width: 40%;
+        height: 5px;
+        accent-color: var(--color-dorado);
+    }
+}
+
+/* ========================= NARRACIÓN ========================= */
+
+@layer components {
+    #narracion {
+        padding-block: max(4.5rem, 8svh) max(1.75rem, 4svh);
+    }
+
+    #texto-narracion {
+        font-size: clamp(1.25rem, min(9.6vw, 5.4svh), 4.5rem);
+        line-height: 1.12;
+        text-wrap: balance;
+    }
+
+    /* En horizontal conservamos los cortes de la narración. En móvil el texto fluye. */
+    @media (min-width: 40rem) and (min-aspect-ratio: 6/5) {
+        #texto-narracion {
+            font-size: min(5.2vw, 9.3svh);
+            line-height: 1.1;
+        }
+
+        #texto-narracion > span {
+            display: block;
+        }
+    }
+}
+
+/* ========================= PUERTAS DE LA FÁBRICA ========================= */
+
+@layer components {
+    .puertas {
+        display: none;
+    }
+
+    /* El pin empieza cuando queda visible la última pantalla de la narración. */
+    .con-puertas {
+        margin-top: -100svh;
+        pointer-events: none;
+    }
+
+    .con-puertas #capitulos {
+        min-height: 100svh;
+        pointer-events: auto;
+    }
+
+    .con-puertas .puertas {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        inset: 0 0 auto;
+        height: 100dvh;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .puerta-doble {
+        /* Cubrir tanto pantallas apaisadas como móviles en vertical. */
+        width: 102vmax;
+        aspect-ratio: 1;
+        perspective: 160vmax;
+        display: flex;
+        flex-shrink: 0;
+    }
+
+    .hoja {
+        width: calc(50% + 0.5px);
+        flex-shrink: 0;
+        background: var(--color-marron) url("../img/Puertas.webp") no-repeat;
+        /* Imagen cuadrada. Cada hoja muestra una mitad sin el borde transparente. */
+        background-size: 204% 102%;
+        backface-visibility: hidden;
+    }
+
+    .hoja-izquierda {
+        background-position: 1.92% center;
+        transform-origin: left center;
+    }
+
+    .hoja-derecha {
+        margin-left: -1px;
+        background-position: 98.08% center;
+        transform-origin: right center;
+    }
+
+    #capitulos li a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    #capitulos li:is(:hover, :focus-within) a {
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+    }
+
+    #capitulos li:focus-within {
+        outline: 3px solid var(--color-dorado);
+        outline-offset: 3px;
+    }
+}
+
+/* ========================= ÍNDICE DE CAPÍTULOS ========================= */
+
+@layer utilities {
+    @media (min-width: 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        #capitulos ol {
+            display: flex;
+            container-type: inline-size;
+        }
+
+        #capitulos li {
+            flex: 1 1 0;
+            min-width: 0;
+            aspect-ratio: auto;
+            /* Altura original 16:15, descontando los cinco huecos de gap-2.5. */
+            height: calc((100cqw - 5 * 0.625rem) / 6 * 15 / 16);
+            transition: flex-grow 350ms ease;
+        }
+
+        #capitulos li:has(a:focus-visible),
+        #capitulos ol:not(:has(a:focus-visible)) li:hover {
+            flex-grow: 1.65;
+        }
+    }
+}
