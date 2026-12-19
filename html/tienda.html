@@ -220,6 +220,17 @@
 
   </main>
 
+  <!-- CESTA -->
+  <aside id="cesta" aria-label="Cesta"
+    class="fixed right-0 top-0 z-[60] h-full w-full max-w-sm translate-x-full overflow-y-auto bg-marron px-8 py-8 text-blanco transition-transform duration-500">
+    <div class="flex items-center justify-between border-b border-blanco/30 pb-4">
+      <h2 class="font-titulos text-2xl">Cesta</h2>
+      <button id="cerrar-cesta" type="button" aria-label="Cerrar cesta" class="text-3xl leading-none">×</button>
+    </div>
+    <p id="cesta-vacia" class="mt-10 text-sm text-blanco/70">Tu cesta está vacía.</p>
+    <ul id="cesta-lista" class="mt-10 flex flex-col gap-6"></ul>
+  </aside>
+
 
 <!-- FOOTER -->
 <footer class="w-full overflow-hidden">
