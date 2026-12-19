@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Entradas | El Quinto Billete</title>
+  <title>Historia | El Quinto Billete</title>
 
   <!-- TIPOGRAFÍAS -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
@@ -17,6 +17,9 @@
   <link
     rel="stylesheet"
     href="https://cdn-uicons.flaticon.com/4.0.0/uicons-solid-straight/css/uicons-solid-straight.css">
+
+  <!-- VISOR 3D DE LA TABLETA -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
 
   <!-- TAILWIND CSS -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -128,11 +131,26 @@
 
   </nav>
 </header>
-
-  <!-- CONTENIDO PRINCIPAL -->
   <main>
     <!-- inicio historia -->
      <div class="inicio relative">
+        <!-- TABLETA DE CHOCOLATE -->
+        <div class="carril pointer-events-none absolute inset-0 z-10 overflow-x-clip" aria-hidden="true">
+          <div class="anclaje relative top-0 h-svh min-h-[460px] md:motion-safe:sticky">
+            <!-- absolute para nponer la tableta donde quiera en el contenedor, q la coloco con left-1/2 que la pone al 50% del ancho y translate que la centra horizontalmente. top para que se ponga un poco enciam del tirulo-->
+            <div class="tableta absolute left-1/2 -translate-x-1/2 -translate-y-1/2 top-[calc(38%_+_min(34vw,28svh))] md:top-[calc(35%_+_min(27vw,31svh))] w-[104vw] max-w-[72svh] md:w-[82vw] md:max-w-[82svh]">
+              <div class="entrada-tableta">
+                <div class="envoltorio">
+                  <img class="vista-tableta" src="../img/tableta-wonka-3d.webp" alt="" width="1440" height="800" fetchpriority="high">
+                  <model-viewer id="modelo-tableta" src="../modelos/modelo-tableta-wonka.glb" alt="" loading="eager" reveal="auto" orientation="0deg 90deg 0deg" camera-orbit="0deg 86deg 59%" field-of-view="17deg" environment-image="neutral" interaction-prompt="none">
+                  </model-viewer>
+                  <progress class="carga-tableta" max="1" value="0" hidden></progress>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- portada -->
         <section id="prologo" class="portada relative h-svh min-h-[460px] overflow-hidden">
           <h1 class="titulo-portada absolute top-[38%] md:top-[35%] -translate-y-1/2 w-full text-center font-historia font-normal uppercase block whitespace-nowrap [font-size:min(18vw,20svh)] md:[font-size:min(15vw,25svh)]">    
