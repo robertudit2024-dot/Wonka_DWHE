@@ -15,8 +15,41 @@ $(function () {
     });
 });
 
+// Animación icono abrir y cerrar hamburguesa
+
+if (abierto) {
+  panelMenu.classList.remove("invisible", "-translate-y-4", "opacity-0");
+  panelMenu.classList.add("visible", "translate-y-0", "opacity-100");
+  if (iconoMenu) {
+    iconoMenu.classList.remove("fi-ss-menu-burger");
+    iconoMenu.classList.add("fi-ss-cross-small", "rotate-180");   // ← nuevo: rotate-180
+  }
+} else {
+  panelMenu.classList.remove("visible", "translate-y-0", "opacity-100");
+  panelMenu.classList.add("invisible", "-translate-y-4", "opacity-0");
+  if (iconoMenu) {
+    iconoMenu.classList.remove("fi-ss-cross-small", "rotate-180"); // ← nuevo: rotate-180
+    iconoMenu.classList.add("fi-ss-menu-burger");
+  }
+}
+
 //PAGINA DE INICIO
 let contador = 0;
+$(function () {
+    $('#boton-menu').on('click', function () {
+        const abierto = $(this).attr('aria-expanded') !== 'true';
+
+        $('#panel-menu').toggleClass('invisible opacity-0 -translate-y-4', !abierto);
+
+        $(this).attr('aria-expanded', abierto);
+        $(this).attr('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+
+        // cambiar la hamburguesa por una X
+        $('#icono-menu')
+            .toggleClass('fi-ss-menu-burger', !abierto)
+            .toggleClass('fi-ss-cross', abierto);
+    });
+});
 const CLAVE_CARGA = "elQuintoBillete_cargaCompletada";
 
 function ocultarCargaInmediata(cargaEl) {
