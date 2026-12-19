@@ -89,11 +89,24 @@
       <a href="entradas.html">Entradas</a>
     </div>
 
+    <div class="flex items-center gap-4"></div>
+
     <!-- BOTÓN BILLETE DE ORO -->
     <a href="entradas.html"
       class="hidden rounded-sm bg-marron px-4 py-3 text-xs font-medium text-blanco transition-colors duration-300 hover:bg-dorado hover:text-marron md:inline-block lg:px-5 lg:text-sm">
       Consigue tu billete de oro
     </a>
+
+    <!-- BOTÓN CESTA -->
+    <button id="abrir-cesta" type="button" aria-label="Abrir cesta" class="relative text-marron">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6">
+        <circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
+        <path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20.5 7H6"/>
+      </svg>
+      <span id="cesta-contador" hidden
+      class="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-dorado text-[10px] font-medium text-marron">0</span>
+    </button>
 
     <!-- BOTÓN HAMBURGUESA -->
     <button
@@ -102,10 +115,11 @@
       aria-expanded="false"
       aria-controls="panel-menu"
       aria-label="Abrir menú"
-      class="flex items-center justify-center text-marron md:hidden"
-    >
+      class="flex items-center justify-center text-marron md:hidden">
       <i id="icono-menu" class="fi fi-ss-menu-burger text-2xl"></i>
     </button>
+
+    </div>
 
     <!-- PANEL MENÚ MÓVIL -->
     <div id="panel-menu"class="invisible absolute left-0 top-full z-50 w-full -translate-y-4 opacity-0 transition-all duration-300 md:hidden"
