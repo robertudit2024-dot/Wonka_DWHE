@@ -69,48 +69,68 @@
   >
     0%
   </p>
-<!-- Fase 2: Billete dorado 3D + texto de fantasía + botón telón -->
+<!-- Fase 2: Composición editorial (texto + acción a la izquierda, billete 3D grande a la derecha) -->
   <div
     id="escena-billete"
-    class="hidden opacity-0 blur-md scale-95 flex-col items-center justify-between gap-6 text-center w-full max-w-5xl min-h-[78dvh] py-4 transition-all duration-700 ease-out"
+    class="hidden opacity-0 blur-md scale-95 w-full max-w-6xl min-h-[82dvh] items-center justify-center py-6 transition-all duration-700 ease-out"
   >
-    <!-- Encabezado con jerarquía tipográfica (encima del billete) -->
-    <div class="flex flex-col items-center gap-2 max-w-2xl">
-      <span class="font-texto text-xs sm:text-sm uppercase tracking-[0.28em] text-dorado">
-        El Quinto Billete · The Exhibition
-      </span>
-      <h2 class="font-titulos text-3xl sm:text-5xl md:text-6xl leading-[1.08] tracking-tight text-blanco drop-shadow-[0_2px_18px_rgba(211,145,47,0.28)]">
-        Bienvenido a la fábrica
-      </h2>
-      <p class="font-texto text-sm sm:text-base md:text-lg leading-relaxed text-blanco/80 max-w-xl">
-        Encuentra el quinto billete, el billete más preciado del mundo.
-      </p>
-    </div>
+    <div class="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-[0.88fr_1.32fr] lg:gap-12">
 
-    <!-- Contenedor para tu archivo 3D (en medio) -->
-    <div
-      id="contenedor-billete-3d"
-      class="relative flex w-[92vw] max-w-4xl h-[42vh] sm:h-[50vh] md:h-[54vh] items-center justify-center"
-    >
-      <model-viewer
-        src="../img/el-quinto-billete-3.glb"
-        auto-rotate
-        rotation-per-second="60deg"
-        disable-zoom
-        class="h-full w-full"
-        aria-label="Billete dorado en 3D">
-      </model-viewer>
-    </div>
+      <!-- Columna izquierda: jerarquía tipográfica + cierre de telón -->
+      <div class="order-2 flex flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
+        <span class="mb-3 inline-flex items-center gap-3 font-texto text-[11px] uppercase tracking-[0.34em] text-dorado/90">
+          <span class="h-px w-7 bg-dorado/60"></span>
+          El Quinto Billete · 2026
+        </span>
 
-    <!-- Acción final (abajo) -->
-    <button
-      id="entrar-fabrica"
-      type="button"
-      disabled
-      class="hidden px-7 py-3.5 rounded-[4px] font-texto text-sm sm:text-base tracking-wide font-medium bg-dorado text-marron opacity-0 cursor-pointer transition-[opacity,transform,background-color] duration-500 ease-in-out hover:scale-[1.03] hover:bg-[#f2c46d]"
-    >
-      Levantar el telón
-    </button>
+        <h2 class="font-titulos text-4xl sm:text-5xl xl:text-6xl leading-[0.98] tracking-[-0.02em] text-blanco">
+          Solo cinco
+          <span class="block italic font-normal text-dorado">cruzan el umbral</span>
+        </h2>
+
+        <p class="mt-5 max-w-md font-texto text-sm sm:text-base leading-relaxed text-blanco/75">
+          Detrás de estas puertas hay calderas de caramelo, archivos prohibidos y un billete que no admite copias.
+        </p>
+
+        <div class="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:items-start">
+          <button
+            id="entrar-fabrica"
+            type="button"
+            disabled
+            class="group hidden items-center gap-3 rounded-full border border-dorado/75 bg-marron/70 px-7 py-3.5 font-texto text-xs sm:text-sm uppercase tracking-[0.2em] text-dorado opacity-0 backdrop-blur-xs cursor-pointer transition-all duration-300 hover:border-dorado hover:bg-dorado hover:text-marron hover:shadow-[0_0_28px_rgba(211,145,47,0.35)]"
+          >
+            <span>Levantar el telón</span>
+            <span class="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Columna derecha: billete 3D protagonista -->
+      <div class="order-1 relative flex items-center justify-center lg:order-2">
+        <!-- Halo radial sutil para despegar el oro del granate -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute h-[78%] w-[78%] rounded-full bg-[radial-gradient(circle,rgba(211,145,47,0.24)_0%,rgba(211,145,47,0.05)_48%,transparent_72%)] blur-2xl"
+        ></div>
+
+        <div
+          id="contenedor-billete-3d"
+          class="relative flex h-[44vh] w-full max-w-[780px] items-center justify-center sm:h-[54vh] lg:h-[68vh]"
+        >
+          <model-viewer
+            src="../img/el-quinto-billete-3.glb"
+            auto-rotate
+            rotation-per-second="45deg"
+            camera-orbit="0deg 72deg 82%"
+            field-of-view="30deg"
+            disable-zoom
+            class="h-full w-full"
+            aria-label="Billete dorado en 3D">
+          </model-viewer>
+        </div>
+      </div>
+
+    </div>
   </div>
 
   </div>
