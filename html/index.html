@@ -60,7 +60,7 @@
 <div
   id="carga"
   aria-busy="true"
-  class="fixed inset-0 z-[9998] flex flex-col items-center justify-center gap-6 bg-marron px-6 text-blanco transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+  class="fixed inset-0 z-[9998] flex flex-col items-center justify-center overflow-y-auto overflow-x-hidden bg-marron text-blanco shadow-[0_24px_60px_rgba(0,0,0,0.45)] will-change-transform"
 >
   <!-- Fase 1: Contador 0% -> 100% (sin botón al principio) -->
   <p
@@ -69,114 +69,81 @@
   >
     0%
   </p>
-<!-- Fase 2: Billete dorado 3D + texto de fantasía + botón telón -->
+
+  <!-- Fase 2: Columna (billete arriba, texto abajo, botón al final) -->
   <div
     id="escena-billete"
-    class="hidden opacity-0 blur-md scale-95 flex-col items-center justify-between gap-6 text-center w-full max-w-5xl min-h-[78dvh] py-4 transition-all duration-700 ease-out"
+    class="hidden opacity-0 blur-md scale-95 w-full min-h-dvh flex-col items-center justify-between gap-6 px-5 py-8 sm:px-8 overflow-visible transition-all duration-700 ease-out"
   >
-    <!-- Encabezado con jerarquía tipográfica (encima del billete) -->
-    <div class="flex flex-col items-center gap-2 max-w-2xl">
-      <span class="font-texto text-xs sm:text-sm uppercase tracking-[0.28em] text-dorado">
-        El Quinto Billete · The Exhibition
-      </span>
-      <h2 class="font-titulos text-3xl sm:text-5xl md:text-6xl leading-[1.08] tracking-tight text-blanco drop-shadow-[0_2px_18px_rgba(211,145,47,0.28)]">
-        Bienvenido a la fábrica
+<!-- 1. Billete 3D arriba (más grande) -->
+    <div class="relative flex w-full items-center justify-center overflow-visible">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute h-[100%] w-[95%] max-w-5xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(211,145,47,0.22)_0%,rgba(211,145,47,0.05)_52%,transparent_75%)] blur-3xl"
+      ></div>
+
+      <div
+        id="contenedor-billete-3d"
+        class="relative flex h-[50vh] w-full max-w-none items-center justify-center overflow-visible sm:h-[58vh] lg:h-[64vh]"
+      >
+        <model-viewer
+          src="../3d/el-quinto-billete-3.glb"
+          auto-rotate
+          rotation-per-second="45deg"
+          camera-orbit="0deg 72deg 92%"
+          min-camera-orbit="auto auto 75%"
+          max-camera-orbit="auto auto 130%"
+          field-of-view="28deg"
+          disable-zoom
+          class="h-full w-full overflow-visible"
+          aria-label="Billete dorado en 3D">
+        </model-viewer>
+      </div>
+    </div>
+
+    <!-- 2. Texto abajo -->
+    <div class="relative z-10 flex w-full max-w-3xl flex-col items-center text-center">
+
+      <h2 class="font-titulos text-4xl sm:text-6xl lg:text-7xl leading-[0.94] tracking-[-0.035em] text-blanco">
+        Solo cinco <span class="italic font-normal text-dorado">cruzan el umbral</span>
       </h2>
-      <p class="font-texto text-sm sm:text-base md:text-lg leading-relaxed text-blanco/80 max-w-xl">
-        Encuentra el quinto billete, el billete más preciado del mundo.
+
+      <p class="mt-3 max-w-xl font-texto text-xs sm:text-sm md:text-base leading-relaxed text-blanco/75">
+        Calderas de caramelo, planos prohibidos y un billete que no admite réplica.
       </p>
     </div>
 
-    <!-- Contenedor para tu archivo 3D (en medio) -->
-    <div
-      id="contenedor-billete-3d"
-      class="relative flex w-[92vw] max-w-4xl h-[42vh] sm:h-[50vh] md:h-[54vh] items-center justify-center"
-    >
-      <model-viewer
-        src="../img/el-quinto-billete-3.glb"
-        auto-rotate
-        rotation-per-second="60deg"
-        disable-zoom
-        class="h-full w-full"
-        aria-label="Billete dorado en 3D">
-      </model-viewer>
+    <!-- 3. Botón-sello al final -->
+    <div class="group relative inline-flex items-center justify-center pb-2">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -inset-2 rounded-sm bg-dorado/30 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100"
+      ></div>
+
+      <button
+        id="entrar-fabrica"
+        type="button"
+        disabled
+        class="relative hidden items-center gap-4 bg-gradient-to-br from-[#ffe39f] via-dorado to-[#9a6316] px-8 py-4 font-texto text-xs sm:text-sm uppercase tracking-[0.28em] text-marron opacity-0 shadow-[0_14px_36px_rgba(0,0,0,0.45)] ring-1 ring-inset ring-marron/30 [clip-path:polygon(14px_0%,calc(100%-14px)_0%,100%_14px,100%_calc(100%-14px),calc(100%-14px)_100%,14px_100%,0%_calc(100%-14px),0%_14px)] transition-[transform,filter,opacity] duration-300 ease-out hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 active:scale-[0.99] cursor-pointer"
+      >
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-1 border border-dashed border-marron/45 [clip-path:polygon(11px_0%,calc(100%-11px)_0%,100%_11px,100%_calc(100%-11px),calc(100%-11px)_100%,11px_100%,0%_calc(100%-11px),0%_11px)]"
+        ></span>
+        <span class="relative z-10">Alzar el telón</span>
+        <span
+          aria-hidden="true"
+          class="relative z-10 flex h-6 w-6 items-center justify-center rounded-full border border-marron/40 text-[11px] transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-45"
+        >
+          ↑
+        </span>
+      </button>
     </div>
-
-    <!-- Acción final (abajo) -->
-    <button
-      id="entrar-fabrica"
-      type="button"
-      disabled
-      class="hidden px-7 py-3.5 rounded-[4px] font-texto text-sm sm:text-base tracking-wide font-medium bg-dorado text-marron opacity-0 cursor-pointer transition-[opacity,transform,background-color] duration-500 ease-in-out hover:scale-[1.03] hover:bg-[#f2c46d]"
-    >
-      Levantar el telón
-    </button>
-  </div>
-
   </div>
 </div>
  
 <!-- BARRA DE PROGRESO -->
 <div class="barra-progreso"></div>
-
-
-    <!-- LOGO -->
-    <a href="index.html"
-      class="shrink-0 text-center font-titulos uppercase leading-[0.2]">
-
-      <span class="block text-lg md:text-xl">
-        El Quinto Billete
-      </span>
-
-      <span class="-mt-2 flex items-center justify-center gap-2 text-sm tracking-[0.16em] md:text-base">
-        <span class="h-px w-5 bg-marron md:w-2"></span>
-        The Exhibition
-        <span class="h-px w-5 bg-marron md:w-2"></span>
-      </span>
-
-    </a>
-
-    <!-- MENÚ ESCRITORIO -->
-    <div class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 text-sm md:flex lg:gap-10">
-      <a href="historia.html">Historia</a>
-      <a href="tienda.html">Tienda</a>
-      <a href="entradas.html">Entradas</a>
-    </div>
-
-    <!-- BOTÓN BILLETE DE ORO -->
-    <a href="entradas.html"
-      class="hidden rounded-sm bg-marron px-4 py-3 text-xs font-medium text-blanco transition-colors duration-300 hover:bg-dorado hover:text-marron md:inline-block lg:px-5 lg:text-sm">
-      Consigue tu billete de oro
-    </a>
-
-    <!-- BOTÓN HAMBURGUESA -->
-    <button
-      id="boton-menu"
-      type="button"
-      aria-expanded="false"
-      aria-controls="panel-menu"
-      aria-label="Abrir menú"
-      class="flex items-center justify-center text-marron md:hidden"
-    >
-      <i id="icono-menu" class="fi fi-ss-menu-burger text-2xl transition-transform duration-300 motion-reduce:transition-none"></i>
-    </button>
-
-    <!-- PANEL MENÚ MÓVIL -->
-    <div id="panel-menu" class="invisible absolute left-0 top-full z-50 w-full -translate-y-4 opacity-0 transition-all duration-300 md:hidden">
-      <div class="flex flex-col gap-6 bg-blanco px-6 py-8">
-        <a href="historia.html">Historia</a>
-        <a href="tienda.html">Tienda</a>
-        <a href="entradas.html">Entradas</a>
-
-        <a href="entradas.html"
-          class="bg-marron px-4 py-3 text-center text-blanco transition-colors duration-300 hover:bg-dorado hover:text-marron">
-          Consigue tu billete de oro
-        </a>
-      </div>
-    </div>
-
-  </nav>
-</header>
 
 <!-- CONTENIDO PRINCIPAL: RAIL CON CURVAS, SECCIONES Y VAGÓN -->
 <main>
