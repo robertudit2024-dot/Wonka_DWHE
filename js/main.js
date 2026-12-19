@@ -12,7 +12,7 @@ if (document.querySelector("#productos-tienda")) {
       start: () => "top " + cabecera.offsetHeight,
       end: () => "+=" + (recorrido() + 800),
       pin: true,
-      scrub: true,
+      scrub: 1,
       anticipatePin: 1,
       invalidateOnRefresh: true
     }
@@ -23,6 +23,7 @@ if (document.querySelector("#productos-tienda")) {
     ease: "power2.out"
     }).to("#productos-tienda li", {
     x: () => -recorrido(),
+    duration: 9,
     ease: "none"
     });
     }
