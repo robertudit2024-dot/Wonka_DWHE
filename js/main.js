@@ -76,6 +76,7 @@ if (document.querySelector("#cesta")) {
   const lista = document.querySelector("#cesta-lista");
   const vacia = document.querySelector("#cesta-vacia");
   const contador = document.querySelector("#cesta-contador");
+  const pagar = document.querySelector("#pagar");
 
   function pintar() {
     lista.innerHTML = cesta.map((p) => `
@@ -95,6 +96,7 @@ if (document.querySelector("#cesta")) {
     contador.textContent = total;
     contador.hidden = total === 0;
     vacia.hidden = cesta.length > 0;
+    pagar.hidden = cesta.length === 0;
   }
 
   document.querySelector("#boton-anadir").addEventListener("click", () => {
@@ -117,4 +119,11 @@ if (document.querySelector("#cesta")) {
       if (producto.cantidad <= 0) cesta.splice(cesta.indexOf(producto), 1);
       pintar();
     });
+
+      pagar.addEventListener("click", () => {
+    alert("¡Gracias por tu compra!");
+    cesta.length = 0;
+    pintar();
+    panel.classList.add("translate-x-full");
+  });
   }
