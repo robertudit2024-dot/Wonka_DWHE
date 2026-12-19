@@ -5,16 +5,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Entradas | El Quinto Billete</title>
+  <title>Historia | El Quinto Billete</title>
 
   <!-- TIPOGRAFÍAS -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,40,400;1,40,400&amp;family=Inter:wght@400;500;700&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+
   
   <!-- ICONOS -->
   
   <link
     rel="stylesheet"
     href="https://cdn-uicons.flaticon.com/4.0.0/uicons-solid-straight/css/uicons-solid-straight.css">
+
+  <!-- VISOR 3D DE LA TABLETA -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
 
   <!-- TAILWIND CSS -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -28,6 +32,13 @@
 
       --font-titulos: "Playfair Display", serif;
       --font-texto: "Inter", sans-serif;
+    }
+
+    /* Paleta y tipografía del relato */
+    @theme static {
+      --font-relato: "Bodoni Moda", Georgia, serif;
+      --color-tinta: #361435;
+      --color-cereza: #973046;
     }
 
       .barra-progreso {
@@ -55,6 +66,7 @@
 
   <!-- CSS PROPIO -->
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/style-historia.css">
 
 </head>
 
@@ -124,12 +136,192 @@
 
   </nav>
 </header>
-
-  <!-- CONTENIDO PRINCIPAL -->
   <main>
+    <!-- inicio historia -->
+     <div class="inicio relative [--ancho-tableta:min(86vw,72svh)] md:[--ancho-tableta:min(82vw,82svh)]
+                 [--separacion:min(34vw,28svh)] md:[--separacion:min(27vw,31svh)]">
+        <!-- TABLETA DE CHOCOLATE -->
+        <div class="carril pointer-events-none absolute inset-0 z-10 overflow-x-clip" aria-hidden="true">
+          <div class="anclaje relative top-0 h-[calc(100svh-5rem)] min-h-[460px] md:motion-safe:sticky">
+            <!-- absolute para nponer la tableta donde quiera en el contenedor, q la coloco con left-1/2 que la pone al 50% del ancho y translate que la centra horizontalmente. top para que se ponga un poco enciam del tirulo-->
+            <div class="tableta absolute left-1/2 -translate-x-1/2 -translate-y-1/2 top-(--centro-tableta) w-(--ancho-tableta)">
+              <div class="entrada-tableta">
+                <div class="envoltorio">
+                  <img class="vista-tableta" src="../img/tableta-wonka-3d.webp" alt="" width="1440" height="800" fetchpriority="high">
+                  <model-viewer id="modelo-tableta" src="../modelos/modelo-tableta-wonka.glb" alt="" loading="eager" reveal="auto" orientation="0deg 90deg 0deg" camera-orbit="0deg 86deg 59%" field-of-view="17deg" environment-image="neutral" interaction-prompt="none">
+                  </model-viewer>
+                  <progress class="carga-tableta" max="1" value="0" hidden></progress>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-    <!-- Aquí irán las secciones de la página -->
+        <!-- portada -->
+        <section id="prologo" class="portada relative flex min-h-[calc(100svh-5rem)] flex-col justify-end overflow-hidden">
+          <h1 class="titulo-portada absolute top-(--centro-titulo) -translate-y-1/2 w-full text-center font-titulos font-normal uppercase block whitespace-nowrap [font-size:min(18vw,20svh)] md:[font-size:min(15vw,25svh)]">
+            <span class="block">Había</span>
+            <span class="block">una vez</span>
+          </h1>
 
+          <!-- Subtítulo e indicación de scroll -->
+          <div class="pie-portada flex flex-col items-center px-5 text-center">
+            <p class="subtitulo-portada max-w-[23em] font-titulos italic text-balance leading-[1.22]">
+              Un niño que no tenía nada, una fábrica en la
+              <span class="sm:block">que no entraba nadie y cinco billetes de oro.</span>
+            </p>
+            <button type="button" class="entrar-historia relative flex cursor-pointer items-center gap-1.5 font-texto text-xs font-medium sm:text-sm after:absolute after:-inset-3 hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">Desliza para entrar<svg class="flecha-portada size-[1.25em]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg>
+            </button>
+          </div>
+        </section>
+     </div>
+
+    <!-- NARRACIÓN -->
+    <section id="narracion" aria-label="Charlie y la fábrica" class="relative grid min-h-svh place-items-center bg-blanco px-5 text-marron sm:px-8 lg:px-14">
+      <div class="absolute inset-x-0 top-0 flex items-center justify-end px-5 py-4 sm:px-8 lg:px-[4vw] lg:py-[2.8svh]">
+        <button type="button" class="saltar-narracion cursor-pointer border-b pb-1 text-sm font-medium hover:text-dorado focus-visible:outline-2 focus-visible:outline-offset-4" aria-controls="texto-narracion" hidden>Leer todo</button>
+      </div>
+
+      <p id="texto-narracion" class="w-full text-center font-titulos font-normal tracking-[-0.035em]">
+        <span>Todas las mañanas, Charlie</span>
+        <span>pasaba por delante de la fábrica.</span>
+        <span>Olía a chocolate. Echaba humo.</span>
+        <span>Hacía ruido. Pero hacía años que</span>
+        <span>nadie veía entrar ni salir a una</span>
+        <span>sola persona. Hasta que un día,</span>
+        <span>Willy Wonka decidió abrir la</span>
+        <span>puerta.</span>
+      </p>
+    </section>
+
+    <!-- TRANSICIÓN AL ÍNDICE -->
+    <div class="paso-fabrica">
+      <div class="escena-fabrica relative">
+        <div class="puertas" aria-hidden="true">
+          <div class="puerta-doble">
+            <div class="hoja hoja-izquierda"></div>
+            <div class="hoja hoja-derecha"></div>
+          </div>
+        </div>
+
+        <!-- ÍNDICE DE CAPÍTULOS -->
+        <section id="capitulos" tabindex="-1" aria-labelledby="titulo-capitulos" class="bg-blanco px-[4vw] py-12 text-marron md:py-16">
+          <h2 id="titulo-capitulos" class="text-center font-titulos text-[11.5vw] leading-[0.88] font-normal tracking-[-0.055em] uppercase">
+            La fábrica<br>de chocolate
+          </h2>
+          <p class="mt-6 text-center text-sm font-medium md:mt-10">Una historia en seis capítulos</p>
+          <ol class="mt-9 grid grid-cols-2 gap-2.5 text-xs font-medium text-blanco sm:grid-cols-3 sm:text-sm lg:mt-14 lg:grid-cols-6">
+            <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#321630] p-3 lg:p-[1vw]">
+              <img src="../img/el-anuncio.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+              <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">01</span>
+              <a href="#capitulo-01">El anuncio</a>
+            </li>
+
+            <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#98233B] p-3 lg:p-[1vw]">
+              <img src="../img/la-fiebre.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+              <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">02</span>
+              <a href="#capitulo-02">La fiebre</a>
+            </li>
+
+            <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#AA493B] p-3 lg:p-[1vw]">
+              <img src="../img/la-tableta.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+              <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">03</span>
+              <span>La tableta</span>
+            </li>
+
+            <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#94691C] p-3 lg:p-[1vw]">
+              <img src="../img/los-invitados.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+              <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">04</span>
+              <span>Los invitados</span>
+            </li>
+
+            <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-marron p-3 lg:p-[1vw]">
+              <img src="../img/uno-a-uno.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+              <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">05</span>
+              <span>Uno a uno</span>
+            </li>
+
+            <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#6D3B2E] p-3 lg:p-[1vw]">
+              <img src="../img/el-caramelo.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
+              <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">06</span>
+              <span>El caramelo</span>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <!-- CAPÍTULO 01 · EL ANUNCIO -->
+    <div class="relato">
+      <section id="capitulo-01" tabindex="-1" class="capitulo casa bg-blanco" aria-labelledby="titulo-casa">
+        <div class="fijo">
+          <h2 id="titulo-casa" class="epigrafe"><span class="numero">Capítulo 01</span>El anuncio</h2>
+          <img class="chocolate-charlie mx-auto my-6 w-3/4 max-w-sm md:my-0 md:mx-0 md:w-[min(24vw,48svh)] md:max-w-none" src="../img/tableta-wonka.webp" width="1774" height="887" loading="lazy" alt="">
+          <p class="destacado">¿Y si para entrar en la fábrica solo tuvieras que abrir <em>una tableta de chocolate?</em></p>
+        </div>
+        <article class="columna lectura mx-auto max-w-xl md:mx-0 md:max-w-none">
+          <p class="capitular">Después de años sin recibir visitas, <strong>Willy Wonka</strong> hizo un anuncio. Iba a abrir las puertas de su fábrica a cinco niños. Podrían recorrerla con él, ver cómo se hacían sus dulces y llevarse chocolate para toda la vida.</p>
+          <figure class="foto">
+            <img src="../img/fabrica-abriendo.webp" loading="lazy" alt="La fábrica al otro lado de las verjas en una mañana de nieve." width="1536" height="1024">
+            <figcaption>La fábrica de Willy Wonka, hasta entonces cerrada al público.</figcaption>
+          </figure>
+          <p>Para elegir a sus invitados, Wonka escondió cinco billetes dorados entre sus tabletas. Las enviaron a tiendas de todo el mundo. Por fuera, el envoltorio era el de siempre. Para saber si te había tocado, tenías que abrirlo.</p>
+          <p>Cada ganador podría llevar a un acompañante. Y, al final de la visita, uno de los cinco recibiría un premio especial. Wonka se guardó para entonces lo que tenía preparado.</p>
+          <h3 class="pausa">Charlie solo recibía una tableta al año.</h3>
+          <p>Se la regalaban por su cumpleaños. La abría con cuidado y comía un trocito cada día para que le durara lo máximo posible. Ahora tenía un motivo más para estar deseando abrirla.</p>
+          <figure class="foto">
+            <img src="../img/tienda-chuches.webp" alt="Tabletas y frascos de caramelos en el escaparate de la tienda." loading="lazy" width="1122" height="1402">
+            <figcaption>En el escaparate, las tabletas parecían las de siempre.</figcaption>
+          </figure>
+          <p>Mientras <strong>Charlie</strong> esperaba a su cumpleaños, en las tiendas ya había gente comprando tabletas por cajas.</p>
+        </article>
+      </section>
+
+      <!-- CAPÍTULO 02 · LA FIEBRE -->
+      <section id="capitulo-02" tabindex="-1" aria-labelledby="titulo-fiebre"
+        class="capitulo lectura bg-blanco">
+        <!-- Carrusel continuo de La fiebre -->
+        <div class="overflow-clip" aria-hidden="true">
+          <div class="cinta-fiebre motion-safe:flex motion-safe:w-max [--visibles:2] sm:[--visibles:3] md:[--visibles:4] lg:[--visibles:6]">
+            <img src="../img/fiebre-veluca.webp" width="1920" height="1080" alt="">
+            <img src="../img/fiebre-tabletas.webp" width="1920" height="1080" alt="">
+            <img src="../img/fiebre-tabletas-ny.webp" width="1920" height="1080" alt="">
+            <img src="../img/fiebre-ny.webp" width="1920" height="1080" alt="">
+            <img src="../img/fiebre-veluca-2.webp" width="1920" height="1080" alt="">
+            <img src="../img/fiebre-tabletas-marrakech.webp" width="1920" height="1080" alt="">
+            <img src="../img/fiebre-marrakech.webp" width="1920" height="1080" alt="">
+            <img src="../img/fiebre-tokio.webp" width="1920" height="1080" alt="">
+
+            <!-- La segunda vuelta enlaza con la primera sin dejar huecos. -->
+            <img src="../img/fiebre-veluca.webp" width="1920" height="1080" alt="">
+            <img src="../img/fiebre-tabletas.webp" width="1920" height="1080" alt="">
+            <img src="../img/fiebre-tabletas-ny.webp" width="1920" height="1080" alt="">
+            <img src="../img/fiebre-ny.webp" width="1920" height="1080" alt="">
+            <img src="../img/fiebre-veluca-2.webp" width="1920" height="1080" alt="">
+            <img src="../img/fiebre-tabletas-marrakech.webp" width="1920" height="1080" alt="">
+            <img src="../img/fiebre-marrakech.webp" width="1920" height="1080" alt="">
+            <img src="../img/fiebre-tokio.webp" width="1920" height="1080" alt="">
+          </div>
+        </div>
+
+        <div class="px-6 pt-12 pb-16 sm:px-[10vw] md:px-[8vw] md:pt-[10svh] md:pb-[14svh] lg:px-[12vw]">
+          <h2 id="titulo-fiebre" class="epigrafe mb-10 md:mb-[5vw]"><span class="numero">Capítulo 02</span>La fiebre</h2>
+
+          <div class="grid gap-y-6 md:grid-cols-2 md:gap-x-[5vw]">
+            <div>
+              <p>En cuanto abrían las tiendas, las tabletas de Wonka desaparecían de los estantes. En la calle, la gente abría los envoltorios a toda prisa para ver si asomaba algo dorado.</p>
+              <p>El primer billete lo encontró <strong>Augustus Gloop</strong>. Cuando llegaron los periodistas a su casa, ya iba por la siguiente tableta.</p>
+              <p>El padre de <strong>Veruca Salt</strong> puso a todas las empleadas de su fábrica de cacahuetes a desenvolver chocolate. Una de ellas encontró el segundo billete.</p>
+            </div>
+            <div>
+              <p><strong>Violet Beauregarde</strong> dejó de mascar chicle el tiempo justo para encontrar el tercero. A <strong>Mike Tevé</strong>, el cuarto ganador, le molestaba que los periodistas le taparan la televisión.</p>
+              <p>Por fin llegó el cumpleaños de Charlie. Sus cuatro abuelos se inclinaron hacia él mientras levantaba una esquina del envoltorio. Solo había chocolate.</p>
+              <p>El abuelo Joe sacó sus ahorros para comprar otra tableta. Tampoco hubo suerte. <strong>Ya solo quedaba un billete de oro.</strong></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
 
@@ -227,8 +419,11 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
 <!-- SCROLLTRIGGER -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
-<!-- Java -->
+<!-- SCROLL SUAVE -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<!-- JS -->
 <script src="../js/script.js"></script>
+<script src="../js/historia.js"></script>
 
 </body>
 </html>
