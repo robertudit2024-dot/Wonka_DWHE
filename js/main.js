@@ -26,3 +26,34 @@ if (document.querySelector("#productos-tienda")) {
     ease: "none"
     });
     }
+
+
+  const titulo = document.querySelector("#tienda");
+  const ficha = document.querySelector("#ficha-producto");
+
+  document.querySelectorAll("#productos-tienda li").forEach((li) => {
+    li.classList.add("cursor-pointer");
+
+    li.addEventListener("click", () => {
+      const img = li.querySelector("img");
+
+      document.querySelector("#ficha-nombre").textContent = li.dataset.nombre;
+      document.querySelector("#ficha-descripcion").textContent = li.dataset.descripcion;
+      document.querySelector("#ficha-precio").textContent = li.dataset.precio;
+      document.querySelector("#ficha-imagen").src = img.src;
+      document.querySelector("#ficha-imagen").alt = img.alt;
+
+      titulo.hidden = true;
+      ficha.hidden = false;
+      ScrollTrigger.refresh();
+
+      gsap.from("#ficha-producto .grid > *", {
+        opacity: 0,
+        y: 30,
+        duration: 0.6,
+        stagger: 0.15,
+        ease: "power2.out",
+        overwrite: "auto"
+      });
+    });
+  });
