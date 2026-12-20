@@ -483,6 +483,7 @@
     transform-origin: left;
     transform: scaleX(var(--tachado, 1));
   }
+  .escenas-salidas article:not(.cierre-charlie) { max-width: 37em }
   .escenas-salidas h3 {
     margin-bottom: .35em;
     font-size: 1.65em;
@@ -498,9 +499,24 @@
     text-transform: none;
   }
 
-  .con-tachado { height: 100svh }
+  .cierre-charlie h3 {
+    margin: 0;
+    font-size: min(25vw, 24svh);
+    letter-spacing: -.05em;
+    transform-origin: top left;
+  }
+  .cierre-charlie p {
+    max-width: 39em;
+    font-size: clamp(1.35rem, min(4vw, 5svh), 4rem);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .con-tachado { height: 100svh; overflow: clip }
+  .con-tachado .cierre-charlie { position: absolute; inset: 0 5%; pointer-events: none }
   /* Repartir entre los cinco nombres el espacio que dejan el título y el relato. */
   .con-tachado .lista-salidas {
+    position: relative;
     flex: 1;
     max-height: 81vw;
     container-type: size;
@@ -510,5 +526,40 @@
     font-size: 21cqh;
     line-height: .95;
   }
-  .con-tachado .escenas-salidas article { grid-area: 1 / 1 }
+  .con-tachado .escenas-salidas article:not(.cierre-charlie) { grid-area: 1 / 1 }
+}
+
+/* CAPÍTULO 06 · EL CARAMELO */
+@layer components {
+  /* Aprovechar el espacio en blanco que queda bajo Charlie al terminar el scroll. */
+  .relato:has(.con-tachado) #capitulo-06 { margin-top: -25svh }
+
+  .plano-caramelo { position: relative; overflow: hidden; min-height: 65svh }
+  .plano-caramelo img { position: absolute; inset: 0; height: 100%; object-fit: cover }
+  .plano-caramelo figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 18% var(--borde) 6%;
+    background: linear-gradient(transparent, #230504bf);
+    color: var(--color-blanco);
+    font: 400 clamp(2rem, 4vw, 5.6rem)/1.05 var(--font-titulos);
+    letter-spacing: -.05em;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 48rem) {
+    .plano-caramelo { grid-column: 2 }
+    .plano-caramelo:first-of-type { grid-row: 1 }
+    .plano-caramelo:last-of-type { grid-row: 2 }
+  }
+
+  /* Las dos fotos comparten la columna mientras el texto avanza. */
+  .con-galeria article { min-height: 106svh }
+  .con-galeria .plano-caramelo {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    grid-row: 1 / 3;
+    height: 100svh;
+  }
 }

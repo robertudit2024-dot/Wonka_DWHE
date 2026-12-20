@@ -281,10 +281,13 @@ function iniciarCapitulos() {
         scrollTrigger: { trigger: foto, start: "top 94%", toggleActions: "play none none reverse" }
       });
     }
-    for (const texto of document.querySelectorAll(".destacado, .pausa")) {
+    for (const texto of document.querySelectorAll(".destacado, .pausa, .plano-caramelo figcaption")) {
       gsap.from(texto, {
         opacity: 0, y: 38, duration: .85, ease: "power2.out",
-        scrollTrigger: { trigger: texto, start: "top 96%", toggleActions: "play none none reverse" }
+        scrollTrigger: {
+          trigger: texto, start: "top 96%", toggleActions: "play none none reverse",
+          refreshPriority: texto.closest("#capitulo-06") ? -2 : 0
+        }
       });
     }
   });
@@ -492,41 +495,88 @@ function iniciarCapitulos() {
   // CAPÍTULO 05 · Cada tramo de scroll tacha un nombre y cambia el relato.
   medios.add(movimiento + " and (min-height: 36rem)", () => {
     const capitulo = document.querySelector("#capitulo-05");
-    const nombres = capitulo.querySelectorAll(".lista-salidas li");
-    const escenas = capitulo.querySelectorAll(".escenas-salidas article");
+    const lista = capitulo.querySelector(".lista-salidas");
+    const nombres = [...lista.children];
+    const charlie = nombres.pop();
+    const escenas = [...capitulo.querySelectorAll(".escenas-salidas article")];
+    const cierre = escenas.pop();
+    const titulo = cierre.querySelector("h3");
     capitulo.classList.add("con-tachado");
-    gsap.set([...escenas].slice(1), { opacity: 0 });
+    gsap.set([...escenas.slice(1), cierre], { opacity: 0 });
 
     const secuencia = gsap.timeline({
       defaults: { ease: "none" },
       scrollTrigger: {
         // Medir después de los capítulos que se fijan al cambiar la altura de la ventana.
         id: "uno-a-uno", refreshPriority: -1,
-        trigger: capitulo, start: "top top", end: "+=350%",
-        pin: true, scrub: .25, anticipatePin: 1
+        trigger: capitulo, start: "top top", end: "+=385%",
+        pin: true, scrub: .25, anticipatePin: 1, invalidateOnRefresh: true
       }
     });
 
     nombres.forEach((nombre, i) => {
       const inicio = i + .3;
-      if (i === nombres.length - 1) {
-        // Charlie es el único que sigue en la visita.
-        secuencia.set(nombre, {
-          textTransform: "none", fontStyle: "italic", color: "var(--color-oro-oscuro)"
-        }, inicio + .2);
-      } else {
-        secuencia.to(nombre, { "--tachado": 1, duration: .4 }, inicio)
-          .to(nombre, { opacity: .2, duration: .3 }, inicio + .15);
-      }
-      secuencia.set(escenas[i], { opacity: 0 }, inicio + .2)
+      secuencia.to(nombre, { "--tachado": 1, duration: .4 }, inicio)
+        .to(nombre, { opacity: .2, duration: .3 }, inicio + .15)
+        .set(escenas[i], { opacity: 0 }, inicio + .2)
         .set(escenas[i + 1], { opacity: 1 }, inicio + .2);
     });
-    secuencia.to({}, { duration: .5 });
+
+    // El título dorado parte del lugar de Charlie en la lista y crece hasta el centro.
+    const distancia = () => lista.offsetTop + charlie.offsetTop - titulo.offsetTop;
+    secuencia.addLabel("final", nombres.length + .25)
+      .to(escenas.at(-1), { opacity: 0, duration: .2 }, "final")
+      .set(charlie, { opacity: 0 }, "final")
+      .set(cierre, { opacity: 1 }, "final")
+      .fromTo(titulo, {
+        x: () => -titulo.offsetLeft,
+        y: distancia,
+        scale: () => charlie.offsetHeight / titulo.offsetHeight
+      }, { x: 0, y: 0, scale: 1, duration: .8, ease: "power2.inOut" }, "final")
+      .to([capitulo.querySelector(".epigrafe"), lista], {
+        y: () => -distancia() - capitulo.clientHeight * .05,
+        duration: .8, ease: "power2.inOut"
+      }, "final")
+      .fromTo(cierre.querySelector("p"), { opacity: 0 }, { opacity: 1, duration: .35 }, "final+=.5")
+      .to({}, { duration: .45 });
 
     return () => {
       capitulo.classList.remove("con-tachado");
-      gsap.set(nombres, { clearProps: "--tachado,opacity,color,fontStyle,textTransform" });
+      gsap.set(nombres, { clearProps: "--tachado,opacity" });
     };
+  });
+
+  // CAPÍTULO 06 · El segundo plano se descubre desde abajo al leer el desenlace.
+  medios.add(movimiento + " and (min-width: 48rem)", () => {
+    const capitulo = document.querySelector("#capitulo-06");
+    const [primero, segundo] = capitulo.querySelectorAll(".plano-caramelo");
+    capitulo.classList.add("con-galeria");
+
+    gsap.timeline({
+      defaults: { duration: 1, ease: "none" },
+      scrollTrigger: {
+        trigger: capitulo.querySelector("article:last-of-type"),
+        start: "top 57%", end: "top 5%", scrub: .35, refreshPriority: -2
+      }
+    })
+      .fromTo(segundo, { clipPath: "inset(100% 0 0)" }, { clipPath: "inset(0% 0 0)" }, 0)
+      .from(segundo.querySelector("img"), { scale: 1.25 }, 0)
+      .to(primero.querySelector("img"), { scale: 1.1 }, 0);
+
+    return () => capitulo.classList.remove("con-galeria");
+  });
+
+  // En móvil cada imagen acompaña a su texto en vertical.
+  medios.add(movimiento + " and (width < 48rem)", () => {
+    for (const imagen of document.querySelectorAll(".plano-caramelo img")) {
+      gsap.from(imagen, {
+        scale: 1.3, ease: "none",
+        scrollTrigger: {
+          trigger: imagen.parentElement, start: "top bottom", end: "top 10%",
+          scrub: true, refreshPriority: -2
+        }
+      });
+    }
   });
 
   // Recalcular los puntos de entrada después de cargar las fuentes.
