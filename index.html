@@ -111,8 +111,8 @@
         <span class="h-px w-8 bg-marron md:w-16" aria-hidden="true"></span>
       </h2>
 
-      <p class="mt-3 max-w-xl font-titulos text-md sm:text-sm md:text-base leading-relaxed text-marron">
-        Haz click sobre él para entrar.
+      <p class="mt-3 max-w-xl font-titulos sm:text-sm md:text-base leading-relaxed text-marron">
+          Haz click sobre él para entrar.
       </p>
     </div>
   </div>
@@ -125,9 +125,31 @@
 <main>
   <section id="recorrido-fabrica" class="relative w-full bg-blanco pt-0 pb-16 md:pt-0 md:pb-28 lg:pt-0 lg:pb-32 overflow-clip">
 
-    <!-- Contenedor principal -->
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 md:px-10 lg:px-16">
+    <!-- TÍTULO -->
+    <header class="relative mx-auto flex max-w-4xl flex-col items-center px-4 pt-20 text-center md:pt-28">
 
+      <p class="font-texto text-[0.7rem] uppercase tracking-[0.5em] md:text-sm">
+        El museo de el
+      </p>
+
+      <h1 class="mt-2 font-titulos text-[clamp(4rem,13vw,9rem)] italic leading-[0.95] tracking-tight">
+        QUINTO<br>BILLETE
+      </h1>
+
+      <!-- Rúbrica decorativa -->
+      <svg viewBox="0 0 400 40" class="-mt-1 w-3/5 max-w-md text-marron" aria-hidden="true">
+        <path d="M 5 30 C 120 6, 280 6, 380 22 C 396 25, 392 11, 377 14"
+          fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+      </svg>
+
+      <p class="mt-6 max-w-[17rem] font-titulos text-base italic leading-snug md:max-w-md md:text-2xl">
+        Un recorrido por la fábrica de chocolate más extraordinaria del mundo.
+      </p>
+
+    </header>
+
+    <!-- Contenedor principal -->
+      <div class="relative mx-auto mt-16 max-w-7xl px-4 sm:px-6 md:mt-24 md:px-10 lg:px-16">
       <!-- Contenedor de la vía -->
       <div class="relative mx-auto w-full max-w-[300px] sm:max-w-[380px] md:max-w-[420px] lg:max-w-[600px] xl:max-w-[720px]">
 
@@ -142,18 +164,20 @@
             <!-- Trazado único de la vía arrancando oculto arriba del todo con curvas variadas y salida lateral al final -->
             <path
               id="ruta-via"
-              d="M 450 -160
-                 L 450 0
-                 C 450 180, 780 230, 780 460
-                 C 780 650, 480 610, 480 770
-                 C 480 910, 810 920, 810 1120
-                 C 810 1420, 110 1360, 110 1720
-                 C 110 1940, 390 1910, 390 2070
-                 C 390 2240, 130 2230, 130 2450
-                 C 130 2780, 770 2740, 770 2980
-                 C 770 3070, 920 3090, 1120 3090
-                 L 2400 3090"
-            />
+              d="M 3000 -760
+                L 1400 -455
+                C 1220 -420, 1060 -320, 930 -160
+                C 890 -114, 800 -38, 640 -30
+                C 500 -28, 162 -20, 162 140
+                C 162 320, 780 270, 780 460
+                C 780 650, 480 610, 480 770
+                C 480 910, 810 920, 810 1120
+                C 810 1420, 110 1360, 110 1720
+                C 110 1940, 390 1910, 390 2070
+                C 390 2240, 130 2230, 130 2450
+                C 130 2780, 770 2740, 770 2980
+                C 770 3070, 920 3090, 1120 3090
+                L 2400 3090"
 
             <!-- Sombra para dar profundidad sobre el fondo -->
             <filter id="sombra-via" x="-15%" y="-10%" width="130%" height="120%">
@@ -187,19 +211,9 @@
             </linearGradient>
           </defs>
 
-          <!-- Balasto / base sutil -->
-          <use
-            id="ruta-centro"
-            href="#ruta-via"
-            fill="none"
-            stroke="#450707"
-            stroke-opacity="0.08"
-            stroke-width="80"
-            stroke-linecap="round"
-          />
 
           <!-- Traviesas generadas por JS -->
-          <g id="traviesas-grupo" filter="url(#sombra-via)"></g>
+          <g id="traviesas-grupo"></g>
 
           <!-- Rieles paralelos y brillos generados por JS -->
           <g id="rieles-grupo"></g>
@@ -275,309 +289,58 @@
       <!-- SECCIONES (posicionadas en % respecto al contenedor principal para no cortarse en pantallas angostas) -->
       <div class="pointer-events-none absolute inset-0">
 
-        <!-- SECCIÓN 1: HISTORIA -->
+        <!-- SECCIÓN 1: HISTORIA (derecha) -->
         <a
           id="seccion-historia"
           href="html/historia.html"
-          class="pointer-events-auto absolute top-[18%] left-[4%] md:left-[6%] block whitespace-nowrap rounded-md bg-blanco/90 px-3 py-1.5 shadow-sm border border-marron/10 backdrop-blur-xs lg:bg-transparent lg:p-0 lg:shadow-none lg:border-none lg:backdrop-blur-none font-titulos text-[clamp(2rem,6vw,5.5rem)] leading-none tracking-tight text-marron transition-colors duration-300 hover:text-dorado"
-        >
-          Historia
+          class="pointer-events-auto absolute top-[20%] right-[4%] md:right-[6%] block rounded-md bg-blanco/90 px-3 py-1.5 text-right text-marron shadow-sm border border-marron/10 backdrop-blur-xs transition-colors duration-300 hover:text-dorado md:bg-transparent md:p-0 md:shadow-none md:border-none md:backdrop-blur-none">
+          
+          <span class="mb-2 flex items-center justify-end gap-3 font-titulos text-sm italic leading-none md:text-base lg:text-xl" aria-hidden="true">
+          <span class="h-px w-6 bg-current lg:w-10"></span>01
+          </span>
+          <span class="block whitespace-nowrap font-titulos text-[clamp(2rem,6vw,5.5rem)] leading-none tracking-tight">Historia</span>
+          <span class="mt-2 ml-auto block max-w-[11rem] font-texto text-[0.6rem] uppercase leading-relaxed tracking-[0.2em] sm:text-[0.7rem] lg:max-w-[16rem] lg:text-xs">Descubre la historia de Charlie.</span>
         </a>
 
-        <!-- SECCIÓN 2: TIENDA -->
+        <!-- SECCIÓN 2: TIENDA (izquierda) -->
         <a
           id="seccion-tienda"
           href="html/tienda.html"
-          class="pointer-events-auto absolute top-[50%] right-[4%] md:right-[6%] block whitespace-nowrap rounded-md bg-blanco/90 px-3 py-1.5 shadow-sm border border-marron/10 backdrop-blur-xs lg:bg-transparent lg:p-0 lg:shadow-none lg:border-none lg:backdrop-blur-none font-titulos text-[clamp(2rem,6vw,5.5rem)] leading-none tracking-tight text-marron transition-colors duration-300 hover:text-dorado"
-        >
-          Tienda
+          class="pointer-events-auto absolute top-[42%] left-[4%] md:left-[6%] block rounded-md bg-blanco/90 px-3 py-1.5 text-left text-marron shadow-sm border border-marron/10 backdrop-blur-xs transition-colors duration-300 hover:text-dorado md:bg-transparent md:p-0 md:shadow-none md:border-none md:backdrop-blur-none">
+
+          <span class="mb-2 flex items-center gap-3 font-titulos text-sm italic leading-none md:text-base lg:text-xl" aria-hidden="true">
+            02<span class="h-px w-6 bg-current lg:w-10"></span>
+          </span>
+          <span class="block whitespace-nowrap font-titulos text-[clamp(2rem,6vw,5.5rem)] leading-none tracking-tight">Tienda</span>
+          <span class="mt-2 block max-w-[11rem] font-texto text-[0.6rem] uppercase leading-relaxed tracking-[0.2em] sm:text-[0.7rem] lg:max-w-[16rem] lg:text-xs">Llévate un pedazo de la fábrica.</span>
         </a>
 
-        <!-- SECCIÓN 3: ENTRADAS -->
+        <!-- SECCIÓN 3: ENTRADAS (derecha) -->
         <a
           id="seccion-entradas"
           href="html/entradas.html"
-          class="pointer-events-auto absolute top-[80%] left-[4%] md:left-[6%] block whitespace-nowrap rounded-md bg-blanco/90 px-3 py-1.5 shadow-sm border border-marron/10 backdrop-blur-xs lg:bg-transparent lg:p-0 lg:shadow-none lg:border-none lg:backdrop-blur-none font-titulos text-[clamp(2rem,6vw,5.5rem)] leading-none tracking-tight text-marron transition-colors duration-300 hover:text-dorado"
-        >
-          Entradas
+          class="pointer-events-auto absolute top-[64%] right-[4%] md:right-[6%] block rounded-md bg-blanco/90 px-3 py-1.5 text-right text-marron shadow-sm border border-marron/10 backdrop-blur-xs transition-colors duration-300 hover:text-dorado md:bg-transparent md:p-0 md:shadow-none md:border-none md:backdrop-blur-none">
+
+          <span class="mb-2 flex items-center justify-end gap-3 font-titulos text-sm italic leading-none md:text-base lg:text-xl" aria-hidden="true">
+            <span class="h-px w-6 bg-current lg:w-10"></span>03
+          </span>
+          <span class="block whitespace-nowrap font-titulos text-[clamp(2rem,6vw,5.5rem)] leading-none tracking-tight">Entradas</span>
+          <span class="mt-2 ml-auto block max-w-[11rem] font-texto text-[0.6rem] uppercase leading-relaxed tracking-[0.2em] sm:text-[0.7rem] lg:max-w-[16rem] lg:text-xs">Consigue tu billete para el museo.</span>
         </a>
 
+        <!-- SECCIÓN 4: UBICACIÓN (izquierda) -->
+        <a
+          id="seccion-ubicacion"
+          href="#ubicacion"
+          class="pointer-events-auto absolute top-[86%] left-[4%] md:left-[6%] block rounded-md bg-blanco/90 px-3 py-1.5 text-left text-marron shadow-sm border border-marron/10 backdrop-blur-xs transition-colors duration-300 hover:text-dorado md:bg-transparent md:p-0 md:shadow-none md:border-none md:backdrop-blur-none">
+
+          <span class="mb-2 flex items-center gap-3 font-titulos text-sm italic leading-none md:text-base lg:text-xl" aria-hidden="true">
+            04<span class="h-px w-6 bg-current lg:w-10"></span>
+          </span>
+          <span class="block whitespace-nowrap font-titulos text-[clamp(2rem,6vw,5.5rem)] leading-none tracking-tight">Ubicación</span>
+          <span class="mt-2 block max-w-[11rem] font-texto text-[0.6rem] uppercase leading-relaxed tracking-[0.2em] sm:text-[0.7rem] lg:max-w-[16rem] lg:text-xs">Encuéntranos y planifica tu visita.</span>
+        </a>
       </div>
-
-    </div>
-
-
-    <!-- CHOCOLATES -->
-
-    <!-- IMÁGENES LATERALES DE CHOCOLATE -->
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 z-10 overflow-hidden"
-    >
-
-      <!-- Derecha media -->
-      <!-- BARRAS DE CHOCOLATE VOLANDO DE DERECHA A IZQUIERDA -->
-<div
-  id="capa-barras-vuelo"
-  aria-hidden="true"
-  class="pointer-events-none absolute inset-0 z-10 overflow-hidden"
->
-  <img
-  src="img/tableta.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="-18"
-  data-end-rot="72"
-  data-travel="-142vw"
-  data-drop-y="160"
-  class="absolute top-[2%] -right-44 w-20 sm:w-28 lg:w-40 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/bombon1.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="14"
-  data-end-rot="-95"
-  data-travel="-118vw"
-  data-drop-y="220"
-  class="absolute top-[5%] -right-24 w-16 sm:w-24 lg:w-32 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/bombon2.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="-32"
-  data-end-rot="105"
-  data-travel="-165vw"
-  data-drop-y="195"
-  class="absolute top-[9%] -right-52 w-20 sm:w-28 lg:w-36 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/tableta.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="26"
-  data-end-rot="-64"
-  data-travel="-130vw"
-  data-drop-y="240"
-  class="absolute top-[13%] -right-60 w-28 sm:w-40 lg:w-56 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/bombon1.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="-12"
-  data-end-rot="88"
-  data-travel="-152vw"
-  data-drop-y="140"
-  class="absolute top-[18%] -right-20 w-16 sm:w-24 lg:w-32 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/bombon2.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="38"
-  data-end-rot="-112"
-  data-travel="-112vw"
-  data-drop-y="210"
-  class="absolute top-[22%] -right-40 w-24 sm:w-32 lg:w-44 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/tableta.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="-22"
-  data-end-rot="54"
-  data-travel="-148vw"
-  data-drop-y="175"
-  class="absolute top-[26%] -right-56 w-20 sm:w-28 lg:w-40 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/bombon1.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="9"
-  data-end-rot="-82"
-  data-travel="-124vw"
-  data-drop-y="255"
-  class="absolute top-[30%] -right-28 w-16 sm:w-24 lg:w-32 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/bombon2.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="-44"
-  data-end-rot="96"
-  data-travel="-172vw"
-  data-drop-y="185"
-  class="absolute top-[34%] -right-44 w-20 sm:w-28 lg:w-36 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/tableta.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="19"
-  data-end-rot="-70"
-  data-travel="-136vw"
-  data-drop-y="230"
-  class="absolute top-[38%] -right-64 w-28 sm:w-40 lg:w-56 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/bombon3.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="-29"
-  data-end-rot="118"
-  data-travel="-158vw"
-  data-drop-y="150"
-  class="absolute top-[42%] -right-20 w-16 sm:w-24 lg:w-32 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/bombon2.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="33"
-  data-end-rot="-124"
-  data-travel="-108vw"
-  data-drop-y="265"
-  class="absolute top-[46%] -right-48 w-24 sm:w-32 lg:w-44 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/bombon1.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="-16"
-  data-end-rot="76"
-  data-travel="-168vw"
-  data-drop-y="200"
-  class="absolute top-[50%] -right-32 w-20 sm:w-28 lg:w-36 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/bombon3.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="21"
-  data-end-rot="-92"
-  data-travel="-134vw"
-  data-drop-y="245"
-  class="absolute top-[54%] -right-60 w-28 sm:w-40 lg:w-52 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/bombon2.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="-37"
-  data-end-rot="110"
-  data-travel="-146vw"
-  data-drop-y="165"
-  class="absolute top-[58%] -right-24 w-16 sm:w-24 lg:w-32 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/bombon3.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="11"
-  data-end-rot="-66"
-  data-travel="-162vw"
-  data-drop-y="225"
-  class="absolute top-[62%] -right-52 w-32 sm:w-44 lg:w-60 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/bombon1.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="-25"
-  data-end-rot="84"
-  data-travel="-122vw"
-  data-drop-y="270"
-  class="absolute top-[66%] -right-20 w-16 sm:w-24 lg:w-32 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/bombon3.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="29"
-  data-end-rot="-102"
-  data-travel="-154vw"
-  data-drop-y="190"
-  class="absolute top-[70%] -right-44 w-24 sm:w-36 lg:w-48 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/bombon1.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="-41"
-  data-end-rot="92"
-  data-travel="-174vw"
-  data-drop-y="215"
-  class="absolute top-[74%] -right-36 w-20 sm:w-28 lg:w-36 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/tableta.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="16"
-  data-end-rot="-58"
-  data-travel="-128vw"
-  data-drop-y="250"
-  class="absolute top-[78%] -right-64 w-28 sm:w-40 lg:w-52 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/bombon2.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="-19"
-  data-end-rot="114"
-  data-travel="-144vw"
-  data-drop-y="170"
-  class="absolute top-[82%] -right-28 w-16 sm:w-24 lg:w-32 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/tableta.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="35"
-  data-end-rot="-86"
-  data-travel="-160vw"
-  data-drop-y="235"
-  class="absolute top-[86%] -right-56 w-32 sm:w-44 lg:w-60 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-<img
-  src="img/bombon1.webp"
-  alt=""
-  loading="lazy"
-  data-barra-vuelo
-  data-start-rot="-31"
-  data-end-rot="68"
-  data-travel="-116vw"
-  data-drop-y="260"
-  class="absolute top-[91%] -right-20 w-16 sm:w-24 lg:w-32 object-contain drop-shadow-[0_18px_28px_rgba(69,7,7,0.28)]"
-/>
-
-</div>
-
 
     </div>
 
