@@ -131,10 +131,13 @@ medios.add("(min-width: 48rem) and (prefers-reduced-motion: no-preference)", () 
         .to(".tableta .envoltorio", { rotation: 6, scale: 0.65 }, 0);
 });
 
-// NARRACIÓN: fijar la sección mientras se leen las palabras en orden.
-medios.add("(prefers-reduced-motion: no-preference) and (min-height: 30rem)", () => {
-    const seccion = document.querySelector("#narracion");
-    const texto = seccion.querySelector("#texto-narracion");
+// El prólogo y el cierre comparten la animación, cada uno con su propio botón.
+document.querySelectorAll(".narracion").forEach(seccion => {
+    medios.add("(prefers-reduced-motion: no-preference) and (min-height: 30rem)", () => iniciarNarracion(seccion));
+});
+
+function iniciarNarracion(seccion) {
+    const texto = seccion.querySelector(".texto-narracion");
     const boton = seccion.querySelector(".saltar-narracion");
     const lineas = Array.from(texto.children);
     const originales = lineas.map(linea => linea.textContent);
@@ -155,6 +158,8 @@ medios.add("(prefers-reduced-motion: no-preference) and (min-height: 30rem)", ()
     const lectura = gsap.timeline({
         scrollTrigger: {
             trigger: seccion,
+            // Medir el cierre después de las secciones fijadas de los capítulos.
+            refreshPriority: seccion.id === "narracion-final" ? -4 : 0,
             start: "top top",
             end: () => "+=" + Math.round(palabras.length * Math.max(28, window.innerHeight * 0.05)),
             pin: true,
@@ -188,7 +193,7 @@ medios.add("(prefers-reduced-motion: no-preference) and (min-height: 30rem)", ()
         boton.hidden = true;
         lineas.forEach((linea, i) => { linea.textContent = originales[i]; });
     };
-});
+}
 
 // PUERTAS: una sola timeline para acercarse y abrir las dos hojas.
 medios.add("(prefers-reduced-motion: no-preference)", () => {
@@ -218,8 +223,8 @@ medios.add("(prefers-reduced-motion: no-preference)", () => {
         y: 0, scale: 1, duration: 1.4, ease: "power1.in"
     })
     .to(indice, { autoAlpha: 1, duration: 0.02 })
-    .to(".hoja-izquierda", { rotationY: -95, duration: 1, ease: "power1.inOut" })
-    .to(".hoja-derecha", { rotationY: 95, duration: 1, ease: "power1.inOut" }, "<");
+    .to(puerta.querySelector(".hoja-izquierda"), { rotationY: -95, duration: 1, ease: "power1.inOut" })
+    .to(puerta.querySelector(".hoja-derecha"), { rotationY: 95, duration: 1, ease: "power1.inOut" }, "<");
 
     return () => paso.classList.remove("con-puertas");
 });
@@ -577,6 +582,32 @@ function iniciarCapitulos() {
         }
       });
     }
+  });
+
+  // Al acabar la visita, las hojas se cierran sobre la última escena.
+  medios.add(movimiento, () => {
+    const capitulo = document.querySelector("#capitulo-06");
+    const cierre = capitulo.querySelector(".puertas");
+    const puerta = cierre.querySelector(".puerta-doble");
+    cierre.classList.add("cierre-activo");
+
+    gsap.timeline({
+      defaults: { duration: 1, ease: "power1.inOut" },
+      scrollTrigger: {
+        id: "cierre-puertas", trigger: capitulo, start: "bottom bottom", end: "+=165%",
+        pin: true, scrub: true, invalidateOnRefresh: true, refreshPriority: -3
+      }
+    })
+      .fromTo(puerta.querySelector(".hoja-izquierda"), { rotationY: -95 }, { rotationY: 0 })
+      .fromTo(puerta.querySelector(".hoja-derecha"), { rotationY: 95 }, { rotationY: 0 }, "<")
+      // Cuando las hojas se juntan, ocultar el capítulo antes de alejar la puerta.
+      .set(cierre, { backgroundColor: "var(--color-blanco)" })
+      .to(puerta, {
+        scale: () => Math.min(cierre.clientWidth * .88, cierre.clientHeight * .8) / puerta.offsetWidth,
+        duration: .85
+      }, "+=.1");
+
+    return () => cierre.classList.remove("cierre-activo");
   });
 
   // Recalcular los puntos de entrada después de cargar las fuentes.

@@ -178,12 +178,12 @@
      </div>
 
     <!-- NARRACIÓN -->
-    <section id="narracion" aria-label="Charlie y la fábrica" class="relative grid min-h-svh place-items-center bg-blanco px-5 text-marron sm:px-8 lg:px-14">
+    <section id="narracion" aria-label="Charlie y la fábrica" class="narracion relative grid min-h-svh place-items-center bg-blanco px-5 text-marron sm:px-8 lg:px-14">
       <div class="absolute inset-x-0 top-0 flex items-center justify-end px-5 py-4 sm:px-8 lg:px-[4vw] lg:py-[2.8svh]">
         <button type="button" class="saltar-narracion cursor-pointer border-b pb-1 text-sm font-medium hover:text-dorado focus-visible:outline-2 focus-visible:outline-offset-4" aria-controls="texto-narracion" hidden>Leer todo</button>
       </div>
 
-      <p id="texto-narracion" class="w-full text-center font-titulos font-normal tracking-[-0.035em]">
+      <p id="texto-narracion" class="texto-narracion w-full text-center font-titulos font-normal tracking-[-0.035em]">
         <span>Todas las mañanas, Charlie</span>
         <span>pasaba por delante de la fábrica.</span>
         <span>Olía a chocolate. Echaba humo.</span>
@@ -257,13 +257,13 @@
       <section id="capitulo-01" tabindex="-1" class="capitulo casa bg-blanco" aria-labelledby="titulo-casa">
         <div class="fijo">
           <h2 id="titulo-casa" class="epigrafe"><span class="numero">Capítulo 01</span>El anuncio</h2>
-          <img class="chocolate-charlie mx-auto my-6 w-3/4 max-w-sm md:my-0 md:mx-0 md:w-[min(24vw,48svh)] md:max-w-none" src="../img/tableta-wonka.webp" width="1774" height="887" loading="lazy" alt="">
+          <img class="chocolate-charlie mx-auto my-6 w-3/4 max-w-sm md:my-0 md:mx-0 md:w-[min(24vw,48svh)] md:max-w-none" src="../img/tableta-wonka.webp" width="2292" height="1646" loading="lazy" alt="">
           <p class="destacado">¿Y si para entrar en la fábrica solo tuvieras que abrir <em>una tableta de chocolate?</em></p>
         </div>
         <article class="columna lectura mx-auto max-w-xl md:mx-0 md:max-w-none">
           <p class="capitular">Después de años sin recibir visitas, <strong>Willy Wonka</strong> hizo un anuncio. Iba a abrir las puertas de su fábrica a cinco niños. Podrían recorrerla con él, ver cómo se hacían sus dulces y llevarse chocolate para toda la vida.</p>
           <figure class="foto">
-            <img src="../img/fabrica-abriendo.webp" loading="lazy" alt="La fábrica al otro lado de las verjas en una mañana de nieve." width="1536" height="1024">
+            <img src="../img/fabrica-abriendo.webp" loading="lazy" alt="La fábrica al otro lado de las verjas en una mañana de nieve." width="1920" height="1080">
             <figcaption>La fábrica de Willy Wonka, hasta entonces cerrada al público.</figcaption>
           </figure>
           <p>Para elegir a sus invitados, Wonka escondió cinco billetes dorados entre sus tabletas. Las enviaron a tiendas de todo el mundo. Por fuera, el envoltorio era el de siempre. Para saber si te había tocado, tenías que abrirlo.</p>
@@ -571,8 +571,39 @@
             <figcaption>Su padre lo reconoció por los dientes.</figcaption>
           </figure>
         </div>
+
+        <!-- Cierre de las puertas al terminar los capítulos -->
+        <div class="puertas" aria-hidden="true">
+          <div class="puerta-doble">
+            <div class="hoja hoja-izquierda"></div>
+            <div class="hoja hoja-derecha"></div>
+          </div>
+        </div>
       </section>
     </div>
+
+    <!-- NARRACIÓN FINAL -->
+    <section id="narracion-final" aria-label="El final de la historia" class="narracion relative grid min-h-svh content-center place-items-center gap-5 bg-blanco px-5 text-marron sm:px-8 lg:px-14">
+      <div class="absolute inset-x-0 top-0 flex items-center justify-end px-5 py-4 sm:px-8 lg:px-[4vw] lg:py-[2.8svh]">
+        <button type="button" class="saltar-narracion cursor-pointer border-b pb-1 text-sm font-medium hover:text-dorado focus-visible:outline-2 focus-visible:outline-offset-4" aria-controls="texto-narracion-final" hidden>Leer todo</button>
+      </div>
+
+      <p id="texto-narracion-final" class="texto-narracion w-full text-center font-titulos font-normal tracking-[-0.035em]">
+        <span>Y así termina la historia de</span>
+        <span>Charlie y la fábrica de chocolate.</span>
+        <span>En el museo volvemos a abrir</span>
+        <span>sus puertas. Puedes recorrer las</span>
+        <span>salas que acabas de leer, desde</span>
+        <span>el río de chocolate hasta la sala</span>
+        <span>de las ardillas. Esta vez, tú eliges</span>
+        <span>por dónde empezar.</span>
+      </p>
+
+      <a href="entradas.html#billetes"
+        class="inline-flex items-center gap-4 rounded-sm bg-marron px-5 py-3 text-sm font-medium text-blanco hover:bg-cereza focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oro-oscuro">
+        Ver entradas <span aria-hidden="true">→</span>
+      </a>
+    </section>
   </main>
 
 

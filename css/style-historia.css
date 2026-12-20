@@ -80,24 +80,37 @@
 /* ========================= NARRACIÓN ========================= */
 
 @layer components {
-    #narracion {
+    .narracion {
         padding-block: max(4.5rem, 8svh) max(1.75rem, 4svh);
     }
 
-    #texto-narracion {
+    .texto-narracion {
         font-size: clamp(1.25rem, min(9.6vw, 5.4svh), 4.5rem);
         line-height: 1.12;
         text-wrap: balance;
     }
 
+    /* Reservar sitio para el enlace a entradas mientras la narración está fija. */
+    #narracion-final {
+        padding-block: max(3.75rem, 7svh) max(1.5rem, 3svh);
+    }
+
+    #texto-narracion-final {
+        font-size: clamp(1.25rem, min(9.6vw, 4.9svh), 4.5rem);
+    }
+
     /* En horizontal conservamos los cortes de la narración. En móvil el texto fluye. */
     @media (min-width: 40rem) and (min-aspect-ratio: 6/5) {
-        #texto-narracion {
+        .texto-narracion {
             font-size: min(5.2vw, 9.3svh);
             line-height: 1.1;
         }
 
-        #texto-narracion > span {
+        #texto-narracion-final {
+            font-size: min(5.2vw, 7.8svh);
+        }
+
+        .texto-narracion > span {
             display: block;
         }
     }
@@ -121,7 +134,7 @@
         pointer-events: auto;
     }
 
-    .con-puertas .puertas {
+    .con-puertas .puertas, .puertas.cierre-activo {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -131,6 +144,10 @@
         overflow: hidden;
         pointer-events: none;
         z-index: 1;
+    }
+
+    .puertas.cierre-activo {
+        inset: auto 0 0;
     }
 
     .puerta-doble {
