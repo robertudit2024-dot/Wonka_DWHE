@@ -1,4 +1,23 @@
 // =====================================================
+// AL RECARGAR, EMPEZAR SIEMPRE ARRIBA
+// =====================================================
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+// ScrollTrigger guarda la posición del scroll por su cuenta: hay que borrársela
+if (typeof ScrollTrigger !== "undefined") {
+  ScrollTrigger.clearScrollMemory("manual");
+}
+
+// Al irse de la página (recarga incluida), dejarla arriba para que no se guarde otra posición
+window.addEventListener("beforeunload", function () {
+  window.scrollTo(0, 0);
+});
+
+window.scrollTo(0, 0);
+
+// =====================================================
 // BLOQUEO DE SCROLL DURANTE EL OVERLAY
 // =====================================================
 function bloquearScrollPagina(bloquear) {
@@ -217,24 +236,56 @@ function generarRielesParalelos() {
 function moverVagonConScroll() {
   const ruta = document.getElementById("ruta-via");
   const vagon = document.getElementById("vagon-fabrica");
-  if (!ruta || !vagon) return;
+  const svg = document.getElementById("svg-via");
+  const seccion = document.getElementById("recorrido-fabrica");
+  if (!ruta || !vagon || !svg || !seccion) return;
 
   const longitudTotal = ruta.getTotalLength();
+  const COLA_RECTA = 1280;     // tramo recto final del trazado (de x=1120 a x=2400)
+  const SUAVIZADO = 0.22;      // 0.05 = muy retardado · 0.3 = casi pegado al scroll
+
+  let distanciaFinal = longitudTotal;
+  let distanciaInicial = 0;
+  let scrollFinal = 1;
   let progresoActual = 0;
   let ticking = false;
 
+   function recalcularMedidas() {
+    const rSvg = svg.getBoundingClientRect();
+    const rSeccion = seccion.getBoundingClientRect();
+    const escala = rSvg.width / 900;
+    const xBordeDerecho = (window.innerWidth - rSvg.left) / escala;
+
+    // El vagón termina cuando ya ha salido por el borde derecho de la pantalla
+    // (el tramo recto final empieza en x = 1120)
+    const salida = Math.min(COLA_RECTA, Math.max(0, xBordeDerecho + 80 - 1120));
+    distanciaFinal = longitudTotal - COLA_RECTA + salida;
+
+    // El vagón arranca justo antes de entrar por el borde derecho de la pantalla
+    let d = 0;
+    while (
+      d < distanciaFinal &&
+      ruta.getPointAtLength(d).x > xBordeDerecho + 60
+    ) {
+      d += 10;
+    }
+    distanciaInicial = Math.min(distanciaFinal, d);
+
+    // Scroll al que el final de la sección llega al final de la pantalla
+    scrollFinal = Math.max(
+      1,
+      rSeccion.top + window.scrollY + rSeccion.height - window.innerHeight
+    );
+  }
+
   function calcularProgresoObjetivo() {
     const scrollActual = window.scrollY || window.pageYOffset || 0;
-    const scrollMaximo = Math.max(
-      1,
-      document.documentElement.scrollHeight - window.innerHeight
-    );
-
-    return Math.min(1, Math.max(0, scrollActual / scrollMaximo));
+    return Math.min(1, Math.max(0, scrollActual / scrollFinal));
   }
 
   function aplicarEnRuta(progreso) {
-    const distanciaEnRuta = progreso * longitudTotal;
+    const distanciaEnRuta =
+      distanciaInicial + progreso * (distanciaFinal - distanciaInicial);
     const p1 = ruta.getPointAtLength(Math.max(0, distanciaEnRuta - 1));
     const p2 = ruta.getPointAtLength(Math.min(longitudTotal, distanciaEnRuta + 1));
 
@@ -249,7 +300,7 @@ function moverVagonConScroll() {
 
   function pasoAnimacion() {
     const objetivo = calcularProgresoObjetivo();
-    progresoActual += (objetivo - progresoActual) * 0.08;
+    progresoActual += (objetivo - progresoActual) * SUAVIZADO;
 
     if (Math.abs(objetivo - progresoActual) < 0.0005) {
       progresoActual = objetivo;
@@ -271,50 +322,18 @@ function moverVagonConScroll() {
     }
   }
 
+  function recalcular() {
+    recalcularMedidas();
+    solicitarActualizacion();
+  }
+
   window.addEventListener("scroll", solicitarActualizacion, { passive: true });
-  window.addEventListener("resize", solicitarActualizacion, { passive: true });
+  window.addEventListener("resize", recalcular, { passive: true });
+  window.addEventListener("load", recalcular);
+
+  recalcularMedidas();
   progresoActual = calcularProgresoObjetivo();
   aplicarEnRuta(progresoActual);
-}
-
-function animarSeccionesConScroll() {
-  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  const secciones = [
-    { id: "#seccion-historia", inicio: "top 92%", fin: "top 35%", blurInicial: 12, xInicial: -18 },
-    { id: "#seccion-tienda", inicio: "top 92%", fin: "top 35%", blurInicial: 12, xInicial: 18 },
-    { id: "#seccion-entradas", inicio: "top 92%", fin: "top 35%", blurInicial: 12, xInicial: -18 }
-  ];
-
-  secciones.forEach(({ id, inicio, fin, blurInicial, xInicial }) => {
-    const elemento = document.querySelector(id);
-    if (!elemento) return;
-
-    gsap.fromTo(
-      elemento,
-      {
-        opacity: 0,
-        filter: `blur(${blurInicial}px)`,
-        x: xInicial,
-        y: 16
-      },
-      {
-        opacity: 1,
-        filter: "blur(0px)",
-        x: 0,
-        y: 0,
-        ease: "none",
-        scrollTrigger: {
-          trigger: elemento,
-          start: inicio,
-          end: fin,
-          scrub: 1.5
-        }
-      }
-    );
-  });
 }
 
 // =====================================================
@@ -358,72 +377,6 @@ $(function () {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-function animarPiezasHaciaChocolate() {
-  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  const grupo = document.querySelector("#grupo-choco-explosion");
-  if (!grupo) return;
-
-  document.querySelectorAll("[data-pieza-vuelo]").forEach((pieza) => {
-    const fromX = Number(pieza.dataset.fromX) || 200;
-    const fromY = Number(pieza.dataset.fromY) || -120;
-    const fromRot = Number(pieza.dataset.fromRot) || 60;
-    const toX = Number(pieza.dataset.toX) || 0;
-    const toY = Number(pieza.dataset.toY) || 0;
-    const toRot = Number(pieza.dataset.toRot) || 0;
-
-    gsap.fromTo(
-      pieza,
-      {
-        x: fromX,
-        y: fromY,
-        rotation: fromRot,
-        scale: 0.85,
-        opacity: 0.9
-      },
-      {
-        x: toX,
-        y: toY,
-        rotation: toRot,
-        scale: 1,
-        opacity: 1,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: grupo,
-          start: "top 95%",
-          end: "center 55%",
-          scrub: 1.5
-        }
-      }
-    );
-  });
-}
-
-// Llámala al arrancar junto a tus otras animaciones:
-$(function () {
-  animarPiezasHaciaChocolate();
-});
-
-
-
-
-
-
-
-
 function animarBarrasDeDerechaAIzquierda() {
   if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
 
@@ -458,13 +411,68 @@ function animarBarrasDeDerechaAIzquierda() {
   });
 }
 
-// Llámala junto a tus otras funciones al arrancar:
-$(function () {
-  animarBarrasDeDerechaAIzquierda();
-});
 
 
 
+function animarSeccionesConScroll() {
+  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const secciones = [
+    { id: "#seccion-historia", lado: "derecha" },
+    { id: "#seccion-tienda", lado: "izquierda" },
+    { id: "#seccion-entradas", lado: "derecha" },
+    { id: "#seccion-ubicacion", lado: "izquierda" }
+  ];
+
+  secciones.forEach(({ id, lado }) => {
+    const elemento = document.querySelector(id);
+    if (!elemento) return;
+
+    // Distancia que hay que moverlo para dejarlo fuera de la pantalla, por su lado
+    function distanciaFuera() {
+      const caja = elemento.getBoundingClientRect();
+      const xActual = gsap.getProperty(elemento, "x");
+      const izquierda = caja.left - xActual;
+      const derecha = caja.right - xActual;
+
+      return lado === "derecha"
+        ? window.innerWidth - izquierda + 20
+        : -(derecha + 20);
+    }
+
+    // Animación de entrada, en pausa: la mueve el scroll desde el ScrollTrigger de abajo
+    const entrada = gsap.fromTo(
+      elemento,
+      { opacity: 0, x: distanciaFuera },
+      { opacity: 1, x: 0, ease: "none", paused: true }
+    );
+
+    // Mayor avance conseguido hasta ahora: solo puede subir, nunca bajar
+    let maximo = 0;
+
+    ScrollTrigger.create({
+      trigger: elemento,
+      start: "top 92%",
+      end: "top 40%",
+      onUpdate: function (self) {
+        if (self.progress > maximo) {
+          maximo = self.progress;
+          gsap.to(entrada, {
+            progress: maximo,
+            duration: 0.6,
+            ease: "power2.out",
+            overwrite: true
+          });
+        }
+      },
+      onRefreshInit: function () {
+        entrada.invalidate();
+      }
+    });
+  });
+}
 
 
 
