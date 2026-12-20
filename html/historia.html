@@ -38,6 +38,7 @@
     @theme static {
       --color-tinta: #361435;
       --color-cereza: #973046;
+      --color-pistacho: #D7E5AA;
       --color-oro-oscuro: #94691C;
     }
 
@@ -244,7 +245,7 @@
             <li class="relative isolate flex aspect-[16/15] flex-col justify-between overflow-hidden rounded-xs bg-[#6D3B2E] p-3 lg:p-[1vw]">
               <img src="../img/el-caramelo.webp" alt="" class="absolute inset-0 -z-10 size-full object-cover brightness-65">
               <span class="font-titulos text-5xl leading-none font-normal tracking-tighter lg:text-[4vw]">06</span>
-              <span>El caramelo</span>
+              <a href="#capitulo-06">El caramelo</a>
             </li>
           </ol>
         </section>
@@ -504,7 +505,7 @@
           <li>Charlie</li>
         </ol>
 
-        <div class="escenas-salidas grid max-w-[37em] gap-6 text-base leading-normal tracking-tight lg:text-[clamp(1rem,1.14vw,1.4rem)]">
+        <div class="escenas-salidas grid gap-6 text-base leading-normal tracking-tight lg:text-[clamp(1rem,1.14vw,1.4rem)]">
           <article>
             <h3>Cinco niños cruzan la verja.</h3>
             <p>Firman un contrato que nadie consigue leer. Dentro, hasta la hierba se come.</p>
@@ -525,10 +526,50 @@
             <h3>Wonkavisión</h3>
             <p>Mike se lanza a ser el primer niño enviado por televisión. Llega de una pieza, pero mide unos centímetros. Queda uno.</p>
           </article>
-          <article>
-            <h3>Charlie</h3>
-            <p>El que nadie esperaba. Pero todavía le falta la prueba más difícil.</p>
+          <article class="cierre-charlie flex flex-col items-center justify-center gap-[3svh] text-center font-titulos italic">
+            <h3 class="text-oro-oscuro">Charlie</h3>
+            <p>Charlie era el único que seguía allí. Entonces Wonka le hizo una oferta que no esperaba.</p>
           </article>
+        </div>
+      </section>
+
+      <!-- CAPÍTULO 06 · EL CARAMELO -->
+      <section id="capitulo-06" tabindex="-1" aria-labelledby="titulo-caramelo"
+        class="capitulo lectura bg-blanco text-tinta">
+        <h2 id="titulo-caramelo" class="epigrafe pt-14 pb-10 md:pt-[10svh] md:pb-[5vw]"><span class="numero">Capítulo 06</span>El caramelo</h2>
+        <div class="md:grid md:grid-cols-[42%_58%] lg:grid-cols-[35%_65%]">
+          <article class="px-6 pb-14 md:col-start-1 md:row-start-1 md:px-[3vw] md:pt-[3vw] md:pb-[12svh]">
+            <p class="capitular">Wonka quería que Charlie se quedara con la fábrica. Algún día sería suya, con todas sus máquinas, sus salas y sus recetas. Solo había una condición. Tendría que mudarse allí sin su familia.</p>
+              
+            <p>Charlie había soñado con entrar en aquella fábrica desde que era pequeño. Ahora podía quedarse para siempre, pero eso significaba despedirse del abuelo Joe y de todos los demás.</p>
+
+            <h3 class="pausa">Charlie le dijo a Wonka que prefería volver a casa.</h3>
+
+            <p>Wonka se marchó sin entender por qué alguien rechazaría una fábrica entera por quedarse con su familia. La respuesta la encontraría tiempo después, cuando Charlie le acompañara a visitar a la suya.</p>
+
+            </article>
+          <figure class="plano-caramelo">
+            <img src="../img/cap6-ascensor.webp" width="1536" height="1024" loading="lazy"
+              alt="Una tubería de cobre vierte chocolate fundido en una gran cuba.">
+            <figcaption>Para quedarse con la fábrica, Charlie tendría que dejar su casa.</figcaption>
+          </figure>
+
+          <article class="px-6 py-14 md:col-start-1 md:row-start-2 md:px-[3vw] md:py-[12svh]">
+            <p class="capitular">Después de que Charlie rechazara la oferta, a Wonka dejaron de ocurrírsele ideas para sus dulces. Buscó a Charlie para pedirle consejo y acabó hablándole de su padre, un dentista al que llevaba años sin ver. Charlie se ofreció a acompañarlo.</p>
+
+            <p>En la consulta, el dentista le pidió a Wonka que abriera la boca. Le bastó con mirarle los dientes para reconocer a su hijo.</p>
+
+            <h3 class="pausa">Esta vez, la oferta incluía a toda la familia.</h3>
+
+            <p>Wonka volvió a ofrecerle la fábrica a Charlie. Ahora podía llevársela a casa, por así decirlo. Los Bucket se mudaron allí con su casa entera, tejado torcido incluido.</p>
+
+            <p>Y cuando llegó la hora de cenar, en la mesa también había sitio para Wonka.</p>
+          </article>
+          <figure class="plano-caramelo">
+            <img class="origin-top object-top" src="../img/padre-wonka.webp" width="1122" height="1402" loading="lazy"
+              alt="El ascensor de cristal flota sobre los tejados de la ciudad.">
+            <figcaption>Su padre lo reconoció por los dientes.</figcaption>
+          </figure>
         </div>
       </section>
     </div>
