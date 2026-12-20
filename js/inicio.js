@@ -442,26 +442,35 @@ function animarSeccionesConScroll() {
         : -(derecha + 20);
     }
 
-        const animacion = gsap.fromTo(
+    // Animación de entrada, en pausa: la mueve el scroll desde el ScrollTrigger de abajo
+    const entrada = gsap.fromTo(
       elemento,
       { opacity: 0, x: distanciaFuera },
-      {
-        opacity: 1,
-        x: 0,
-        ease: "none",
-        scrollTrigger: {
-          trigger: elemento,
-          start: "top 92%",
-          end: "top 40%",
-          scrub: 1.2,
-          invalidateOnRefresh: true
-        },
-        // Cuando termina de entrar, se desliga del scroll y se queda en su sitio
-        onComplete: function () {
-          animacion.scrollTrigger.kill();
-        }
-      }
+      { opacity: 1, x: 0, ease: "none", paused: true }
     );
+
+    // Mayor avance conseguido hasta ahora: solo puede subir, nunca bajar
+    let maximo = 0;
+
+    ScrollTrigger.create({
+      trigger: elemento,
+      start: "top 92%",
+      end: "top 40%",
+      onUpdate: function (self) {
+        if (self.progress > maximo) {
+          maximo = self.progress;
+          gsap.to(entrada, {
+            progress: maximo,
+            duration: 0.6,
+            ease: "power2.out",
+            overwrite: true
+          });
+        }
+      },
+      onRefreshInit: function () {
+        entrada.invalidate();
+      }
+    });
   });
 }
 
