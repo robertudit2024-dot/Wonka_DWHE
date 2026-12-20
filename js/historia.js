@@ -1,3 +1,17 @@
+// Ocultar el menú al bajar y recuperarlo al subir, sin cerrar el desplegable móvil.
+const cabecera = document.querySelector("header");
+const botonMenu = document.querySelector("#boton-menu");
+let scrollAnterior = window.scrollY;
+
+window.addEventListener("scroll", () => {
+    const actual = Math.max(0, window.scrollY);
+    if (actual > 0 && Math.abs(actual - scrollAnterior) < 6) return;
+
+    const menuAbierto = botonMenu.getAttribute("aria-expanded") === "true" && botonMenu.offsetWidth > 0;
+    cabecera.classList.toggle("-translate-y-full", actual > scrollAnterior && !menuAbierto);
+    scrollAnterior = actual;
+}, { passive: true });
+
 // Mostrar el frontal hasta que el visor presente el modelo en pantalla.
 const tableta = document.querySelector(".tableta");
 const modelo = document.querySelector("#modelo-tableta");
