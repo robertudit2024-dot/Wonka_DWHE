@@ -123,7 +123,9 @@
 
 <!-- CONTENIDO PRINCIPAL: RAIL CON CURVAS, SECCIONES Y VAGÓN -->
 <main>
-  <section id="recorrido-fabrica" class="relative w-full bg-blanco pt-0 pb-16 md:pt-0 md:pb-28 lg:pt-0 lg:pb-32 overflow-clip">
+
+    <!-- CAMBIO 1: añadido "isolate" -->
+  <section id="recorrido-fabrica" class="isolate relative w-full bg-blanco pt-0 pb-16 md:pt-0 md:pb-28 lg:pt-0 lg:pb-32 overflow-clip">
 
     <!-- TÍTULO -->
     <header class="relative mx-auto flex max-w-4xl flex-col items-center px-4 pt-20 text-center md:pt-28">
@@ -149,10 +151,10 @@
     </header>
 
     <!-- Contenedor principal -->
-      <div class="relative mx-auto mt-16 max-w-7xl px-4 sm:px-6 md:mt-24 md:px-10 lg:px-16">
-      <!-- Contenedor de la vía -->
-      <div class="relative mx-auto w-full max-w-[300px] sm:max-w-[380px] md:max-w-[420px] lg:max-w-[600px] xl:max-w-[720px]">
+    <div class="relative mx-auto mt-16 max-w-7xl px-4 sm:px-6 md:mt-24 md:px-10 lg:px-16">
 
+      <!-- Contenedor de la vía -->
+    <div class="relative z-0 mx-auto w-full max-w-[300px] sm:max-w-[380px] md:max-w-[420px] lg:max-w-[600px] xl:max-w-[720px]">
         <!-- RAIL CON CURVAS DE DISTINTOS TAMAÑOS, SALIDA LATERAL Y VAGÓN (SVG) -->
         <svg
           id="svg-via"
@@ -161,7 +163,8 @@
           aria-hidden="true"
         >
           <defs>
-            <!-- Trazado único de la vía arrancando oculto arriba del todo con curvas variadas y salida lateral al final -->
+            <!-- Trazado único de la vía -->
+            <!-- CAMBIO 5: cerrado con "/>" (antes le faltaba) -->
             <path
               id="ruta-via"
               d="M 3000 -760
@@ -178,6 +181,7 @@
                 C 130 2780, 770 2740, 770 2980
                 C 770 3070, 920 3090, 1120 3090
                 L 2400 3090"
+            />
 
             <!-- Sombra para dar profundidad sobre el fondo -->
             <filter id="sombra-via" x="-15%" y="-10%" width="130%" height="120%">
@@ -210,7 +214,6 @@
               <stop offset="100%" stop-color="#343a40" />
             </linearGradient>
           </defs>
-
 
           <!-- Traviesas generadas por JS -->
           <g id="traviesas-grupo"></g>
@@ -257,19 +260,19 @@
               <!-- Interior profundo de la cuba -->
               <rect x="-29" y="-21" width="58" height="42" rx="2" fill="#1b0707" stroke="#110303" stroke-width="1.5" />
 
-              <!-- Carga / núcleo dorado con textura y brillo dentro de la vagoneta -->
+              <!-- Carga / núcleo dorado con textura y brillo -->
               <rect x="-25" y="-17" width="50" height="34" rx="3" fill="url(#borde-mina-oro)" fill-opacity="0.88" stroke="#593406" stroke-width="1.2" />
               <line x1="-10" y1="-17" x2="-10" y2="17" stroke="#593406" stroke-width="2" />
               <line x1="10" y1="-17" x2="10" y2="17" stroke="#593406" stroke-width="2" />
               <line x1="-21" y1="-11" x2="21" y2="-11" stroke="#fff6cf" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round" />
 
-              <!-- Refuerzos transversales dorados en la parte superior e inferior -->
+              <!-- Refuerzos transversales dorados -->
               <rect x="-22" y="-28" width="6" height="7" fill="url(#borde-mina-oro)" />
               <rect x="16" y="-28" width="6" height="7" fill="url(#borde-mina-oro)" />
               <rect x="-22" y="21" width="6" height="7" fill="url(#borde-mina-oro)" />
               <rect x="16" y="21" width="6" height="7" fill="url(#borde-mina-oro)" />
 
-              <!-- Remaches en las esquinas anchas -->
+              <!-- Remaches en las esquinas -->
               <g fill="#ffe096">
                 <circle cx="-32" cy="-24" r="1.4" />
                 <circle cx="32" cy="-24" r="1.4" />
@@ -286,20 +289,157 @@
 
       </div>
 
-      <!-- SECCIONES (posicionadas en % respecto al contenedor principal para no cortarse en pantallas angostas) -->
-      <div class="pointer-events-none absolute inset-0">
+      <!-- DECORACIÓN LATERAL (aparece con el scroll) -->
+      <!-- CAMBIO 2: capa a ancho de pantalla y por detrás de la vía y los rótulos -->
+      <div aria-hidden="true" class="absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2">
 
-        <!-- SECCIÓN 1: HISTORIA (derecha) -->
+        <!-- ===== PIEZAS GRANDES (recortadas por el borde de la pantalla) ===== -->
+        <img src="img/chocolate-completo-_1.webp" alt="" loading="lazy" data-decor data-lado="izquierda" data-rot="-28" data-giro="-70"
+          class="absolute -top-72 -left-16 sm:-top-64 sm:-left-16 lg:-top-80 lg:-left-24 w-32 sm:w-52 lg:w-80 object-contain drop-shadow-[0_18px_24px_rgba(69,7,7,0.3)]">
+        <img src="img/Tableta-de-chocolate-mordida-sobre-negro.webp" alt="" loading="lazy" data-decor data-lado="izquierda" data-rot="14" data-giro="-80"
+          class="absolute top-[17%] -left-14 sm:-left-20 lg:-left-28 w-28 sm:w-44 lg:w-64 object-contain drop-shadow-[0_18px_24px_rgba(69,7,7,0.3)]">
+        <img src="img/choco_inicio_entero.webp" alt="" loading="lazy" data-decor data-lado="derecha" data-rot="-24" data-giro="90"
+          class="absolute top-[40%] -right-16 sm:-right-20 lg:-right-28 w-32 sm:w-48 lg:w-72 object-contain drop-shadow-[0_18px_24px_rgba(69,7,7,0.3)]">
+        <img src="img/chocolate-sin-fondo.webp" alt="" loading="lazy" data-decor data-lado="izquierda" data-rot="22" data-giro="-90"
+          class="absolute top-[62%] -left-14 sm:-left-20 lg:-left-28 w-28 sm:w-44 lg:w-64 object-contain drop-shadow-[0_18px_24px_rgba(69,7,7,0.3)]">
+        <img src="img/Trozos-de-chocolate-sobre-fondo-blanco.webp" alt="" loading="lazy" data-decor data-lado="derecha" data-rot="18" data-giro="80"
+          class="absolute top-[83%] -right-14 sm:-right-20 lg:-right-24 w-32 sm:w-48 lg:w-72 object-contain drop-shadow-[0_18px_24px_rgba(69,7,7,0.3)]">
+
+        <!-- ===== TROZOS Y ENVOLTORIOS (tamaño medio) ===== -->
+        <img src="img/Trozos-de-chocolate-sobre-fondo-blanco.webp" alt="" loading="lazy" data-decor data-lado="derecha" data-rot="-12" data-giro="-110"
+          class="absolute top-[6%] right-[1%] sm:right-[3%] w-20 sm:w-28 lg:w-44 object-contain drop-shadow-[0_10px_14px_rgba(69,7,7,0.25)]">
+        <img src="img/envoltorio-dorado.webp" alt="" loading="lazy" data-decor data-lado="izquierda" data-rot="-18" data-giro="-130"
+          class="absolute top-[30%] left-[2%] sm:left-[4%] w-16 sm:w-24 lg:w-36 object-contain drop-shadow-[0_10px_14px_rgba(69,7,7,0.25)]">
+        <img src="img/envoltorio-dorado.webp" alt="" loading="lazy" data-decor data-lado="derecha" data-rot="24" data-giro="140"
+          class="absolute top-[53%] right-[3%] sm:right-[5%] w-16 sm:w-24 lg:w-36 object-contain drop-shadow-[0_10px_14px_rgba(69,7,7,0.25)]">
+        <img src="img/envoltorio-dorado.webp" alt="" loading="lazy" data-decor data-lado="izquierda" data-rot="12" data-giro="-120"
+          class="absolute top-[93%] left-[3%] sm:left-[6%] w-14 sm:w-20 lg:w-32 object-contain drop-shadow-[0_10px_14px_rgba(69,7,7,0.25)]">
+
+        <!-- ===== BOMBONES  ===== -->
+
+        <!-- BOMBÓN 1 -->
+        <div data-decor data-lado="derecha" data-rot="14" data-giro="140"
+          class="absolute top-[3%] right-[22%] w-14 sm:w-20 lg:w-32">
+          <div class="relative z-10">
+            <img src="img/bombon2.webp" alt="" loading="lazy"
+              class="block w-full object-contain drop-shadow-[0_10px_14px_rgba(69,7,7,0.25)] transition-transform duration-300 ease-out hover:scale-110">
+          </div>
+        </div>
+
+        <!-- BOMBÓN 2 -->
+        <div data-decor data-lado="izquierda" data-rot="-20" data-giro="-160"
+          class="absolute top-[9%] left-[5%] w-14 sm:w-20 lg:w-32">
+          <div class="relative z-10">
+            <img src="img/bombon1.webp" alt="" loading="lazy"
+              class="block w-full object-contain drop-shadow-[0_10px_14px_rgba(69,7,7,0.25)] transition-transform duration-300 ease-out hover:scale-110">
+          </div>
+        </div>
+
+        <!-- BOMBÓN 3 -->
+        <div data-decor data-lado="izquierda" data-rot="30" data-giro="-170"
+          class="absolute top-[25%] left-[22%] w-14 sm:w-20 lg:w-32">
+          <div class="relative z-10">
+            <img src="img/bombon3.webp" alt="" loading="lazy"
+              class="block w-full object-contain drop-shadow-[0_10px_14px_rgba(69,7,7,0.25)] transition-transform duration-300 ease-out hover:scale-110">
+          </div>
+        </div>
+
+        <!-- BOMBÓN 4 -->
+        <div data-decor data-lado="derecha" data-rot="22" data-giro="160"
+          class="absolute top-[36%] right-[4%] w-14 sm:w-20 lg:w-32">
+          <div class="relative z-10">
+            <img src="img/bombon2.webp" alt="" loading="lazy"
+              class="block w-full object-contain drop-shadow-[0_10px_14px_rgba(69,7,7,0.25)] transition-transform duration-300 ease-out hover:scale-110">
+          </div>
+        </div>
+
+        <!-- BOMBÓN 5 -->
+        <div data-decor data-lado="derecha" data-rot="-18" data-giro="-140"
+          class="absolute top-[47%] right-[24%] w-14 sm:w-20 lg:w-32">
+          <div class="relative z-10">
+            <img src="img/bombon1.webp" alt="" loading="lazy"
+              class="block w-full object-contain drop-shadow-[0_10px_14px_rgba(69,7,7,0.25)] transition-transform duration-300 ease-out hover:scale-110">
+          </div>
+        </div>
+
+        <!-- BOMBÓN 6 -->
+        <div data-decor data-lado="izquierda" data-rot="-30" data-giro="-180"
+          class="absolute top-[57%] left-[4%] w-14 sm:w-20 lg:w-32">
+          <div class="relative z-10">
+            <img src="img/bombon3.webp" alt="" loading="lazy"
+              class="block w-full object-contain drop-shadow-[0_10px_14px_rgba(69,7,7,0.25)] transition-transform duration-300 ease-out hover:scale-110">
+          </div>
+        </div>
+
+        <!-- BOMBÓN 7 -->
+        <div data-decor data-lado="izquierda" data-rot="18" data-giro="150"
+          class="absolute top-[73%] left-[20%] w-14 sm:w-20 lg:w-32">
+          <div class="relative z-10">
+            <img src="img/bombon2.webp" alt="" loading="lazy"
+              class="block w-full object-contain drop-shadow-[0_10px_14px_rgba(69,7,7,0.25)] transition-transform duration-300 ease-out hover:scale-110">
+          </div>
+        </div>
+
+        <!-- BOMBÓN 8 -->
+        <div data-decor data-lado="derecha" data-rot="25" data-giro="170"
+          class="absolute top-[78%] right-[6%] w-14 sm:w-20 lg:w-32">
+          <div class="relative z-10">
+            <img src="img/bombon1.webp" alt="" loading="lazy"
+              class="block w-full object-contain drop-shadow-[0_10px_14px_rgba(69,7,7,0.25)] transition-transform duration-300 ease-out hover:scale-110">
+          </div>
+        </div>
+
+        <!-- BOMBÓN 9 -->
+        <div data-decor data-lado="derecha" data-rot="-35" data-giro="-150"
+          class="absolute top-[91%] right-[22%] w-14 sm:w-20 lg:w-32">
+          <div class="relative z-10">
+            <img src="img/bombon3.webp" alt="" loading="lazy"
+              class="block w-full object-contain drop-shadow-[0_10px_14px_rgba(69,7,7,0.25)] transition-transform duration-300 ease-out hover:scale-110">
+          </div>
+        </div>
+        <!-- ===== MIGAS ===== -->
+        <img src="img/miga-chocolate.webp" alt="" loading="lazy" data-decor data-lado="izquierda" data-rot="20" data-giro="200"
+          class="absolute top-[34%] left-[9%] w-5 sm:w-7 lg:w-10 object-contain drop-shadow-[0_4px_6px_rgba(69,7,7,0.2)]">
+        <img src="img/miga-chocolate.webp" alt="" loading="lazy" data-decor data-lado="izquierda" data-rot="-40" data-giro="-220"
+          class="absolute top-[35%] left-[12%] w-4 sm:w-6 lg:w-8 object-contain drop-shadow-[0_4px_6px_rgba(69,7,7,0.2)]">
+        <img src="img/miga-chocolate.webp" alt="" loading="lazy" data-decor data-lado="izquierda" data-rot="70" data-giro="180"
+          class="absolute top-[33.4%] left-[14%] w-6 sm:w-8 lg:w-12 object-contain drop-shadow-[0_4px_6px_rgba(69,7,7,0.2)]">
+        <img src="img/miga-chocolate.webp" alt="" loading="lazy" data-decor data-lado="derecha" data-rot="-15" data-giro="-200"
+          class="absolute top-[52%] right-[8%] w-5 sm:w-7 lg:w-10 object-contain drop-shadow-[0_4px_6px_rgba(69,7,7,0.2)]">
+        <img src="img/miga-chocolate.webp" alt="" loading="lazy" data-decor data-lado="derecha" data-rot="55" data-giro="210"
+          class="absolute top-[53%] right-[11%] w-4 sm:w-6 lg:w-8 object-contain drop-shadow-[0_4px_6px_rgba(69,7,7,0.2)]">
+        <img src="img/miga-chocolate.webp" alt="" loading="lazy" data-decor data-lado="derecha" data-rot="100" data-giro="160"
+          class="absolute top-[51.4%] right-[13%] w-6 sm:w-8 lg:w-12 object-contain drop-shadow-[0_4px_6px_rgba(69,7,7,0.2)]">
+        <img src="img/miga-chocolate.webp" alt="" loading="lazy" data-decor data-lado="izquierda" data-rot="35" data-giro="-190"
+          class="absolute top-[80%] left-[10%] w-5 sm:w-7 lg:w-10 object-contain drop-shadow-[0_4px_6px_rgba(69,7,7,0.2)]">
+        <img src="img/miga-chocolate.webp" alt="" loading="lazy" data-decor data-lado="izquierda" data-rot="-60" data-giro="200"
+          class="absolute top-[81%] left-[13%] w-4 sm:w-6 lg:w-8 object-contain drop-shadow-[0_4px_6px_rgba(69,7,7,0.2)]">
+        <img src="img/miga-chocolate.webp" alt="" loading="lazy" data-decor data-lado="izquierda" data-rot="90" data-giro="150"
+          class="absolute top-[79.4%] left-[15%] w-6 sm:w-8 lg:w-12 object-contain drop-shadow-[0_4px_6px_rgba(69,7,7,0.2)]">
+        <img src="img/miga-chocolate.webp" alt="" loading="lazy" data-decor data-lado="izquierda" data-rot="45" data-giro="-210"
+          class="absolute top-[14%] left-[24%] w-5 sm:w-7 lg:w-10 object-contain drop-shadow-[0_4px_6px_rgba(69,7,7,0.2)]">
+        <img src="img/miga-chocolate.webp" alt="" loading="lazy" data-decor data-lado="derecha" data-rot="-70" data-giro="190"
+          class="absolute top-[24%] right-[14%] w-5 sm:w-7 lg:w-10 object-contain drop-shadow-[0_4px_6px_rgba(69,7,7,0.2)]">
+        <img src="img/miga-chocolate.webp" alt="" loading="lazy" data-decor data-lado="derecha" data-rot="30" data-giro="-180"
+          class="absolute top-[67%] right-[16%] w-6 sm:w-8 lg:w-12 object-contain drop-shadow-[0_4px_6px_rgba(69,7,7,0.2)]">
+
+          </div>
+
+      <!-- SECCIONES (posicionadas en % respecto al contenedor principal; sin cambios) -->
+           <div style="position: absolute; inset: 0; z-index: 9999;"
+            class="pointer-events-none">   
+            
+            <!-- SECCIÓN 1: HISTORIA (derecha) -->
         <a
           id="seccion-historia"
           href="html/historia.html"
           class="pointer-events-auto absolute top-[20%] right-[4%] md:right-[6%] block rounded-md bg-blanco/90 px-3 py-1.5 text-right text-marron shadow-sm border border-marron/10 backdrop-blur-xs transition-colors duration-300 hover:text-dorado md:bg-transparent md:p-0 md:shadow-none md:border-none md:backdrop-blur-none">
-          
+
           <span class="mb-2 flex items-center justify-end gap-3 font-titulos text-sm italic leading-none md:text-base lg:text-xl" aria-hidden="true">
-          <span class="h-px w-6 bg-current lg:w-10"></span>01
+            <span class="h-px w-6 bg-current lg:w-10"></span>01
           </span>
           <span class="block whitespace-nowrap font-titulos text-[clamp(2rem,6vw,5.5rem)] leading-none tracking-tight">Historia</span>
-          <span class="mt-2 ml-auto block max-w-[11rem] font-texto text-[0.6rem] uppercase leading-relaxed tracking-[0.2em] sm:text-[0.7rem] lg:max-w-[16rem] lg:text-xs">Descubre la historia de Charlie.</span>
+          <span class="mt-2 ml-auto block max-w-[11rem] font-texto text-[0.6rem] uppercase leading-relaxed tracking-[0.2em] sm:text-[0.7rem] lg:max-w-[16rem] lg:text-xs">Descubre la historia de Charlie y del Ticket dorado.</span>
         </a>
 
         <!-- SECCIÓN 2: TIENDA (izquierda) -->
@@ -312,7 +452,7 @@
             02<span class="h-px w-6 bg-current lg:w-10"></span>
           </span>
           <span class="block whitespace-nowrap font-titulos text-[clamp(2rem,6vw,5.5rem)] leading-none tracking-tight">Tienda</span>
-          <span class="mt-2 block max-w-[11rem] font-texto text-[0.6rem] uppercase leading-relaxed tracking-[0.2em] sm:text-[0.7rem] lg:max-w-[16rem] lg:text-xs">Llévate un pedazo de la fábrica.</span>
+          <span class="mt-2 block max-w-[11rem] font-texto text-[0.6rem] uppercase leading-relaxed tracking-[0.2em] sm:text-[0.7rem] lg:max-w-[16rem] lg:text-xs">Llévate un pedazo de la fábrica a tu casa.</span>
         </a>
 
         <!-- SECCIÓN 3: ENTRADAS (derecha) -->
@@ -325,7 +465,7 @@
             <span class="h-px w-6 bg-current lg:w-10"></span>03
           </span>
           <span class="block whitespace-nowrap font-titulos text-[clamp(2rem,6vw,5.5rem)] leading-none tracking-tight">Entradas</span>
-          <span class="mt-2 ml-auto block max-w-[11rem] font-texto text-[0.6rem] uppercase leading-relaxed tracking-[0.2em] sm:text-[0.7rem] lg:max-w-[16rem] lg:text-xs">Consigue tu billete para el museo.</span>
+          <span class="mt-2 ml-auto block max-w-[11rem] font-texto text-[0.6rem] uppercase leading-relaxed tracking-[0.2em] sm:text-[0.7rem] lg:max-w-[16rem] lg:text-xs">Consigue tu billete para descubrir la fábrica.</span>
         </a>
 
         <!-- SECCIÓN 4: UBICACIÓN (izquierda) -->
@@ -338,7 +478,7 @@
             04<span class="h-px w-6 bg-current lg:w-10"></span>
           </span>
           <span class="block whitespace-nowrap font-titulos text-[clamp(2rem,6vw,5.5rem)] leading-none tracking-tight">Ubicación</span>
-          <span class="mt-2 block max-w-[11rem] font-texto text-[0.6rem] uppercase leading-relaxed tracking-[0.2em] sm:text-[0.7rem] lg:max-w-[16rem] lg:text-xs">Encuéntranos y planifica tu visita.</span>
+          <span class="mt-2 block max-w-[11rem] font-texto text-[0.6rem] uppercase leading-relaxed tracking-[0.2em] sm:text-[0.7rem] lg:max-w-[16rem] lg:text-xs">Encuéntranos y planifica tu visita cuando quieras.</span>
         </a>
       </div>
 

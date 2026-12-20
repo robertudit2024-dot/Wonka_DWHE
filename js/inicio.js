@@ -373,7 +373,11 @@ $(function () {
   generarRielesParalelos();
   moverVagonConScroll();
   animarSeccionesConScroll();
+  animarDecoracionConScroll();
+  activarBombonesArrastrables();
 });
+
+
 
 
 
@@ -474,7 +478,126 @@ function animarSeccionesConScroll() {
   });
 }
 
+// =====================================================
+// DECORACIÓN LATERAL (bombones, tabletas y migas)
+// =====================================================
+function animarDecoracionConScroll() {
+  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
 
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.querySelectorAll("[data-decor]").forEach((pieza) => {
+    const lado = pieza.dataset.lado;
+    const rotFinal = Number(pieza.dataset.rot) || 0;
+    const giro = Number(pieza.dataset.giro) || 0;
+
+    // Distancia que hay que moverla para dejarla fuera de la pantalla, por su lado
+    function distanciaFuera() {
+      const caja = pieza.getBoundingClientRect();
+      const xActual = gsap.getProperty(pieza, "x");
+      const izquierda = caja.left - xActual;
+      const derecha = caja.right - xActual;
+
+      return lado === "derecha"
+        ? window.innerWidth - izquierda + 20
+        : -(derecha + 20);
+    }
+
+    // Animación de entrada, en pausa: la mueve el scroll desde el ScrollTrigger de abajo
+    const entrada = gsap.fromTo(
+      pieza,
+      { opacity: 0, x: distanciaFuera, rotation: rotFinal + giro },
+      { opacity: 1, x: 0, rotation: rotFinal, ease: "none", paused: true }
+    );
+
+    // Mayor avance conseguido: solo sube, nunca baja (se queda al subir)
+    let maximo = 0;
+
+    ScrollTrigger.create({
+      trigger: pieza,
+      start: "top 95%",
+      end: "top 55%",
+      onUpdate: function (self) {
+        if (self.progress > maximo) {
+          maximo = self.progress;
+          gsap.to(entrada, {
+            progress: maximo,
+            duration: 0.6,
+            ease: "power2.out",
+            overwrite: true
+          });
+        }
+      },
+      onRefreshInit: function () {
+        entrada.invalidate();
+      }
+    });
+  });
+}
+
+
+// =====================================================
+// BOMBONES ARRASTRABLES
+// =====================================================
+
+
+function activarBombonesArrastrables() {
+
+  if (typeof gsap === "undefined" || typeof Draggable === "undefined") return;
+
+  gsap.registerPlugin(Draggable);
+
+  const sinMovimiento = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  gsap.utils.toArray(".bombon-arrastrable").forEach((bombon) => {
+
+    const dibujo = bombon.querySelector("img");
+
+    Draggable.create(bombon, {
+      type: "x,y",
+      bounds: "#recorrido-fabrica",
+      cursor: "grab",
+      activeCursor: "grabbing",
+      minimumMovement: 3,
+
+      onPress: function () {
+        if (sinMovimiento.matches) return;
+
+        gsap.to(dibujo, {
+          scale: 1.3,
+          duration: 0.3,
+          ease: "back.out(3)",
+          overwrite: true
+        });
+      },
+
+      onDrag: function () {
+        if (sinMovimiento.matches) return;
+
+        gsap.to(dibujo, {
+          rotation: gsap.utils.clamp(-35, 35, this.deltaX * 4),
+          duration: 0.2,
+          overwrite: true
+        });
+      },
+
+      onRelease: function () {
+        if (sinMovimiento.matches) return;
+
+        gsap.to(dibujo, {
+          scale: 1,
+          rotation: 0,
+          duration: 1,
+          ease: "elastic.out(1, 0.3)",
+          overwrite: true
+        });
+      }
+    });
+
+  });
+}
 
 
 
