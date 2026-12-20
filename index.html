@@ -60,13 +60,11 @@
 <div
   id="carga"
   aria-busy="true"
-  class="fixed inset-0 z-[9998] flex flex-col items-center justify-center overflow-y-auto overflow-x-hidden bg-marron text-blanco shadow-[0_24px_60px_rgba(0,0,0,0.45)] will-change-transform"
->
+  class="fixed inset-0 z-[9998] flex flex-col items-center justify-center overflow-y-auto overflow-x-hidden bg-blanco text-marron shadow-[0_24px_60px_rgba(0,0,0,0.45)] will-change-transform">
   <!-- Fase 1: Contador 0% -> 100% -->
   <p
     id="porcentaje"
-    class="font-titulos text-7xl sm:text-8xl md:text-9xl pb-3 transition-all duration-700 ease-out"
-  >
+    class="font-titulos text-5xl sm:text-6xl md:text-7xl pb-3 transition-all duration-700 ease-out">
     0%
   </p>
 
@@ -107,12 +105,14 @@
 
     <!-- 2. Texto abajo -->
     <div class="relative z-10 flex w-full max-w-3xl flex-col items-center text-center pt-2">
-      <h2 class="font-titulos text-4xl sm:text-6xl lg:text-7xl leading-[0.94] tracking-[-0.035em] text-blanco">
-        Tu <span class="italic font-normal text-dorado">billete </span> ya está listo
+      <h2 class="mt-3 flex w-full items-center justify-center gap-3 font-texto text-xs uppercase tracking-[0.16em] md:text-[1.3vw]">
+        <span class="h-px w-8 bg-marron md:w-16" aria-hidden="true"></span>
+        Tu billete ya está listo
+        <span class="h-px w-8 bg-marron md:w-16" aria-hidden="true"></span>
       </h2>
 
-      <p class="mt-3 max-w-xl font-texto text-md sm:text-sm md:text-base leading-relaxed text-blanco">
-        Haz click para entrar.
+      <p class="mt-3 max-w-xl font-titulos text-md sm:text-sm md:text-base leading-relaxed text-marron">
+        Haz click sobre él para entrar.
       </p>
     </div>
   </div>
