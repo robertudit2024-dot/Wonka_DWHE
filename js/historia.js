@@ -250,13 +250,20 @@ function iniciarCapitulos() {
     }
   }
 
-  document.querySelectorAll("#capitulos a").forEach(enlace => {
+  document.querySelectorAll("#capitulos a, .volver-arriba").forEach(enlace => {
     enlace.addEventListener("click", evento => {
       if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
       const destino = document.getElementById(enlace.hash.slice(1));
       if (!destino) return;
       evento.preventDefault();
       if (location.hash !== enlace.hash) history.pushState(null, "", enlace.hash);
+      if (destino.id === "prologo") {
+        // La portada empieza en 0, antes de que el scroll separe las dos líneas del título.
+        if (lenis) lenis.scrollTo(0, { immediate: true });
+        else window.scrollTo({ top: 0, behavior: "instant" });
+        destino.focus({ preventScroll: true });
+        return;
+      }
       irAlCapitulo(destino);
     });
   });

@@ -159,7 +159,7 @@
         </div>
 
         <!-- portada -->
-        <section id="prologo" class="portada relative flex min-h-[calc(100svh-5rem)] flex-col justify-end overflow-hidden">
+        <section id="prologo" tabindex="-1" class="portada focus:outline-none relative flex min-h-[calc(100svh-5rem)] flex-col justify-end overflow-hidden">
           <h1 class="titulo-portada absolute top-(--centro-titulo) -translate-y-1/2 w-full text-center font-titulos font-normal uppercase block whitespace-nowrap [font-size:min(18vw,20svh)] md:[font-size:min(15vw,25svh)]">
             <span class="block">Había</span>
             <span class="block">una vez</span>
@@ -257,13 +257,13 @@
       <section id="capitulo-01" tabindex="-1" class="capitulo casa bg-blanco" aria-labelledby="titulo-casa">
         <div class="fijo">
           <h2 id="titulo-casa" class="epigrafe"><span class="numero">Capítulo 01</span>El anuncio</h2>
-          <img class="chocolate-charlie mx-auto my-6 w-3/4 max-w-sm md:my-0 md:mx-0 md:w-[min(24vw,48svh)] md:max-w-none" src="../img/tableta-wonka.webp" width="2292" height="1646" loading="lazy" alt="">
+          <img class="chocolate-charlie mx-auto my-6 w-3/4 max-w-sm md:my-0 md:mx-0 md:w-[min(24vw,48svh)] md:max-w-none" src="../img/tableta-wonka.webp" width="1774" height="887" loading="lazy" alt="">
           <p class="destacado">¿Y si para entrar en la fábrica solo tuvieras que abrir <em>una tableta de chocolate?</em></p>
         </div>
         <article class="columna lectura mx-auto max-w-xl md:mx-0 md:max-w-none">
           <p class="capitular">Después de años sin recibir visitas, <strong>Willy Wonka</strong> hizo un anuncio. Iba a abrir las puertas de su fábrica a cinco niños. Podrían recorrerla con él, ver cómo se hacían sus dulces y llevarse chocolate para toda la vida.</p>
           <figure class="foto">
-            <img src="../img/fabrica-abriendo.webp" loading="lazy" alt="La fábrica al otro lado de las verjas en una mañana de nieve." width="1920" height="1080">
+            <img src="../img/fabrica-abriendo.webp" loading="lazy" alt="La fábrica al otro lado de las verjas en una mañana de nieve." width="1536" height="1024">
             <figcaption>La fábrica de Willy Wonka, hasta entonces cerrada al público.</figcaption>
           </figure>
           <p>Para elegir a sus invitados, Wonka escondió cinco billetes dorados entre sus tabletas. Las enviaron a tiendas de todo el mundo. Por fuera, el envoltorio era el de siempre. Para saber si te había tocado, tenías que abrirlo.</p>
@@ -599,10 +599,19 @@
         <span>por dónde empezar.</span>
       </p>
 
-      <a href="entradas.html#billetes"
-        class="inline-flex items-center gap-4 rounded-sm bg-marron px-5 py-3 text-sm font-medium text-blanco hover:bg-cereza focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oro-oscuro">
-        Ver entradas <span aria-hidden="true">→</span>
-      </a>
+      <div class="flex flex-col items-center justify-center gap-8">
+        <a href="entradas.html#billetes"
+          class="inline-flex items-center gap-4 rounded-sm bg-marron px-5 py-3 text-sm font-medium text-blanco hover:bg-cereza focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oro-oscuro">
+          Ver entradas <span aria-hidden="true">→</span>
+        </a>
+        <a href="#prologo"
+          class="volver-arriba relative flex items-center gap-1.5 font-texto text-xs font-medium sm:text-sm after:absolute after:-inset-3 hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+          Volver arriba
+          <svg class="flecha-portada size-[1.25em] rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 2v15m-7-7 7 7 7-7"/>
+          </svg>
+        </a>
+      </div>
     </section>
   </main>
 
@@ -685,6 +694,16 @@
           <a href="#" class="transition-opacity hover:opacity-60">Aviso legal</a>
           <a href="#" class="transition-opacity hover:opacity-60">Privacidad</a>
         </div>
+
+        <a href="#prologo"
+          class="volver-arriba inline-flex items-center gap-3 self-end rounded-sm text-sm font-medium text-blanco hover:text-dorado focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dorado md:self-auto">
+          Volver arriba
+          <span class="grid size-11 place-items-center rounded-full border" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 21V3M4 11l8-8 8 8" />
+            </svg>
+          </span>
+        </a>
 
       </div>
 
